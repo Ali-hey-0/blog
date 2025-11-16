@@ -30,7 +30,6 @@ export function Footer() {
         </div>
         <div className="mt-8 pt-8 border-t text-center text-sm text-muted-foreground space-y-2">
           <p>&copy; {new Date().getFullYear()} {profile.name}. All Rights Reserved.</p>
-          <p>Built with ❤️ at Cloudflare. Note: AI features may have usage limits.</p>
         </div>
       </div>
     </footer>
