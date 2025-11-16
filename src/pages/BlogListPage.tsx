@@ -232,7 +232,7 @@ export function BlogListPage() {
                 >
                   <Card className="h-full flex flex-col overflow-hidden">
                     <Link to={`/blog/${post.slug}`} className="block relative group">
-                      <AspectRatio ratio={16 / 9}>
+                      <AspectRatio ratio={16 / 9} className="bg-muted">
                         <img
                           src={post.imageUrl}
                           alt={post.title}

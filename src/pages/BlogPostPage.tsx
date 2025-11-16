@@ -178,7 +178,7 @@ export function BlogPostPage() {
               </Link>
             </Button>
             <div className="mb-8 overflow-hidden rounded-lg">
-              <AspectRatio ratio={16 / 9}>
+              <AspectRatio ratio={16 / 9} className="bg-muted">
                 <img src={post.imageUrl} alt={post.title} className="object-cover w-full h-full" loading="lazy" />
               </AspectRatio>
             </div>
@@ -214,7 +214,7 @@ export function BlogPostPage() {
           </motion.div>
           <article
             ref={articleRef}
-            className="prose dark:prose-invert prose-xl max-w-none mt-12 prose-headings:font-display prose-headings:scroll-mt-24 prose-a:text-brand-accent hover:prose-a:text-brand-accent-hover prose-code:before:content-none prose-code:after:content-none prose-p:leading-relaxed debug-prose-styling"
+            className="prose dark:prose-invert prose-xl max-w-none mt-12 prose-headings:font-display prose-headings:scroll-mt-24 prose-a:text-brand-accent hover:prose-a:text-brand-accent-hover prose-code:before:content-none prose-code:after:content-none prose-p:leading-relaxed"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
           <Separator className="my-16" />
