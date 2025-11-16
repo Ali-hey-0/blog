@@ -2,19 +2,15 @@ import { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, Search } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
 import { ThemeToggle } from './ThemeToggle';
 import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
 import { Logo } from './Logo';
 import { useCommandMenu } from '@/hooks/use-command-menu';
-import { getNavLinks } from '@/data/navigation';
-import { LanguageSwitcher } from './LanguageSwitcher';
+import { navLinks } from '@/data/navigation';
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const { open } = useCommandMenu();
-  const { t } = useTranslation();
-  const navLinks = getNavLinks(t);
   const toggleMenu = () => setIsOpen(!isOpen);
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -46,7 +42,6 @@ export function Header() {
             <Button variant="ghost" size="icon" onClick={open} className="hidden md:inline-flex" aria-label="Open command menu">
               <Search className="h-5 w-5" />
             </Button>
-            <LanguageSwitcher />
             <ThemeToggle className="relative top-0 right-0" />
             <div className="md:hidden">
               <Button onClick={toggleMenu} variant="ghost" size="icon" aria-label="Toggle mobile menu">

@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { blogPosts, getProfile } from '@/data/content';
+import { blogPosts, profile } from '@/data/content';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -21,7 +21,6 @@ import { Seo } from '@/components/Seo';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { BlogPostQuickView } from '@/components/BlogPostQuickView';
-import { useTranslation } from 'react-i18next';
 import { BlogFilters, BlogFiltersState } from '@/components/BlogFilters';
 const POSTS_PER_PAGE = 6;
 const getFiltersFromParams = (params: URLSearchParams): BlogFiltersState => {
@@ -32,8 +31,6 @@ const getFiltersFromParams = (params: URLSearchParams): BlogFiltersState => {
   };
 };
 export function BlogListPage() {
-  const { t } = useTranslation();
-  const profile = getProfile(t);
   const [searchParams, setSearchParams] = useSearchParams();
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
   const [filters, setFilters] = useState<BlogFiltersState>(getFiltersFromParams(searchParams));
@@ -177,15 +174,15 @@ export function BlogListPage() {
   const blogPageSchema = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    "name": t('blogList.title'),
-    "description": t('blogList.description'),
+    "name": "From the Blog",
+    "description": "Exploring AI, web development, and the serverless edge. A collection of my thoughts and discoveries.",
     "url": "https://artisan-ai-blog.pages.dev/blog"
   };
   return (
     <>
       <Seo
-        title={`${t('nav.blog')} | ${profile.name}`}
-        description={t('blogList.description')}
+        title={`Blog | ${profile.name}`}
+        description="Exploring AI, web development, and the serverless edge. A collection of my thoughts and discoveries."
         schema={blogPageSchema}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -197,10 +194,10 @@ export function BlogListPage() {
             className="text-center"
           >
             <h1 className="text-4xl md:text-6xl font-display font-bold text-foreground">
-              {t('blogList.title')}
+              From the Blog
             </h1>
             <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-              {t('blogList.description')}
+              Exploring AI, web development, and the serverless edge. A collection of my thoughts and discoveries.
             </p>
           </motion.div>
           <div className="mt-12 max-w-4xl mx-auto space-y-6">
@@ -208,7 +205,7 @@ export function BlogListPage() {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               <Input
                 type="search"
-                placeholder={t('blogList.searchPlaceholder')}
+                placeholder="Search articles..."
                 className="w-full pl-10"
                 value={searchQuery}
                 onChange={handleSearchChange}
@@ -243,11 +240,11 @@ export function BlogListPage() {
                         />
                       </AspectRatio>
                       {isRecent && (
-                        <Badge className="absolute top-2 right-2 bg-brand-accent-secondary text-white">{t('blogList.recent')}</Badge>
+                        <Badge className="absolute top-2 right-2 bg-brand-accent-secondary text-white">Recent</Badge>
                       )}
                     </Link>
                     <CardHeader>
-                      <CardDescription>{post.category} • {formatDate(post.date)} • {t('blogPost.readingTime', { minutes: readingTime })}</CardDescription>
+                      <CardDescription>{post.category} • {formatDate(post.date)} • {readingTime} min read</CardDescription>
                       <CardTitle className="text-xl font-display leading-tight">{post.title}</CardTitle>
                     </CardHeader>
                     <CardContent className="flex-grow">
@@ -256,11 +253,11 @@ export function BlogListPage() {
                     <CardFooter className="flex justify-between items-center">
                       <Button asChild variant="ghost" className="group">
                         <Link to={`/blog/${post.slug}`}>
-                          {t('blogList.readMore')} <ArrowRight className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                          Read More <ArrowRight className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                         </Link>
                       </Button>
                       <Button variant="outline" size="sm" onClick={() => setQuickViewPost(post)}>
-                        <Eye className="mr-2 h-4 w-4" /> {t('blogList.quickView')}
+                        <Eye className="mr-2 h-4 w-4" /> Quick View
                       </Button>
                     </CardFooter>
                   </Card>
@@ -270,8 +267,8 @@ export function BlogListPage() {
           </div>
           {filteredPosts.length === 0 && (
             <div className="text-center mt-16">
-              <p className="text-xl font-semibold text-foreground">{t('blogList.noPostsFound')}</p>
-              <p className="text-muted-foreground mt-2">{t('blogList.noPostsDescription')}</p>
+              <p className="text-xl font-semibold text-foreground">No Posts Found</p>
+              <p className="text-muted-foreground mt-2">Try adjusting your search or filters.</p>
             </div>
           )}
           {totalPages > 1 && (

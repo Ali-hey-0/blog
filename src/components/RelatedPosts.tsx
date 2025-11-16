@@ -5,13 +5,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { formatDate } from '@/lib/utils';
-import { useTranslation } from 'react-i18next';
 interface RelatedPostsProps {
   currentPostSlug: string;
   tags: string[];
 }
 export function RelatedPosts({ currentPostSlug, tags }: RelatedPostsProps) {
-  const { t } = useTranslation();
   const related = blogPosts
     .filter(
       (post) =>
@@ -26,7 +24,7 @@ export function RelatedPosts({ currentPostSlug, tags }: RelatedPostsProps) {
     <section className="mt-16 space-y-8">
       <h2 className="text-3xl font-display font-bold flex items-center gap-3">
         <BookOpen className="h-7 w-7 text-brand-accent-secondary" />
-        {t('relatedPosts.title')}
+        Related Posts
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {related.map((post, index) => (
@@ -50,7 +48,7 @@ export function RelatedPosts({ currentPostSlug, tags }: RelatedPostsProps) {
               <CardContent>
                 <Button asChild variant="ghost" className="group p-0 h-auto">
                   <Link to={`/blog/${post.slug}`}>
-                    {t('blogList.readMore')} <ArrowRight className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    Read More <ArrowRight className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </Button>
               </CardContent>

@@ -1,4 +1,4 @@
-import { getProfile, getSkills, getFaqs } from '@/data/content';
+import { profile, skills, faqs } from '@/data/content';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
@@ -10,7 +10,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { useTranslation } from 'react-i18next';
 const InfoCard = ({ title, icon, content }: { title: string; icon: React.ReactNode; content: string | string[] }) => (
   <Card className="h-full">
     <CardHeader>
@@ -31,15 +30,11 @@ const InfoCard = ({ title, icon, content }: { title: string; icon: React.ReactNo
   </Card>
 );
 export function AboutPage() {
-  const { t, i18n } = useTranslation();
-  const profile = getProfile(t);
-  const skills = getSkills(t);
-  const faqs = getFaqs(t);
   const aboutPageSchema = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    "name": `${t('about.title')} | ${profile.name}`,
-    "description": t('about.description'),
+    "name": `About | ${profile.name}`,
+    "description": "A deeper look into my professional journey, technical skills, and personal philosophies.",
     "mainEntity": {
       "@type": "Person",
       "name": profile.name,
@@ -51,8 +46,8 @@ export function AboutPage() {
   return (
     <>
       <Seo
-        title={`${t('about.title')} | ${profile.name}`}
-        description={t('about.description')}
+        title={`About | ${profile.name}`}
+        description="A deeper look into my professional journey, technical skills, and personal philosophies."
         schema={aboutPageSchema}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -64,10 +59,10 @@ export function AboutPage() {
             className="text-center"
           >
             <h1 className="text-4xl md:text-6xl font-display font-bold text-foreground">
-              {t('about.title')}
+              About Me
             </h1>
             <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-              {t('about.description')}
+              A deeper look into my professional journey, technical skills, and personal philosophies.
             </p>
           </motion.div>
           <div className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -77,7 +72,7 @@ export function AboutPage() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              <InfoCard title={t('about.professionalIdentity')} icon={<User className="h-6 w-6 text-brand-accent-secondary" />} content={profile.professionalIdentity} />
+              <InfoCard title="Professional Identity" icon={<User className="h-6 w-6 text-brand-accent-secondary" />} content={profile.professionalIdentity} />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 20 }}
@@ -85,11 +80,11 @@ export function AboutPage() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5, delay: 0.4 }}
             >
-              <InfoCard title={t('about.analyticalStrengths')} icon={<BrainCircuit className="h-6 w-6 text-brand-accent-secondary" />} content={profile.analyticalStrengths} />
+              <InfoCard title="Analytical Strengths" icon={<BrainCircuit className="h-6 w-6 text-brand-accent-secondary" />} content={profile.analyticalStrengths} />
             </motion.div>
           </div>
           <div className="mt-16">
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-center mb-12">{t('about.toolkitTitle')}</h2>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-center mb-12">My Technical Toolkit</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {skills.map((skillCategory, index) => (
                 <motion.div
@@ -129,7 +124,7 @@ export function AboutPage() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              <InfoCard title={t('about.technicalInterests')} icon={<Lightbulb className="h-6 w-6 text-brand-accent-secondary" />} content={profile.technicalInterests} />
+              <InfoCard title="Technical Interests" icon={<Lightbulb className="h-6 w-6 text-brand-accent-secondary" />} content={profile.technicalInterests} />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -137,7 +132,7 @@ export function AboutPage() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5, delay: 0.3 }}
             >
-              <InfoCard title={t('about.academicInterests')} icon={<BookOpen className="h-6 w-6 text-brand-accent-secondary" />} content={profile.academicInterests} />
+              <InfoCard title="Academic Interests" icon={<BookOpen className="h-6 w-6 text-brand-accent-secondary" />} content={profile.academicInterests} />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -145,7 +140,7 @@ export function AboutPage() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5, delay: 0.4 }}
             >
-              <InfoCard title={t('about.personalQualities')} icon={<Heart className="h-6 w-6 text-brand-accent-secondary" />} content={profile.personalQualities} />
+              <InfoCard title="Personal Qualities" icon={<Heart className="h-6 w-6 text-brand-accent-secondary" />} content={profile.personalQualities} />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -153,7 +148,7 @@ export function AboutPage() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5, delay: 0.5 }}
             >
-              <InfoCard title={t('about.valuesMindset')} icon={<CheckCircle className="h-6 w-6 text-brand-accent-secondary" />} content={profile.valuesMindset} />
+              <InfoCard title="Values & Mindset" icon={<CheckCircle className="h-6 w-6 text-brand-accent-secondary" />} content={profile.valuesMindset} />
             </motion.div>
           </div>
           <div className="mt-8">
@@ -163,7 +158,7 @@ export function AboutPage() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5, delay: 0.6 }}
             >
-              <InfoCard title={t('about.futureVision')} icon={<Rocket className="h-6 w-6 text-brand-accent-secondary" />} content={profile.futureVision} />
+              <InfoCard title="Future Vision" icon={<Rocket className="h-6 w-6 text-brand-accent-secondary" />} content={profile.futureVision} />
             </motion.div>
           </div>
           <motion.section
@@ -174,10 +169,10 @@ export function AboutPage() {
             className="mt-16"
           >
             <h2 className="text-3xl md:text-4xl font-display font-bold text-center mb-12">
-              {t('about.faqTitle')}
+              Frequently Asked Questions
             </h2>
             <div className="max-w-3xl mx-auto">
-              <Accordion type="single" collapsible className="w-full" dir={i18n.dir()}>
+              <Accordion type="single" collapsible className="w-full">
                 {faqs.map((faq, index) => (
                   <AccordionItem value={`item-${index}`} key={index}>
                     <AccordionTrigger className="text-lg text-left">{faq.question}</AccordionTrigger>

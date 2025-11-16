@@ -12,16 +12,13 @@ import { Mail, Send, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { ContactIllustration } from '@/components/Illustrations';
 import { Seo } from '@/components/Seo';
-import { getProfile } from '@/data/content';
-import { useTranslation } from 'react-i18next';
+import { profile } from '@/data/content';
 const formSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
   email: z.string().email({ message: "Please enter a valid email address." }),
   message: z.string().min(10, { message: "Message must be at least 10 characters." }),
 });
 export function ContactPage() {
-  const { t } = useTranslation();
-  const profile = getProfile(t);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -81,10 +78,10 @@ export function ContactPage() {
             className="text-center"
           >
             <h1 className="text-4xl md:text-6xl font-display font-bold text-foreground">
-              {t('contact.title')}
+              Get in Touch
             </h1>
             <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-              {t('contact.description')}
+              Have a project in mind, a question, or just want to connect? I'd love to hear from you.
             </p>
           </motion.div>
           <div className="mt-16 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -105,9 +102,9 @@ export function ContactPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-3 text-2xl font-display">
                     <Mail className="h-6 w-6 text-brand-accent" />
-                    {t('contact.form.title')}
+                    Send Me a Message
                   </CardTitle>
-                  <CardDescription>{t('contact.form.description')}</CardDescription>
+                  <CardDescription>I'll do my best to get back to you as soon as possible.</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <Form {...form}>
@@ -118,9 +115,9 @@ export function ContactPage() {
                         render={({ field }) => (
                           <motion.div whileFocus={{ scale: 1.02 }} transition={{ type: 'spring', stiffness: 300 }}>
                             <FormItem>
-                              <FormLabel>{t('contact.form.nameLabel')}</FormLabel>
+                              <FormLabel>Name</FormLabel>
                               <FormControl>
-                                <Input placeholder={t('contact.form.namePlaceholder')} {...field} disabled={isSubmitting} />
+                                <Input placeholder="Your name" {...field} disabled={isSubmitting} />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
@@ -133,9 +130,9 @@ export function ContactPage() {
                         render={({ field }) => (
                           <motion.div whileFocus={{ scale: 1.02 }} transition={{ type: 'spring', stiffness: 300 }}>
                             <FormItem>
-                              <FormLabel>{t('contact.form.emailLabel')}</FormLabel>
+                              <FormLabel>Email</FormLabel>
                               <FormControl>
-                                <Input placeholder={t('contact.form.emailPlaceholder')} {...field} disabled={isSubmitting} />
+                                <Input placeholder="your.email@example.com" {...field} disabled={isSubmitting} />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
@@ -148,10 +145,10 @@ export function ContactPage() {
                         render={({ field }) => (
                           <motion.div whileFocus={{ scale: 1.02 }} transition={{ type: 'spring', stiffness: 300 }}>
                             <FormItem>
-                              <FormLabel>{t('contact.form.messageLabel')}</FormLabel>
+                              <FormLabel>Message</FormLabel>
                               <FormControl>
                                 <Textarea
-                                  placeholder={t('contact.form.messagePlaceholder')}
+                                  placeholder="Tell me about your project or idea..."
                                   className="resize-none"
                                   rows={6}
                                   {...field}
@@ -167,11 +164,11 @@ export function ContactPage() {
                         {isSubmitting ? (
                           <>
                             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                            {t('contact.form.submittingButton')}
+                            Sending...
                           </>
                         ) : (
                           <>
-                            {t('contact.form.submitButton')}
+                            Send Message
                             <Send className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                           </>
                         )}
