@@ -1,0 +1,287 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "footer": {
+    "connect": "Connect",
+    "stayUpdated": "Stay Updated",
+    "newsletterPrompt": "Join my newsletter to get the latest articles, projects, and insights delivered to your inbox.",
+    "description": "A personal blog and portfolio for a Full-Stack AI developer."
+  },
+  "home": {
+    "getInTouch": "Get in Touch",
+    "viewMyWork": "View My Work",
+    "skillsTitle": "Core Skills",
+    "skillsDescription": "A comprehensive look at my technical toolkit.",
+    "blogTitle": "From the Blog",
+    "blogDescription": "My latest articles and tutorials.",
+    "viewAllPosts": "View All Posts",
+    "featuredPost": "Featured"
+  },
+  "about": {
+    "title": "About Me",
+    "description": "A deeper look into my identity, skills, and vision.",
+    "toolkitTitle": "My Toolkit",
+    "faqTitle": "Frequently Asked Questions",
+    "professionalIdentity": "Professional Identity",
+    "analyticalStrengths": "Analytical Strengths",
+    "technicalInterests": "Technical Interests",
+    "academicInterests": "Academic Interests",
+    "personalQualities": "Personal Qualities",
+    "valuesMindset": "Values & Mindset",
+    "futureVision": "Future Vision"
+  },
+  "projects": {
+    "title": "My Projects",
+    "description": "A selection of projects that showcase my passion for building with modern tech.",
+    "github": "GitHub",
+    "liveDemo": "Live Demo",
+    "demoNotAvailable": "Live demo not available"
+  },
+  "blogList": {
+    "title": "The Artisan AI Blog",
+    "description": "Thoughts and explorations in AI, serverless, and modern web development.",
+    "searchPlaceholder": "Search articles...",
+    "noPostsFound": "No posts found",
+    "noPostsDescription": "Try adjusting your search or filters.",
+    "readMore": "Read More",
+    "quickView": "Quick View",
+    "recent": "Recent"
+  },
+  "blogPost": {
+    "postNotFound": "Post not found",
+    "postNotFoundDescription": "Sorry, we couldn't find the post you're looking for.",
+    "backToBlog": "Back to all posts",
+    "backToAllPosts": "Back to all posts",
+    "readingTime": "{{minutes}} min read",
+    "share": "Share:",
+    "commentsTitle": "Comments ({{count}})",
+    "leaveCommentTitle": "Leave a Comment",
+    "form": {
+      "nameLabel": "Name",
+      "namePlaceholder": "Your Name",
+      "commentLabel": "Comment",
+      "commentPlaceholder": "Share your thoughts...",
+      "submitButton": "Post Comment",
+      "submittingButton": "Posting...",
+      "firstComment": "Be the first to comment!"
+    }
+  },
+  "contact": {
+    "title": "Get In Touch",
+    "description": "Have a project in mind or just want to say hello? I'd love to hear from you.",
+    "form": {
+      "title": "Send me a message",
+      "description": "I'll get back to you as soon as possible.",
+      "nameLabel": "Name",
+      "namePlaceholder": "Your Name",
+      "emailLabel": "Email",
+      "emailPlaceholder": "your.email@example.com",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Tell me about your project or idea...",
+      "submitButton": "Send Message",
+      "submittingButton": "Sending..."
+    }
+  },
+  "languageSwitcher": {
+    "language": "Language",
+    "english": "English",
+    "persian": "Persian (فارسی)"
+  },
+  "commandMenu": {
+    "placeholder": "Type a command or search...",
+    "noResults": "No results found.",
+    "navigation": "Navigation",
+    "categories": "Categories",
+    "blogPosts": "Blog Posts",
+    "actions": "Actions",
+    "toggleTheme": "Toggle Theme",
+    "social": "Social"
+  },
+  "newsletter": {
+    "title": "Stay Updated",
+    "prompt": "Join my newsletter to get the latest articles, projects, and insights delivered to your inbox.",
+    "placeholder": "your.email@example.com"
+  },
+  "relatedPosts": {
+    "title": "Related Posts"
+  },
+  "blogFilters": {
+    "title": "Filters",
+    "sort": "Sort by",
+    "sortOptions": {
+      "newest": "Newest",
+      "oldest": "Oldest",
+      "az": "Title (A-Z)",
+      "za": "Title (Z-A)"
+    },
+    "categories": "Categories",
+    "tags": "Tags",
+    "clear": "Clear",
+    "clearAll": "Clear All Filters",
+    "results": "{{count}} selected"
+  },
+  "profile": {
+    "bio": "I build AI-powered web apps that scale on the edge. Passionate about open-source, serverless, and making AI accessible.",
+    "professionalIdentity": "I'm a Computer Engineering student with a sharp focus on AI, software development, cybersecurity, and data-driven thinking. My mindset is analytical, strategic, and solution-oriented. I enjoy working independently or in small teams and prefer environments where deep thinking and innovation matter more than routine.",
+    "analyticalStrengths": [
+      "Deep logical reasoning",
+      "Strong memory for technical and factual data",
+      "Ability to simplify complex concepts",
+      "Pattern recognition and structured thinking",
+      "Persistent problem-solving mindset"
+    ],
+    "technicalInterests": [
+      "Artificial Intelligence (Core passion)",
+      "Neural networks and future intelligent systems",
+      "Time-series forecasting",
+      "Software architecture & backend engineering",
+      "Security research and human-factor vulnerabilities (social engineering)",
+      "MLOps and deployment workflows (planned focus)"
+    ],
+    "academicInterests": [
+      "Mathematics & Physics – theory, logic, problem solving",
+      "Biology, Medicine & Human Brain Function",
+      "Geography & Country Systems (economy, population, structure, history)",
+      "Philosophy of purpose, intelligence, and evolution of systems"
+    ],
+    "personalQualities": [
+      "Strategic and independent thinker (INTJ-A personality type)",
+      "Driven by long-term purpose rather than short-term comfort",
+      "Quiet, observant, and selective with energy and people",
+      "Loyal and supportive once trust is established",
+      "Strong resilience built from real pressure and life experience"
+    ],
+    "valuesMindset": [
+      "Continuous learning",
+      "Discipline over motivation",
+      "Building real solutions",
+      "Respecting wisdom",
+      "Helping the next generation evolve",
+      "Money is a tool — not the goal. The goal is impact."
+    ],
+    "futureVision": "Advanced AI development, Global remote collaboration, Building meaningful systems, Contributing to the next wave of thinkers and creators. My first milestone: create financial stability through freelancing and apply my skills to real-world products."
+  },
+  "skills": {
+    "frontend": {
+      "category": "Frontend Development",
+      "description": "Building responsive and intuitive user interfaces with modern web technologies."
+    },
+    "backend": {
+      "category": "Backend & Full-Stack",
+      "description": "Developing robust server-side logic and APIs to power applications."
+    },
+    "nextjs": {
+      "category": "Next.js",
+      "description": "Leveraging the full power of React for production-grade applications."
+    },
+    "versionControl": {
+      "category": "Version Control",
+      "description": "Managing codebases efficiently with Git and collaborative platforms."
+    },
+    "ml_dl": {
+      "category": "Machine Learning & Deep Learning",
+      "description": "Utilizing Python's ecosystem to build and train intelligent models."
+    },
+    "ml_dl_exp": {
+      "category": "ML/DL Experience Highlights",
+      "description": "Practical application of deep learning models for various tasks."
+    },
+    "cybersecurity": {
+      "category": "Cybersecurity",
+      "description": "Understanding and applying fundamental concepts of information security."
+    }
+  },
+  "projectsData": {
+    "p1": {
+      "title": "Artisan AI Portfolio",
+      "description": "The very blog and portfolio you are currently viewing. Built with React, Vite, Tailwind CSS, and Cloudflare Workers."
+    },
+    "p2": {
+      "title": "DeepLearning-YouTube",
+      "description": "A project related to deep learning concepts and implementations, possibly from YouTube tutorials or courses."
+    },
+    "p3": {
+      "title": "Hacking-Tools",
+      "description": "A collection or development of tools for cybersecurity and ethical hacking."
+    },
+    "p4": {
+      "title": "DataScienceWithExamples",
+      "description": "Data science concepts and examples demonstrated through practical applications."
+    },
+    "p5": {
+      "title": "Linus",
+      "description": "A project potentially related to Linux systems, development, or utilities."
+    },
+    "p6": {
+      "title": "Aion",
+      "description": "A project with an intriguing name, likely involving AI or advanced computational concepts."
+    },
+    "p7": {
+      "title": "forecast-fusion",
+      "description": "A project focused on forecasting, possibly combining multiple models or data sources."
+    },
+    "p8": {
+      "title": "diabetes_prediction",
+      "description": "A machine learning project for predicting diabetes based on health data."
+    },
+    "p9": {
+      "title": "TimeSeries-Weather",
+      "description": "A time series analysis project, likely focusing on weather data forecasting."
+    },
+    "p10": {
+      "title": "time_series_transformer",
+      "description": "Implementation or application of transformer models for time series data."
+    },
+    "p11": {
+      "title": "radiography-xray-classifier",
+      "description": "A deep learning classifier for radiography or X-ray images."
+    },
+    "p12": {
+      "title": "chest-xray-disease-classifier-resnet18",
+      "description": "A chest X-ray disease classifier using the ResNet18 deep learning architecture."
+    },
+    "p13": {
+      "title": "Bitcoin Price Prediction API (GRU)",
+      "description": "An API for predicting Bitcoin prices using a Gated Recurrent Unit (GRU) model."
+    },
+    "p14": {
+      "title": "Transformer Weather Predictor",
+      "description": "A weather forecasting model utilizing the Transformer architecture for time-series prediction."
+    },
+    "p15": {
+      "title": "JavaScript Security",
+      "description": "A repository exploring common JavaScript security vulnerabilities and best practices."
+    },
+    "p16": {
+      "title": "Browser Fingerprint Collector",
+      "description": "A tool to collect browser fingerprinting data for security and user identification research."
+    },
+    "p17": {
+      "title": "WebPulse",
+      "description": "A web application monitoring or analytics tool, designed to provide real-time insights into web performance."
+    }
+  },
+  "faqs": {
+    "q1": {
+      "question": "What are your primary areas of expertise?",
+      "answer": "My core focus is on Full-Stack Development and Artificial Intelligence. On the frontend, I specialize in React and Next.js. For the backend, I'm proficient with Node.js and Python (FastAPI). In AI, I have hands-on experience with Hugging Face, PyTorch, and building RAG systems."
+    },
+    "q2": {
+      "question": "What kind of projects are you most passionate about?",
+      "answer": "I'm most passionate about building AI-powered web applications that solve real-world problems. I particularly enjoy projects involving natural language processing, time-series forecasting, and deploying models efficiently on serverless or edge infrastructure."
+    },
+    "q3": {
+      "question": "Are you available for freelance work or collaborations?",
+      "answer": "Yes, I am currently open to freelance opportunities and collaborations. My goal is to apply my skills to impactful projects while gaining more real-world experience. Feel free to reach out via the contact page or email."
+    },
+    "q4": {
+      "question": "What is your approach to problem-solving?",
+      "answer": "I have a very structured and analytical approach. I start by deeply understanding the problem, breaking it down into smaller components, and identifying patterns. I value logical reasoning and persistence, and I'm not afraid to dive deep into complex topics to find the optimal solution."
+    }
+  }
+}
