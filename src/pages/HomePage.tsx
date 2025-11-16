@@ -10,6 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Seo } from '@/components/Seo';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { formatDate } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 const iconMap: { [key: string]: React.ReactNode } = {
   "Frontend Development": <Smartphone className="h-6 w-6" />,
   "Backend & Full-Stack": <Server className="h-6 w-6" />,
@@ -20,6 +21,7 @@ const iconMap: { [key: string]: React.ReactNode } = {
   "Cybersecurity": <Shield className="h-6 w-6" />,
 };
 export function HomePage() {
+  const { t } = useTranslation();
   const homePageSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -83,10 +85,10 @@ export function HomePage() {
                   className="mt-8 flex justify-center lg:justify-start gap-4"
                 >
                   <Button asChild size="lg" className="bg-brand-accent hover:bg-brand-accent-hover text-white">
-                    <Link to="/contact">Get in Touch</Link>
+                    <Link to="/contact">{t('home.getInTouch')}</Link>
                   </Button>
                   <Button asChild size="lg" variant="outline">
-                    <Link to="/projects">View My Work</Link>
+                    <Link to="/projects">{t('home.viewMyWork')}</Link>
                   </Button>
                 </motion.div>
               </div>
@@ -104,8 +106,8 @@ export function HomePage() {
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
-              <h2 className="text-3xl md:text-4xl font-display font-bold">Core Skills</h2>
-              <p className="mt-4 text-lg text-muted-foreground">A comprehensive look at my technical toolkit.</p>
+              <h2 className="text-3xl md:text-4xl font-display font-bold">{t('home.skillsTitle')}</h2>
+              <p className="mt-4 text-lg text-muted-foreground">{t('home.skillsDescription')}</p>
             </div>
             <div className="mt-12">
               <Tabs defaultValue={skills[0].category} className="w-full">
@@ -155,8 +157,8 @@ export function HomePage() {
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
-              <h2 className="text-3xl md:text-4xl font-display font-bold">From the Blog</h2>
-              <p className="mt-4 text-lg text-muted-foreground">My latest articles and tutorials.</p>
+              <h2 className="text-3xl md:text-4xl font-display font-bold">{t('home.blogTitle')}</h2>
+              <p className="mt-4 text-lg text-muted-foreground">{t('home.blogDescription')}</p>
             </div>
             <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
               {featuredPost && (
@@ -230,7 +232,7 @@ export function HomePage() {
             </div>
             <div className="mt-12 text-center">
               <Button asChild variant="outline" size="lg">
-                <Link to="/blog">View All Posts</Link>
+                <Link to="/blog">{t('home.viewAllPosts')}</Link>
               </Button>
             </div>
           </div>

@@ -3,7 +3,9 @@ import { profile } from '@/data/content';
 import { motion } from 'framer-motion';
 import { Logo } from './Logo';
 import { NewsletterSignup } from './NewsletterSignup';
+import { useTranslation } from 'react-i18next';
 export function Footer() {
+  const { t } = useTranslation();
   return (
     <footer className="bg-muted/50 border-t">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -11,14 +13,14 @@ export function Footer() {
           <div className="flex flex-col items-center lg:items-start">
             <Logo />
             <p className="mt-4 text-sm text-muted-foreground text-center lg:text-left max-w-xs">
-              A personal blog and portfolio for a Full-Stack AI developer.
+              {t('footer.description')}
             </p>
           </div>
           <div className="flex justify-center items-start">
             <NewsletterSignup />
           </div>
           <div className="flex flex-col items-center lg:items-end">
-            <h3 className="font-display text-lg font-semibold">Connect</h3>
+            <h3 className="font-display text-lg font-semibold">{t('footer.connect')}</h3>
             <div className="flex items-center space-x-6 mt-4">
               <motion.a
                 href={profile.social.github}

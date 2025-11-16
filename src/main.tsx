@@ -12,6 +12,7 @@ import {
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { RouteErrorBoundary } from '@/components/RouteErrorBoundary';
 import '@/index.css'
+import './i18n'; // Initialize i18next
 import { AppLayout } from '@/components/layout/AppLayout';
 import { PageLoader } from '@/components/PageLoader';
 const HomePage = lazy(() => import('@/pages/HomePage').then(module => ({ default: module.HomePage })));
