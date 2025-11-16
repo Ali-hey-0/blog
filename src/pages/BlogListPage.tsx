@@ -54,7 +54,7 @@ export function BlogListPage() {
       newSearchParams.delete('page');
     }
     setSearchParams(newSearchParams, { replace: true });
-  }, [currentPage, setSearchParams]);
+  }, [currentPage, setSearchParams, searchParams]);
   const handleTagClick = (tag: string | null) => {
     const newSearchParams = new URLSearchParams(searchParams);
     if (tag) {

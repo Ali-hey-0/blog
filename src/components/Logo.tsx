@@ -19,12 +19,24 @@ export const Logo = () => {
       opacity: 1,
       transition: {
         duration: 1.5,
-        ease: 'easeInOut' as const,
+        ease: 'easeInOut',
+      },
+    },
+  };
+  const textVariants = {
+    hidden: { y: 10, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.8,
+        ease: 'easeOut',
+        delay: 0.5,
       },
     },
   };
   return (
-    <div className="flex items-center group cursor-pointer">
+    <div className="flex items-center gap-2 group cursor-pointer">
       <motion.svg
         width="32"
         height="32"
@@ -55,6 +67,14 @@ export const Logo = () => {
           variants={pathVariants}
         />
       </motion.svg>
+      <motion.span
+        className="text-xl font-bold font-display text-foreground"
+        variants={textVariants}
+        initial="hidden"
+        animate="visible"
+      >
+        Artisan AI
+      </motion.span>
     </div>
   );
 };

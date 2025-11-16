@@ -382,4 +382,160 @@ The choice between REST, GraphQL, and gRPC depends on your specific needs.
 Many modern systems even use a hybrid approach, leveraging the strengths of each technology where it makes the most sense.
     `,
   },
+  {
+    slug: "advanced-rag-techniques-beyond-the-basics",
+    title: "Advanced RAG: Beyond Naive Vector Search",
+    summary: "Level up your RAG systems by exploring techniques like re-ranking, query transformation, and hybrid search to improve relevance and accuracy.",
+    date: "2024-11-10",
+    tags: ['AI', 'RAG', 'LLM', 'Vector Search'],
+    content: `
+## The Problem with Simple RAG
+A basic Retrieval-Augmented Generation (RAG) pipeline—embedding a query, performing a vector search, and feeding the results to an LLM—is powerful but often falls short. It can struggle with complex queries, miss relevant context, and return noisy, unhelpful results. To build a production-grade system, we need more advanced techniques.
+### 1. Query Transformation
+Instead of using the user's raw query, we can transform it to be more effective for retrieval.
+*   **Hypothetical Document Embeddings (HyDE):** Generate a hypothetical answer to the query first, embed that answer, and use the resulting vector for the search. This often aligns better with the embedded document chunks.
+*   **Multi-Query Retrieval:** Use an LLM to generate several variations of the user's query from different perspectives, run a search for each, and combine the results.
+### 2. Re-Ranking
+Vector search is great for finding a broad set of potentially relevant documents, but it's not perfect. A re-ranking step can significantly improve the final quality.
+*   **Cross-Encoders:** After retrieving the top-k documents from your vector store, use a more powerful (but slower) cross-encoder model to re-score their relevance to the original query. This allows for more nuanced semantic understanding.
+\`\`\`python
+# Conceptual example of re-ranking
+from sentence_transformers.cross_encoder import CrossEncoder
+model = CrossEncoder('cross-encoder/ms-marco-MiniLM-L-6-v2')
+retrieved_docs = vector_store.search(query, k=50)
+scores = model.predict([(query, doc.page_content) for doc in retrieved_docs])
+# Combine scores with original vector search scores
+# and select the new top-k documents
+\`\`\`
+### 3. Hybrid Search
+Don't rely solely on semantic (vector) search. Combining it with traditional keyword (lexical) search can capture the best of both worlds. Keywords are excellent for matching specific terms, names, or acronyms that vector search might miss. Tools like Elasticsearch or specialized vector databases often have built-in hybrid search capabilities.
+## Conclusion
+Building a robust RAG system is an iterative process. By moving beyond naive vector search and incorporating techniques like query transformation, re-ranking, and hybrid search, you can create AI applications that are significantly more accurate, reliable, and useful.
+    `,
+  },
+  {
+    slug: "deploying-pytorch-models-on-the-edge",
+    title: "Deploying PyTorch Models to the Edge with ONNX and Cloudflare Workers",
+    summary: "A step-by-step guide on converting a PyTorch model to the ONNX format and deploying it for serverless inference on Cloudflare Workers AI.",
+    date: "2024-11-05",
+    tags: ['PyTorch', 'ONNX', 'Cloudflare Workers', 'Edge AI'],
+    content: `
+## Why Deploy to the Edge?
+Deploying models directly on an edge network like Cloudflare's offers ultra-low latency for users worldwide, automatic scaling, and a simplified operational model. It's perfect for real-time inference tasks where speed is critical.
+### Step 1: Convert Your PyTorch Model to ONNX
+ONNX (Open Neural Network Exchange) is an open format for representing machine learning models. It acts as an intermediary, allowing us to move our model from PyTorch to a platform like Workers AI.
+\`\`\`python
+import torch
+# Assume 'model' is your trained PyTorch model
+# and 'dummy_input' is a tensor with the correct input shape
+torch.onnx.export(model,
+                  dummy_input,
+                  "model.onnx",
+                  export_params=True,
+                  opset_version=11,
+                  input_names=['input'],
+                  output_names=['output'],
+                  dynamic_axes={'input': {0: 'batch_size'},
+                                'output': {0: 'batch_size'}})
+print("Model converted to ONNX successfully!")
+\`\`\`
+### Step 2: Set up Your Cloudflare Worker
+With your \`model.onnx\` file, you can now create a Cloudflare Worker to serve it. Workers AI makes this incredibly simple. You can upload your model via the dashboard or using the Wrangler CLI.
+### Step 3: Write the Inference Code
+Your worker code will receive a request, process the input, and run it through the deployed ONNX model using the Workers AI binding.
+\`\`\`typescript
+// worker.ts
+export default {
+  async fetch(request, env) {
+    const ai = new Ai(env.AI);
+    // Assuming the input is an image or other data
+    const inputs = await processRequest(request);
+    const response = await ai.run(
+      '@cf/your-account/your-onnx-model', // Model name in Workers AI
+      { input: [inputs] }
+    );
+    return new Response(JSON.stringify(response));
+  }
+}
+\`\`\`
+## Conclusion
+The combination of PyTorch, ONNX, and Cloudflare Workers provides a powerful and efficient pipeline for deploying machine learning models. By converting models to a standardized format and leveraging serverless edge computing, you can build highly performant and scalable AI applications with minimal infrastructure management.
+    `,
+  },
+  {
+    slug: "the-art-of-prompt-engineering",
+    title: "The Art of Prompt Engineering: A Practical Guide",
+    summary: "An introduction to the core principles of prompt engineering, including techniques like zero-shot, few-shot, and chain-of-thought prompting.",
+    date: "2024-10-30",
+    tags: ['AI', 'LLM', 'Prompt Engineering'],
+    content: `
+## More Than Just Asking Questions
+Prompt engineering is the science and art of designing effective inputs for Large Language Models (LLMs) to elicit desired outputs. A well-crafted prompt can be the difference between a generic, unhelpful response and a precise, insightful one.
+### Core Techniques
+1.  **Zero-Shot Prompting:** The simplest form. You ask the model to perform a task without giving it any examples.
+    > **Prompt:** "Classify the following text as positive, negative, or neutral: 'I absolutely loved the movie!'"
+2.  **Few-Shot Prompting:** You provide the model with a few examples (shots) of the task before asking it to perform on a new input. This gives the model context and helps it understand the desired format and reasoning.
+    > **Prompt:**
+    > Text: "The service was terrible."
+    > Sentiment: Negative
+    >
+    > Text: "The food was decent, but not amazing."
+    > Sentiment: Neutral
+    >
+    > Text: "I had a wonderful experience."
+    > Sentiment: Positive
+    >
+    > Text: "The plot was a bit confusing."
+    > Sentiment:
+3.  **Chain-of-Thought (CoT) Prompting:** This technique encourages the model to "think step by step." By providing examples where the reasoning process is explicitly laid out, you guide the model to break down complex problems, leading to more accurate results, especially for mathematical or logical tasks.
+    > **Prompt:** "Q: A juggler has 16 balls. Half are golf balls, and half of the golf balls are blue. How many blue golf balls are there?
+    > A: The juggler has 16 balls in total. Half of them are golf balls, so there are 16 / 2 = 8 golf balls. Half of the golf balls are blue, so there are 8 / 2 = 4 blue golf balls. The answer is 4.
+    >
+    > Q: There are 15 trees in the grove. Grove workers will plant trees in the grove today. After they are done, there will be 21 trees. How many trees did the grove workers plant today?
+    > A:"
+## Best Practices
+*   **Be Specific and Clear:** Avoid ambiguity. Provide as much context as necessary.
+*   **Assign a Persona:** Tell the model to act as an expert in a certain field (e.g., "You are an expert Python programmer...").
+*   **Iterate and Refine:** Prompt engineering is an iterative process. Start simple, analyze the output, and refine your prompt based on the results.
+Mastering these techniques is a crucial skill for anyone looking to leverage the full potential of modern LLMs.
+    `,
+  },
+  {
+    slug: "full-stack-observability-for-web-apps",
+    title: "Full-Stack Observability for Modern Web Applications",
+    summary: "A guide to implementing a holistic observability strategy, covering frontend monitoring, backend tracing, and log aggregation to quickly diagnose and resolve issues.",
+    date: "2024-10-25",
+    tags: ['DevOps', 'Observability', 'Full-Stack', 'Monitoring'],
+    content: `
+## Beyond Monitoring: Understanding the 'Why'
+Traditional monitoring tells you *when* something is wrong (e.g., a server is down). Observability, on the other hand, gives you the tools to understand *why* it's wrong. It's built on three pillars: logs, metrics, and traces.
+### 1. Frontend Monitoring (Real User Monitoring - RUM)
+This is about understanding the user's actual experience.
+*   **Performance Metrics:** Track metrics like First Contentful Paint (FCP), Largest Contentful Paint (LCP), and Interaction to Next Paint (INP).
+*   **Error Tracking:** Capture and aggregate JavaScript errors that occur in your users' browsers. Tools like Sentry or Cloudflare Browser Insights are invaluable here.
+*   **Session Replays:** Record user sessions to see exactly what they did leading up to an error.
+### 2. Backend Tracing (Distributed Tracing)
+In a microservices or serverless architecture, a single user request can traverse multiple services. Distributed tracing allows you to follow that request from start to finish.
+*   **Trace ID:** A unique ID is attached to the initial request and propagated through every service it touches.
+*   **Spans:** Each unit of work (e.g., an API call, a database query) within a trace is called a span.
+*   **Visualization:** Tools like Jaeger, Zipkin, or Datadog APM visualize these traces as flame graphs, making it easy to spot bottlenecks.
+\`\`\`typescript
+// Example: OpenTelemetry instrumentation in a Node.js/Hono app
+import { Hono } from 'hono'
+import { instrument } from '@microlabs/otel-cf-workers'
+const app = new Hono()
+app.get('/', (c) => c.text('Hello World!'))
+export default instrument(app, {
+  // OTel configuration
+})
+\`\`\`
+### 3. Centralized Logging
+Don't let your logs be scattered across dozens of services or serverless function outputs.
+*   **Structured Logs:** Log in a structured format like JSON. This makes them machine-readable and easy to query.
+*   **Log Aggregation:** Ship logs from all your services to a centralized platform like Grafana Loki, Elasticsearch (ELK Stack), or Logtail.
+*   **Correlation:** A good logging platform will allow you to correlate logs with traces, so you can jump from a specific error log directly to the trace that caused it.
+## A Holistic Approach
+By combining frontend monitoring, backend tracing, and centralized logging, you create a powerful, full-stack observability platform. This holistic view is essential for building, maintaining, and debugging the complex, distributed applications of today.
+    `,
+  },
 ];

@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X, Feather } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
+import { Logo } from './Logo';
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
@@ -19,9 +20,8 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link to="/" className="flex items-center gap-2 text-xl font-bold font-display group">
-            <Feather className="text-brand-accent h-6 w-6 transition-transform duration-300 group-hover:rotate-12" />
-            Artisan AI
+          <Link to="/">
+            <Logo />
           </Link>
           <nav className="hidden md:flex items-center space-x-1">
             {navLinks.map((link) => (

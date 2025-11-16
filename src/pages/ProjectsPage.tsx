@@ -30,7 +30,11 @@ export function ProjectsPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ y: -5, scale: 1.02, boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)' }}
+              whileHover={{ 
+                y: -5, 
+                scale: 1.02, 
+                boxShadow: '0 0 25px hsl(var(--brand-accent-secondary) / 0.3)' 
+              }}
             >
               <Card className="h-full flex flex-col">
                 <CardHeader>
