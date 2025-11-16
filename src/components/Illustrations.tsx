@@ -1,77 +1,44 @@
 import { motion } from 'framer-motion';
 export const HeroIllustration = ({ className }: { className?: string }) => (
   <motion.div
-    initial="hidden"
-    animate="visible"
+    initial={{ opacity: 0, scale: 0.8 }}
+    animate={{ opacity: 1, scale: 1 }}
+    transition={{ duration: 0.8, delay: 0.4, ease: 'backOut' }}
     className={className}
   >
     <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto">
-      <motion.g
-        variants={{
-          hidden: { opacity: 0 },
-          visible: { opacity: 1, transition: { staggerChildren: 0.2, delayChildren: 0.5 } }
-        }}
-      >
-        <motion.rect
-          x="50" y="50" width="200" height="150" rx="12"
-          className="stroke-brand-accent"
-          strokeWidth="2"
-          variants={{
-            hidden: { pathLength: 0 },
-            visible: { pathLength: 1, transition: { duration: 1, ease: "easeInOut" } }
-          }}
-        />
-        <motion.g
-          animate={{ y: [-3, 3, -3] }}
-          transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <motion.circle
-            cx="300" cy="100" r="40"
-            className="fill-brand-accent/20 stroke-brand-accent"
-            strokeWidth="2"
-            variants={{
-              hidden: { scale: 0, opacity: 0 },
-              visible: { scale: 1, opacity: 1, transition: { duration: 0.5, ease: 'easeOut' } }
-            }}
-          />
-          <motion.circle
-            cx="300" cy="100" r="8"
-            className="fill-brand-accent"
-            animate={{ scale: [1, 1.5, 1] }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          />
-        </motion.g>
-        <motion.path
-          d="M70 180 Q 150 120, 230 180"
-          className="stroke-foreground/50"
-          strokeWidth="2"
-          strokeDasharray="4 4"
-          variants={{
-            hidden: { pathLength: 0 },
-            visible: { pathLength: 1, transition: { duration: 1, ease: "easeInOut" } }
-          }}
-        />
-        <motion.rect
-          x="250" y="180" width="100" height="70" rx="8"
-          className="fill-muted"
-          variants={{
-            hidden: { y: 30, opacity: 0 },
-            visible: { y: 0, opacity: 1, transition: { duration: 0.5, ease: 'easeOut' } }
-          }}
-        />
-        <motion.circle
-          cx="80" cy="80" r="5" className="fill-brand-accent-secondary"
-          variants={{ hidden: { scale: 0 }, visible: { scale: 1 } }}
-          animate={{ y: [0, -10, 0], x: [0, 5, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-        />
-        <motion.circle
-          cx="220" cy="70" r="3" className="fill-brand-accent-secondary/50"
-          variants={{ hidden: { scale: 0 }, visible: { scale: 1 } }}
-          animate={{ y: [0, 10, 0], x: [0, -5, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-        />
-      </motion.g>
+      <motion.rect
+        x="50" y="50" width="200" height="150" rx="12"
+        className="stroke-brand-accent"
+        strokeWidth="2"
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ duration: 1, ease: "easeInOut" }}
+      />
+      <motion.circle
+        cx="300" cy="100" r="40"
+        className="fill-brand-accent/20 stroke-brand-accent"
+        strokeWidth="2"
+        initial={{ scale: 0, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 0.5, delay: 0.8, ease: 'easeOut' }}
+      />
+      <motion.path
+        d="M70 180 Q 150 120, 230 180"
+        className="stroke-foreground/50"
+        strokeWidth="2"
+        strokeDasharray="4 4"
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ duration: 1, delay: 1, ease: "easeInOut" }}
+      />
+      <motion.rect
+        x="250" y="180" width="100" height="70" rx="8"
+        className="fill-muted"
+        initial={{ y: 30, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5, delay: 1.2, ease: 'easeOut' }}
+      />
     </svg>
   </motion.div>
 );
@@ -97,10 +64,7 @@ export const AboutIllustration = ({ className }: { className?: string }) => (
   </svg>
 );
 export const ContactIllustration = ({ className }: { className?: string }) => (
-  <motion.svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}
-    animate={{ y: [-2, 2, -2] }}
-    transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-  >
+  <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
     <motion.path
       d="M20 50 L 100 110 L 180 50 L 180 150 L 20 150 Z"
       className="stroke-brand-accent"
@@ -123,13 +87,6 @@ export const ContactIllustration = ({ className }: { className?: string }) => (
       initial={{ scale: 0 }}
       animate={{ scale: 1 }}
       transition={{ duration: 0.5, delay: 1.5, ease: 'backOut' }}
-    >
-      <animate
-        attributeName="r"
-        values="10;12;10"
-        dur="1.5s"
-        repeatCount="indefinite"
-      />
-    </motion.circle>
-  </motion.svg>
+    />
+  </svg>
 );

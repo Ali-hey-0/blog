@@ -5,6 +5,7 @@ import { profile, skills, blogPosts } from '@/data/content';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { HeroIllustration } from '@/components/Illustrations';
 const iconMap: { [key: string]: React.ReactNode } = {
   Frontend: <Code className="h-8 w-8 text-brand-accent" />,
   Backend: <Server className="h-8 w-8 text-brand-accent" />,
@@ -15,45 +16,50 @@ export function HomePage() {
   return (
     <div className="animate-fade-in">
       {/* Hero Section */}
-      <section className="py-24 md:py-32 lg:py-40 text-center">
+      <section className="py-24 md:py-32 lg:py-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-4xl sm:text-5xl md:text-7xl font-display font-extrabold tracking-tight text-foreground"
-          >
-            {profile.name}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="mt-4 text-lg md:text-2xl font-display text-brand-accent"
-          >
-            {profile.profession}
-          </motion.p>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-6 max-w-2xl mx-auto text-lg text-muted-foreground"
-          >
-            {profile.bio}
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="mt-8 flex justify-center gap-4"
-          >
-            <Button asChild size="lg" className="bg-brand-accent hover:bg-brand-accent-hover text-white">
-              <Link to="/contact">Get in Touch</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link to="/projects">View My Work</Link>
-            </Button>
-          </motion.div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="text-center lg:text-left">
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="text-4xl sm:text-5xl md:text-7xl font-display font-extrabold tracking-tight text-foreground"
+              >
+                {profile.name}
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="mt-4 text-lg md:text-2xl font-display text-brand-accent"
+              >
+                {profile.profession}
+              </motion.p>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="mt-6 max-w-2xl mx-auto lg:mx-0 text-lg text-muted-foreground"
+              >
+                {profile.bio}
+              </motion.p>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+                className="mt-8 flex justify-center lg:justify-start gap-4"
+              >
+                <Button asChild size="lg" className="bg-brand-accent hover:bg-brand-accent-hover text-white">
+                  <Link to="/contact">Get in Touch</Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link to="/projects">View My Work</Link>
+                </Button>
+              </motion.div>
+            </div>
+            <HeroIllustration className="hidden lg:block" />
+          </div>
         </div>
       </section>
       {/* Skills Section */}
@@ -68,8 +74,9 @@ export function HomePage() {
               <motion.div
                 key={skill.category}
                 initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
               >
                 <Card className="text-center h-full">
                   <CardHeader>
@@ -103,8 +110,9 @@ export function HomePage() {
               <motion.div
                 key={post.slug}
                 initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
               >
                 <Card className="h-full flex flex-col hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                   <CardHeader>

@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
 import { User, Code, Cpu, Server } from 'lucide-react';
+import { AboutIllustration } from '@/components/Illustrations';
 const iconMap: { [key: string]: React.ReactNode } = {
   Frontend: <Code className="h-6 w-6 text-brand-accent" />,
   Backend: <Server className="h-6 w-6 text-brand-accent" />,
@@ -41,6 +42,7 @@ export function AboutPage() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
+                <AboutIllustration className="w-48 h-auto mx-auto mb-6" />
                 <p>
                   I'm {profile.name}, a {profile.profession} based in {profile.location}. My passion lies at the intersection of web development and artificial intelligence. I thrive on building scalable, efficient, and intelligent applications that solve real-world problems.
                 </p>
