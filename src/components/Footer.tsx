@@ -1,4 +1,4 @@
-import { Github, Mail, Feather } from 'lucide-react';
+import { Github, Mail, Feather, Send } from 'lucide-react';
 import { profile } from '@/data/content';
 export function Footer() {
   return (
@@ -18,6 +18,15 @@ export function Footer() {
               aria-label="GitHub"
             >
               <Github className="h-6 w-6" />
+            </a>
+            <a
+              href={profile.social.telegram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+              aria-label="Telegram"
+            >
+              <Send className="h-6 w-6" />
             </a>
             <a
               href={`mailto:${profile.email}`}

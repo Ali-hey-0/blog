@@ -2,14 +2,26 @@ import { profile, skills } from '@/data/content';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
-import { User, Code, Cpu, Server } from 'lucide-react';
-import { AboutIllustration } from '@/components/Illustrations';
-const iconMap: { [key: string]: React.ReactNode } = {
-  Frontend: <Code className="h-6 w-6 text-brand-accent" />,
-  Backend: <Server className="h-6 w-6 text-brand-accent" />,
-  'AI/ML': <Cpu className="h-6 w-6 text-brand-accent" />,
-  'DevOps & Cloud': <Server className="h-6 w-6 text-brand-accent" />,
-};
+import { User, BrainCircuit, Code, Microscope, Heart, Shield, GitBranch, Target, CheckCircle, Lightbulb, Rocket, BookOpen } from 'lucide-react';
+const InfoCard = ({ title, icon, content }: { title: string; icon: React.ReactNode; content: string | string[] }) => (
+  <Card className="h-full">
+    <CardHeader>
+      <CardTitle className="flex items-center gap-3 text-xl font-display">
+        {icon}
+        {title}
+      </CardTitle>
+    </CardHeader>
+    <CardContent>
+      {Array.isArray(content) ? (
+        <ul className="space-y-2 list-disc list-inside text-muted-foreground">
+          {content.map((item, i) => <li key={i}>{item}</li>)}
+        </ul>
+      ) : (
+        <p className="text-muted-foreground leading-relaxed">{content}</p>
+      )}
+    </CardContent>
+  </Card>
+);
 export function AboutPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -24,63 +36,94 @@ export function AboutPage() {
             About Me
           </h1>
           <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            A glimpse into my professional journey and technical toolkit.
+            A deeper look into my identity, skills, and vision.
           </p>
         </motion.div>
-        <div className="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+        <div className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-8">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="lg:col-span-2 space-y-8 text-lg text-muted-foreground leading-relaxed"
           >
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-3 text-2xl font-display">
-                  <User className="h-6 w-6 text-brand-accent" />
-                  My Story
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <AboutIllustration className="w-48 h-auto mx-auto mb-6" />
-                <p>
-                  I'm {profile.name}, a {profile.profession} based in {profile.location}. My passion lies at the intersection of web development and artificial intelligence. I thrive on building scalable, efficient, and intelligent applications that solve real-world problems.
-                </p>
-                <p>
-                  My journey began with a curiosity for how the web works, which quickly evolved into a deep dive into full-stack development. I've honed my skills in creating seamless user experiences with modern frontend frameworks and building robust, scalable backends.
-                </p>
-                <p>
-                  The rise of accessible AI opened up a new frontier for me. I'm fascinated by the potential of Large Language Models and serverless technology to create a new generation of applications. My focus is on leveraging edge computing to make AI faster, more accessible, and more private. I'm a firm believer in open-source and contribute to the community whenever I can.
-                </p>
-              </CardContent>
-            </Card>
+            <InfoCard title="Professional Identity" icon={<User className="h-6 w-6 text-brand-accent" />} content={profile.professionalIdentity} />
           </motion.div>
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
-            className="space-y-8"
           >
-            <h2 className="text-3xl font-display font-bold text-center lg:text-left">My Toolkit</h2>
+            <InfoCard title="Analytical Strengths" icon={<BrainCircuit className="h-6 w-6 text-brand-accent" />} content={profile.analyticalStrengths} />
+          </motion.div>
+        </div>
+        <div className="mt-16">
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-center mb-12">My Toolkit</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {skills.map((skillCategory, index) => (
-              <Card key={index}>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-3 text-xl font-display">
-                    {iconMap[skillCategory.category] || <Code className="h-6 w-6 text-brand-accent" />}
-                    {skillCategory.category}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-wrap gap-2">
-                    {skillCategory.technologies.map((tech) => (
-                      <Badge key={tech} variant="secondary" className="text-sm">
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+              >
+                <Card className="h-full">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-3 text-xl font-display">
+                      {index < 2 ? <Code className="h-6 w-6 text-brand-accent" /> : index < 4 ? <GitBranch className="h-6 w-6 text-brand-accent" /> : index < 6 ? <BrainCircuit className="h-6 w-6 text-brand-accent" /> : <Shield className="h-6 w-6 text-brand-accent" />}
+                      {skillCategory.category}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground mb-4">{skillCategory.description}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {skillCategory.technologies.map((tech) => (
+                        <Badge key={tech} variant="secondary" className="text-sm">
+                          {tech}
+                        </Badge>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
             ))}
+          </div>
+        </div>
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
+            <InfoCard title="Technical Interests" icon={<Lightbulb className="h-6 w-6 text-brand-accent" />} content={profile.technicalInterests} />
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+          >
+            <InfoCard title="Academic Interests" icon={<BookOpen className="h-6 w-6 text-brand-accent" />} content={profile.academicInterests} />
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+          >
+            <InfoCard title="Personal Qualities" icon={<Heart className="h-6 w-6 text-brand-accent" />} content={profile.personalQualities} />
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.5 }}
+          >
+            <InfoCard title="Values & Mindset" icon={<CheckCircle className="h-6 w-6 text-brand-accent" />} content={profile.valuesMindset} />
+          </motion.div>
+        </div>
+        <div className="mt-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.6 }}
+          >
+            <InfoCard title="Future Vision" icon={<Rocket className="h-6 w-6 text-brand-accent" />} content={profile.futureVision} />
           </motion.div>
         </div>
       </div>

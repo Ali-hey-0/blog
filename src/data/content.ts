@@ -6,24 +6,82 @@ export const profile = {
   email: "aliheydari1381doc@gmail.com",
   social: {
     github: "https://github.com/ali-hey-0",
+    telegram: "https://t.me/ALI_HEYda",
   },
+  professionalIdentity: "I’m a Computer Engineering student with a sharp focus on AI, software development, cybersecurity, and data-driven thinking. My mindset is analytical, strategic, and solution-oriented. I enjoy working independently or in small teams and prefer environments where deep thinking and innovation matter more than routine.",
+  analyticalStrengths: [
+    "Deep logical reasoning",
+    "Strong memory for technical and factual data",
+    "Ability to simplify complex concepts",
+    "Pattern recognition and structured thinking",
+    "Persistent problem-solving mindset",
+  ],
+  technicalInterests: [
+    "Artificial Intelligence (Core passion)",
+    "Neural networks and future intelligent systems",
+    "Time-series forecasting",
+    "Software architecture & backend engineering",
+    "Security research and human-factor vulnerabilities (social engineering)",
+    "MLOps and deployment workflows (planned focus)",
+  ],
+  academicInterests: [
+    "Mathematics & Physics – theory, logic, problem solving",
+    "Biology, Medicine & Human Brain Function",
+    "Geography & Country Systems (economy, population, structure, history)",
+    "Philosophy of purpose, intelligence, and evolution of systems",
+  ],
+  personalQualities: [
+    "Strategic and independent thinker (INTJ-A personality type)",
+    "Driven by long-term purpose rather than short-term comfort",
+    "Quiet, observant, and selective with energy and people",
+    "Loyal and supportive once trust is established",
+    "Strong resilience built from real pressure and life experience",
+  ],
+  valuesMindset: [
+    "Continuous learning",
+    "Discipline over motivation",
+    "Building real solutions",
+    "Respecting wisdom",
+    "Helping the next generation evolve",
+    "Money is a tool — not the goal. The goal is impact.",
+  ],
+  futureVision: "Advanced AI development, Global remote collaboration, Building meaningful systems, Contributing to the next wave of thinkers and creators. My first milestone: create financial stability through freelancing and apply my skills to real-world products.",
 };
 export const skills = [
   {
-    category: "Frontend",
-    technologies: ["React", "Next.js", "Tailwind CSS", "TypeScript", "Framer Motion"],
+    category: "Frontend Development",
+    description: "Building responsive and intuitive user interfaces with modern web technologies.",
+    technologies: ["HTML", "CSS", "Bootstrap", "JavaScript", "React", "Material UI", "Tailwind CSS"],
   },
   {
-    category: "Backend",
-    technologies: ["Node.js", "Python", "FastAPI", "Hono", "Cloudflare Workers"],
+    category: "Backend & Full-Stack",
+    description: "Developing robust server-side logic and APIs to power applications.",
+    technologies: ["Node.js", "PHP", "Express", "MySQL", "MongoDB", "FastAPI"],
   },
   {
-    category: "AI/ML",
-    technologies: ["Hugging Face", "LangChain", "RAG", "LLM Fine-Tuning", "Vector DBs"],
+    category: "Next.js",
+    description: "Leveraging the full power of React for production-grade applications.",
+    technologies: ["App Router", "Page Router", "Server Components", "API Routes", "Vercel"],
   },
   {
-    category: "DevOps & Cloud",
-    technologies: ["Cloudflare", "Docker", "CI/CD", "GitHub Actions", "Vercel"],
+    category: "Version Control",
+    description: "Managing codebases efficiently with Git and collaborative platforms.",
+    technologies: ["Git", "GitHub", "Workflows", "Pull Requests", "Repo Structuring"],
+  },
+  {
+    category: "Machine Learning & Deep Learning",
+    description: "Utilizing Python's ecosystem to build and train intelligent models.",
+    technologies: ["NumPy", "Pandas", "Scikit-learn", "Matplotlib", "HuggingFace Transformers", "PyTorch"],
+  },
+  {
+    category: "ML/DL Experience Highlights",
+    description: "Practical application of deep learning models for various tasks.",
+    technologies: ["LSTM for NLP", "Bidirectional LSTM/GRU for Forecasting", "Fine-tuned BERT"],
+  },
+  {
+    category: "Cybersecurity",
+    description: "Understanding and applying fundamental concepts of information security.",
+    technologies: ["Linux (Kali, Ubuntu)", "Penetration Testing", "SQL Injection", "InfoSec Methodologies"],
   },
 ];
 export const projects = [
