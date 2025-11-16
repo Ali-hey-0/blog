@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Code, BrainCircuit, GitBranch, Shield, Server, Smartphone, Database, Layers } from 'lucide-react';
-import { getProfile, getSkills, blogPosts } from '@/data/content';
+import { getProfile, getSkills, getBlogPosts } from '@/data/content';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -30,6 +30,7 @@ export function HomePage() {
   const { t, i18n } = useTranslation();
   const profile = getProfile(t);
   const skills = getSkills(t);
+  const blogPosts = getBlogPosts(t);
   const homePageSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
