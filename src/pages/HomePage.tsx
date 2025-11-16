@@ -7,11 +7,11 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from '@/components/ui/badge';
 import { HeroIllustration } from '@/components/Illustrations';
 const iconMap: { [key: string]: React.ReactNode } = {
-  "Frontend Development": <Code className="h-8 w-8 text-brand-accent" />,
-  "Backend & Full-Stack": <Code className="h-8 w-8 text-brand-accent" />,
-  "Machine Learning & Deep Learning": <BrainCircuit className="h-8 w-8 text-brand-accent" />,
-  "Version Control": <GitBranch className="h-8 w-8 text-brand-accent" />,
-  "Cybersecurity": <Shield className="h-8 w-8 text-brand-accent" />,
+  "Frontend Development": <Code className="h-8 w-8 text-brand-accent-secondary" />,
+  "Backend & Full-Stack": <Code className="h-8 w-8 text-brand-accent-secondary" />,
+  "Machine Learning & Deep Learning": <BrainCircuit className="h-8 w-8 text-brand-accent-secondary" />,
+  "Version Control": <GitBranch className="h-8 w-8 text-brand-accent-secondary" />,
+  "Cybersecurity": <Shield className="h-8 w-8 text-brand-accent-secondary" />,
 };
 const featuredSkills = skills.filter(s =>
   ["Frontend Development", "Backend & Full-Stack", "Machine Learning & Deep Learning", "Cybersecurity"].includes(s.category)

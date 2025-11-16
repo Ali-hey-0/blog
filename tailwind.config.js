@@ -97,6 +97,8 @@ export default {
           text: 'hsl(var(--brand-text))',
           accent: 'hsl(var(--brand-accent))',
           'accent-hover': 'hsl(var(--brand-accent-hover))',
+          'accent-secondary': 'hsl(var(--brand-accent-secondary))',
+          'accent-secondary-hover': 'hsl(var(--brand-accent-secondary-hover))',
         },
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',

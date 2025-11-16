@@ -45,14 +45,14 @@ export function AboutPage() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <InfoCard title="Professional Identity" icon={<User className="h-6 w-6 text-brand-accent" />} content={profile.professionalIdentity} />
+            <InfoCard title="Professional Identity" icon={<User className="h-6 w-6 text-brand-accent-secondary" />} content={profile.professionalIdentity} />
           </motion.div>
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
           >
-            <InfoCard title="Analytical Strengths" icon={<BrainCircuit className="h-6 w-6 text-brand-accent" />} content={profile.analyticalStrengths} />
+            <InfoCard title="Analytical Strengths" icon={<BrainCircuit className="h-6 w-6 text-brand-accent-secondary" />} content={profile.analyticalStrengths} />
           </motion.div>
         </div>
         <div className="mt-16">
@@ -68,7 +68,7 @@ export function AboutPage() {
                 <Card className="h-full">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-3 text-xl font-display">
-                      {index < 2 ? <Code className="h-6 w-6 text-brand-accent" /> : index < 4 ? <GitBranch className="h-6 w-6 text-brand-accent" /> : index < 6 ? <BrainCircuit className="h-6 w-6 text-brand-accent" /> : <Shield className="h-6 w-6 text-brand-accent" />}
+                      {index < 2 ? <Code className="h-6 w-6 text-brand-accent-secondary" /> : index < 4 ? <GitBranch className="h-6 w-6 text-brand-accent-secondary" /> : index < 6 ? <BrainCircuit className="h-6 w-6 text-brand-accent-secondary" /> : <Shield className="h-6 w-6 text-brand-accent-secondary" />}
                       {skillCategory.category}
                     </CardTitle>
                   </CardHeader>
@@ -93,28 +93,28 @@ export function AboutPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <InfoCard title="Technical Interests" icon={<Lightbulb className="h-6 w-6 text-brand-accent" />} content={profile.technicalInterests} />
+            <InfoCard title="Technical Interests" icon={<Lightbulb className="h-6 w-6 text-brand-accent-secondary" />} content={profile.technicalInterests} />
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            <InfoCard title="Academic Interests" icon={<BookOpen className="h-6 w-6 text-brand-accent" />} content={profile.academicInterests} />
+            <InfoCard title="Academic Interests" icon={<BookOpen className="h-6 w-6 text-brand-accent-secondary" />} content={profile.academicInterests} />
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
           >
-            <InfoCard title="Personal Qualities" icon={<Heart className="h-6 w-6 text-brand-accent" />} content={profile.personalQualities} />
+            <InfoCard title="Personal Qualities" icon={<Heart className="h-6 w-6 text-brand-accent-secondary" />} content={profile.personalQualities} />
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.5 }}
           >
-            <InfoCard title="Values & Mindset" icon={<CheckCircle className="h-6 w-6 text-brand-accent" />} content={profile.valuesMindset} />
+            <InfoCard title="Values & Mindset" icon={<CheckCircle className="h-6 w-6 text-brand-accent-secondary" />} content={profile.valuesMindset} />
           </motion.div>
         </div>
         <div className="mt-8">
@@ -123,7 +123,7 @@ export function AboutPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.6 }}
           >
-            <InfoCard title="Future Vision" icon={<Rocket className="h-6 w-6 text-brand-accent" />} content={profile.futureVision} />
+            <InfoCard title="Future Vision" icon={<Rocket className="h-6 w-6 text-brand-accent-secondary" />} content={profile.futureVision} />
           </motion.div>
         </div>
       </div>
