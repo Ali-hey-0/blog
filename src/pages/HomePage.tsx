@@ -7,7 +7,6 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from '@/components/ui/badge';
 import { HeroIllustration } from '@/components/Illustrations';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { cn } from '@/lib/utils';
 import { Seo } from '@/components/Seo';
 const iconMap: { [key: string]: React.ReactNode } = {
   "Frontend Development": <Smartphone className="h-6 w-6" />,
@@ -38,7 +37,11 @@ export function HomePage() {
   };
   return (
     <>
-      <Seo schema={homePageSchema} />
+      <Seo
+        title={`${profile.name} | ${profile.profession}`}
+        description={profile.bio}
+        schema={homePageSchema}
+      />
       <div className="animate-fade-in">
         {/* Hero Section */}
         <section className="py-24 md:py-32 lg:py-40">

@@ -2,7 +2,8 @@ import { profile, skills } from '@/data/content';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
-import { User, BrainCircuit, Code, Microscope, Heart, Shield, GitBranch, Target, CheckCircle, Lightbulb, Rocket, BookOpen } from 'lucide-react';
+import { User, BrainCircuit, Code, Heart, Shield, GitBranch, CheckCircle, Lightbulb, Rocket, BookOpen } from 'lucide-react';
+import { Seo } from '@/components/Seo';
 const InfoCard = ({ title, icon, content }: { title: string; icon: React.ReactNode; content: string | string[] }) => (
   <Card className="h-full">
     <CardHeader>
@@ -23,119 +24,139 @@ const InfoCard = ({ title, icon, content }: { title: string; icon: React.ReactNo
   </Card>
 );
 export function AboutPage() {
+  const aboutPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": `About ${profile.name}`,
+    "description": "A deeper look into my identity, skills, and vision.",
+    "mainEntity": {
+      "@type": "Person",
+      "name": profile.name,
+      "jobTitle": profile.profession,
+      "description": profile.bio,
+      "url": "https://artisan-ai-blog.pages.dev/about"
+    }
+  };
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="py-16 md:py-24 lg:py-32">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center"
-        >
-          <h1 className="text-4xl md:text-6xl font-display font-bold text-foreground">
-            About Me
-          </h1>
-          <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            A deeper look into my identity, skills, and vision.
-          </p>
-        </motion.div>
-        <div className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <>
+      <Seo
+        title={`About | ${profile.name}`}
+        description="Learn more about Ali Heydari's professional journey, technical skills, and passion for AI and web development."
+        schema={aboutPageSchema}
+      />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="py-16 md:py-24 lg:py-32">
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="text-center"
           >
-            <InfoCard title="Professional Identity" icon={<User className="h-6 w-6 text-brand-accent-secondary" />} content={profile.professionalIdentity} />
+            <h1 className="text-4xl md:text-6xl font-display font-bold text-foreground">
+              About Me
+            </h1>
+            <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+              A deeper look into my identity, skills, and vision.
+            </p>
           </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-          >
-            <InfoCard title="Analytical Strengths" icon={<BrainCircuit className="h-6 w-6 text-brand-accent-secondary" />} content={profile.analyticalStrengths} />
-          </motion.div>
-        </div>
-        <div className="mt-16">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-center mb-12">My Toolkit</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {skills.map((skillCategory, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ y: -5, scale: 1.02 }}
-              >
-                <Card className="h-full">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-3 text-xl font-display">
-                      {index < 2 ? <Code className="h-6 w-6 text-brand-accent-secondary" /> : index < 4 ? <GitBranch className="h-6 w-6 text-brand-accent-secondary" /> : index < 6 ? <BrainCircuit className="h-6 w-6 text-brand-accent-secondary" /> : <Shield className="h-6 w-6 text-brand-accent-secondary" />}
-                      {skillCategory.category}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground mb-4">{skillCategory.description}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {skillCategory.technologies.map((tech) => (
-                        <Badge key={tech} variant="secondary" className="text-sm">
-                          {tech}
-                        </Badge>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
+          <div className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
+              <InfoCard title="Professional Identity" icon={<User className="h-6 w-6 text-brand-accent-secondary" />} content={profile.professionalIdentity} />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+            >
+              <InfoCard title="Analytical Strengths" icon={<BrainCircuit className="h-6 w-6 text-brand-accent-secondary" />} content={profile.analyticalStrengths} />
+            </motion.div>
+          </div>
+          <div className="mt-16">
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-center mb-12">My Toolkit</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {skills.map((skillCategory, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  whileHover={{ y: -5, scale: 1.02 }}
+                >
+                  <Card className="h-full">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-3 text-xl font-display">
+                        {index < 2 ? <Code className="h-6 w-6 text-brand-accent-secondary" /> : index < 4 ? <GitBranch className="h-6 w-6 text-brand-accent-secondary" /> : index < 6 ? <BrainCircuit className="h-6 w-6 text-brand-accent-secondary" /> : <Shield className="h-6 w-6 text-brand-accent-secondary" />}
+                        {skillCategory.category}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-muted-foreground mb-4">{skillCategory.description}</p>
+                      <div className="flex flex-wrap gap-2">
+                        {skillCategory.technologies.map((tech) => (
+                          <Badge key={tech} variant="secondary" className="text-sm">
+                            {tech}
+                          </Badge>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
+              <InfoCard title="Technical Interests" icon={<Lightbulb className="h-6 w-6 text-brand-accent-secondary" />} content={profile.technicalInterests} />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+            >
+              <InfoCard title="Academic Interests" icon={<BookOpen className="h-6 w-6 text-brand-accent-secondary" />} content={profile.academicInterests} />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+            >
+              <InfoCard title="Personal Qualities" icon={<Heart className="h-6 w-6 text-brand-accent-secondary" />} content={profile.personalQualities} />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, delay: 0.5 }}
+            >
+              <InfoCard title="Values & Mindset" icon={<CheckCircle className="h-6 w-6 text-brand-accent-secondary" />} content={profile.valuesMindset} />
+            </motion.div>
+          </div>
+          <div className="mt-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, delay: 0.6 }}
+            >
+              <InfoCard title="Future Vision" icon={<Rocket className="h-6 w-6 text-brand-accent-secondary" />} content={profile.futureVision} />
+            </motion.div>
           </div>
         </div>
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <InfoCard title="Technical Interests" icon={<Lightbulb className="h-6 w-6 text-brand-accent-secondary" />} content={profile.technicalInterests} />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
-            <InfoCard title="Academic Interests" icon={<BookOpen className="h-6 w-6 text-brand-accent-secondary" />} content={profile.academicInterests} />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-          >
-            <InfoCard title="Personal Qualities" icon={<Heart className="h-6 w-6 text-brand-accent-secondary" />} content={profile.personalQualities} />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-          >
-            <InfoCard title="Values & Mindset" icon={<CheckCircle className="h-6 w-6 text-brand-accent-secondary" />} content={profile.valuesMindset} />
-          </motion.div>
-        </div>
-        <div className="mt-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: 0.6 }}
-          >
-            <InfoCard title="Future Vision" icon={<Rocket className="h-6 w-6 text-brand-accent-secondary" />} content={profile.futureVision} />
-          </motion.div>
-        </div>
       </div>
-    </div>
+    </>
   );
 }

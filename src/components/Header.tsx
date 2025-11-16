@@ -7,13 +7,7 @@ import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
 import { Logo } from './Logo';
 import { useCommandMenu } from '@/hooks/use-command-menu';
-export const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/contact', label: 'Contact' },
-];
+import { navLinks } from '@/data/navigation';
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const { open } = useCommandMenu();

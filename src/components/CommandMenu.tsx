@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/command';
 import { useCommandMenu } from '@/hooks/use-command-menu';
 import { useTheme } from '@/hooks/use-theme';
-import { navLinks } from './Header';
+import { navLinks } from '@/data/navigation';
 import { blogPosts, profile } from '@/data/content';
 import {
   Home,

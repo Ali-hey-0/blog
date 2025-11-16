@@ -136,7 +136,11 @@ export function BlogPostPage() {
   return (
     <>
       <ReadingProgressBar />
-      <Seo schema={blogPostSchema} />
+      <Seo
+        title={`${post.title} | ${profile.name}`}
+        description={post.summary}
+        schema={blogPostSchema}
+      />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="py-16 md:py-24 lg:py-32">
           <motion.div

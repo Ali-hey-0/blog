@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { blogPosts } from '@/data/content';
+import { blogPosts, profile } from '@/data/content';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -18,6 +18,7 @@ import {
   PaginationPrevious,
   PaginationEllipsis,
 } from '@/components/ui/pagination';
+import { Seo } from '@/components/Seo';
 const POSTS_PER_PAGE = 6;
 export function BlogListPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -141,105 +142,119 @@ export function BlogListPage() {
     }
     return items;
   };
+  const blogPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "The Artisan AI Blog",
+    "description": "Thoughts and explorations in AI, serverless, and modern web development.",
+    "url": "https://artisan-ai-blog.pages.dev/blog"
+  };
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="py-16 md:py-24 lg:py-32">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center"
-        >
-          <h1 className="text-4xl md:text-6xl font-display font-bold text-foreground">
-            The Artisan AI Blog
-          </h1>
-          <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            Thoughts and explorations in AI, serverless, and modern web development.
-          </p>
-        </motion.div>
-        <div className="mt-12 max-w-4xl mx-auto">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input
-              type="search"
-              placeholder="Search articles..."
-              className="w-full pl-10"
-              value={searchQuery}
-              onChange={handleSearchChange}
-            />
+    <>
+      <Seo
+        title={`Blog | ${profile.name}`}
+        description="Explore articles and tutorials on AI, serverless, and modern web development by Ali Heydari."
+        schema={blogPageSchema}
+      />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="py-16 md:py-24 lg:py-32">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="text-center"
+          >
+            <h1 className="text-4xl md:text-6xl font-display font-bold text-foreground">
+              The Artisan AI Blog
+            </h1>
+            <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+              Thoughts and explorations in AI, serverless, and modern web development.
+            </p>
+          </motion.div>
+          <div className="mt-12 max-w-4xl mx-auto">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+              <Input
+                type="search"
+                placeholder="Search articles..."
+                className="w-full pl-10"
+                value={searchQuery}
+                onChange={handleSearchChange}
+              />
+            </div>
+            <div className="mt-6 flex flex-wrap justify-center gap-2">
+              {allTags.map(tag => (
+                <Button
+                  key={tag}
+                  variant={activeTag === tag ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => handleTagClick(tag)}
+                  className={cn(
+                    "transition-all",
+                    activeTag === tag && "bg-brand-accent hover:bg-brand-accent-hover text-white"
+                  )}
+                >
+                  {tag}
+                </Button>
+              ))}
+            </div>
           </div>
-          <div className="mt-6 flex flex-wrap justify-center gap-2">
-            {allTags.map(tag => (
-              <Button
-                key={tag}
-                variant={activeTag === tag ? 'default' : 'outline'}
-                size="sm"
-                onClick={() => handleTagClick(tag)}
-                className={cn(
-                  "transition-all",
-                  activeTag === tag && "bg-brand-accent hover:bg-brand-accent-hover text-white"
-                )}
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 min-h-[500px]">
+            {paginatedPosts.map((post, index) => (
+              <motion.div
+                key={post.slug}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{ y: -5, scale: 1.02, boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)' }}
               >
-                {tag}
-              </Button>
+                <Card className="h-full flex flex-col">
+                  <CardHeader>
+                    <CardTitle className="text-2xl font-display">{post.title}</CardTitle>
+                    <CardDescription>{formatDate(post.date)}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="flex-grow">
+                    <p className="text-muted-foreground mb-4">{post.summary}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {post.tags.map(tag => (
+                        <Badge key={tag} variant="secondary">{tag}</Badge>
+                      ))}
+                    </div>
+                  </CardContent>
+                  <CardFooter>
+                    <Button asChild variant="ghost" className="group">
+                      <Link to={`/blog/${post.slug}`}>
+                        Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    </Button>
+                  </CardFooter>
+                </Card>
+              </motion.div>
             ))}
           </div>
+          {filteredPosts.length === 0 && (
+            <div className="text-center mt-16">
+              <p className="text-xl font-semibold text-foreground">No posts found</p>
+              <p className="text-muted-foreground mt-2">Try adjusting your search or filters.</p>
+            </div>
+          )}
+          {totalPages > 1 && (
+            <div className="mt-16">
+              <Pagination>
+                <PaginationContent>
+                  <PaginationItem>
+                    <PaginationPrevious href="#" onClick={(e) => { e.preventDefault(); handlePageChange(currentPage - 1); }} className={currentPage === 1 ? 'pointer-events-none opacity-50' : ''} />
+                  </PaginationItem>
+                  {renderPaginationItems()}
+                  <PaginationItem>
+                    <PaginationNext href="#" onClick={(e) => { e.preventDefault(); handlePageChange(currentPage + 1); }} className={currentPage === totalPages ? 'pointer-events-none opacity-50' : ''} />
+                  </PaginationItem>
+                </PaginationContent>
+              </Pagination>
+            </div>
+          )}
         </div>
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 min-h-[500px]">
-          {paginatedPosts.map((post, index) => (
-            <motion.div
-              key={post.slug}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ y: -5, scale: 1.02, boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)' }}
-            >
-              <Card className="h-full flex flex-col">
-                <CardHeader>
-                  <CardTitle className="text-2xl font-display">{post.title}</CardTitle>
-                  <CardDescription>{formatDate(post.date)}</CardDescription>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <p className="text-muted-foreground mb-4">{post.summary}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {post.tags.map(tag => (
-                      <Badge key={tag} variant="secondary">{tag}</Badge>
-                    ))}
-                  </div>
-                </CardContent>
-                <CardFooter>
-                  <Button asChild variant="ghost" className="group">
-                    <Link to={`/blog/${post.slug}`}>
-                      Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </Link>
-                  </Button>
-                </CardFooter>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
-        {filteredPosts.length === 0 && (
-          <div className="text-center mt-16">
-            <p className="text-xl font-semibold text-foreground">No posts found</p>
-            <p className="text-muted-foreground mt-2">Try adjusting your search or filters.</p>
-          </div>
-        )}
-        {totalPages > 1 && (
-          <div className="mt-16">
-            <Pagination>
-              <PaginationContent>
-                <PaginationItem>
-                  <PaginationPrevious href="#" onClick={(e) => { e.preventDefault(); handlePageChange(currentPage - 1); }} className={currentPage === 1 ? 'pointer-events-none opacity-50' : ''} />
-                </PaginationItem>
-                {renderPaginationItems()}
-                <PaginationItem>
-                  <PaginationNext href="#" onClick={(e) => { e.preventDefault(); handlePageChange(currentPage + 1); }} className={currentPage === totalPages ? 'pointer-events-none opacity-50' : ''} />
-                </PaginationItem>
-              </PaginationContent>
-            </Pagination>
-          </div>
-        )}
       </div>
-    </div>
+    </>
   );
 }
