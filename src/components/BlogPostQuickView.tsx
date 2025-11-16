@@ -62,6 +62,17 @@ export function BlogPostQuickView({ post }: BlogPostQuickViewProps) {
               font-size: inherit;
               color: inherit;
             }
+            .prose ul, .prose ol {
+              padding-left: 1.75rem;
+            }
+            .prose li {
+              margin-top: 0.5em;
+              margin-bottom: 0.5em;
+            }
+            .prose li > p {
+              margin-top: 0.25em;
+              margin-bottom: 0.25em;
+            }
           `}</style>
           <div dangerouslySetInnerHTML={{ __html: post.content.replace(/<h2>/g, '<h2 class="font-display">').replace(/<h3>/g, '<h3 class="font-display">') }} />
         </article>

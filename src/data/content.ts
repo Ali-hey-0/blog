@@ -46,6 +46,24 @@ export const profile = {
     "Money is a tool — not the goal. The goal is impact.",
   ],
   futureVision: "Advanced AI development, Global remote collaboration, Building meaningful systems, Contributing to the next wave of thinkers and creators. My first milestone: create financial stability through freelancing and apply my skills to real-world products.",
+  faqs: [
+    {
+      question: "What are your primary areas of expertise?",
+      answer: "My core focus is on Full-Stack Development and Artificial Intelligence. On the frontend, I specialize in React and Next.js. For the backend, I'm proficient with Node.js and Python (FastAPI). In AI, I have hands-on experience with Hugging Face, PyTorch, and building RAG systems."
+    },
+    {
+      question: "What kind of projects are you most passionate about?",
+      answer: "I'm most passionate about building AI-powered web applications that solve real-world problems. I particularly enjoy projects involving natural language processing, time-series forecasting, and deploying models efficiently on serverless or edge infrastructure."
+    },
+    {
+      question: "Are you available for freelance work or collaborations?",
+      answer: "Yes, I am currently open to freelance opportunities and collaborations. My goal is to apply my skills to impactful projects while gaining more real-world experience. Feel free to reach out via the contact page or email."
+    },
+    {
+      question: "What is your approach to problem-solving?",
+      answer: "I have a very structured and analytical approach. I start by deeply understanding the problem, breaking it down into smaller components, and identifying patterns. I value logical reasoning and persistence, and I'm not afraid to dive deep into complex topics to find the optimal solution."
+    }
+  ]
 };
 export const skills = [
   {
@@ -214,6 +232,7 @@ export const blogPosts = [
     category: "AI & Machine Learning",
     imageUrl: "https://images.unsplash.com/photo-1677756119517-756a188d2d94?q=80&w=2070&auto=format&fit=crop",
     tags: ['AI', 'RAG', 'Cloudflare Workers', 'Serverless'],
+    featured: true,
     content: `
 ## The Challenge: Scalable AI on a Budget
 Building powerful AI applications often comes with a hefty price tag and complex infrastructure. My goal was to create a RAG system that was not only performant but also incredibly cheap to run and scale. This is where the serverless paradigm, and specifically Cloudflare's ecosystem, shines.
@@ -827,6 +846,94 @@ To run this, you would use an ASGI server like Uvicorn: \`uvicorn main:app --rel
 Navigating to \`/docs\` in your browser would then show you the fully interactive API documentation.
 ## Conclusion
 FastAPI is a game-changer for building APIs in Python. It combines the ease of use and rich ecosystem of Python with performance that rivals compiled languages. Its focus on modern Python features, developer experience, and automatic documentation makes it an excellent choice for any new API project.
+    `,
+  },
+  {
+    slug: "time-series-forecasting-with-transformers",
+    title: "Time-Series Forecasting with Transformer Models",
+    summary: "An advanced look at using the Transformer architecture, famous for its success in NLP, for complex time-series forecasting tasks, outperforming traditional models like LSTMs.",
+    date: "2024-11-25",
+    category: "AI & Machine Learning",
+    imageUrl: "https://images.unsplash.com/photo-1611606063065-ee7946f0b343?q=80&w=1974&auto=format&fit=crop",
+    tags: ['Time-Series', 'Transformer', 'PyTorch', 'AI'],
+    content: `
+## Beyond Recurrence: The Power of Attention
+While LSTMs process data sequentially, Transformers can process the entire sequence at once using self-attention mechanisms. This allows them to capture complex, long-range dependencies and patterns that LSTMs might miss, making them incredibly powerful for time-series data.
+### Key Architectural Concepts
+1.  **Positional Encoding:** Since Transformers don't have an inherent sense of order, we must inject positional information into the input embeddings.
+2.  **Multi-Head Self-Attention:** This is the core of the Transformer. It allows the model to weigh the importance of different parts of the input sequence when making a prediction.
+3.  **Encoder-Decoder Structure:** For forecasting, an encoder processes the historical data, and a decoder generates the future sequence.
+\`\`\`python
+# A simplified conceptual PyTorch Transformer model for time-series
+import torch.nn as nn
+class TransformerForecaster(nn.Module):
+    def __init__(self, feature_size=250, num_layers=1, dropout=0.1):
+        super(TransformerForecaster, self).__init__()
+        self.encoder_layer = nn.TransformerEncoderLayer(d_model=feature_size, nhead=10, dropout=dropout)
+        self.transformer_encoder = nn.TransformerEncoder(self.encoder_layer, num_layers=num_layers)
+        self.decoder = nn.Linear(feature_size, 1)
+        self.init_weights()
+    def init_weights(self):
+        # ... weight initialization
+    def forward(self, src):
+        output = self.transformer_encoder(src)
+        output = self.decoder(output)
+        return output
+\`\`\`
+## When to Use Transformers over LSTMs?
+*   **Long-term Dependencies:** When you need to model relationships over very long time spans.
+*   **Multivariate Data:** Transformers excel at finding relationships between multiple time-series variables.
+*   **Large Datasets:** They are data-hungry and perform best with large amounts of training data.
+While more complex to implement than LSTMs, the performance gains from using a Transformer architecture can be substantial for the right kind of forecasting problem.
+    `,
+  },
+  {
+    slug: "anatomy-of-a-phishing-attack",
+    title: "Anatomy of a Phishing Attack: A Social Engineering Deep Dive",
+    summary: "Deconstructing a typical phishing attack from reconnaissance to exploitation, highlighting the psychological tactics used and how to defend against them.",
+    date: "2024-11-28",
+    category: "Cybersecurity",
+    imageUrl: "https://images.unsplash.com/photo-1593720213428-28a5b9e94613?q=80&w=2070&auto=format&fit=crop",
+    tags: ['Cybersecurity', 'Social Engineering', 'Phishing'],
+    content: `
+## It's All About Psychology
+Phishing is less about technical hacking and more about exploiting human psychology. Attackers use principles like urgency, authority, and scarcity to trick victims into bypassing security controls.
+### The Five Stages of a Phishing Campaign
+1.  **Reconnaissance:** The attacker gathers information about the target organization or individual. This can be done through social media (LinkedIn), company websites, or data breaches.
+2.  **Weaponization:** The attacker crafts the malicious payload. This could be a fake login page hosted on a look-alike domain, a malware-laden PDF, or a malicious script.
+3.  **Delivery:** The phishing email is sent. Attackers use spoofed sender addresses and carefully crafted messages to appear legitimate (e.g., a fake invoice from a known vendor, a password reset alert).
+4.  **Exploitation:** The victim clicks the link or opens the attachment. They might enter their credentials on the fake page or unknowingly execute malware on their machine.
+5.  **Post-Exploitation:** The attacker now has access. They might steal data, deploy ransomware, or use the compromised account to launch further attacks within the organization.
+### Key Defense Mechanisms
+*   **User Training:** The most important defense. Teach users to be suspicious of unsolicited emails, check sender addresses, and hover over links before clicking.
+*   **Email Filtering:** Use advanced email security gateways that can detect malicious links, attachments, and signs of spoofing.
+*   **Multi-Factor Authentication (MFA):** Even if an attacker steals a password, MFA provides a critical second layer of defense that prevents them from logging in.
+*   **Principle of Least Privilege:** Ensure users only have access to the data and systems they absolutely need to do their jobs.
+Understanding the attacker's playbook is the first step to building a robust defense.
+    `,
+  },
+  {
+    slug: "the-intj-developer-mindset",
+    title: "The INTJ Developer: A Strategic Mindset for Building Systems",
+    summary: "An exploration of how the INTJ personality type's traits—strategic thinking, independence, and a drive for efficiency—translate into a powerful software development mindset.",
+    date: "2024-12-02",
+    category: "Personal Growth",
+    imageUrl: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop",
+    tags: ['Mindset', 'INTJ', 'Productivity', 'Career'],
+    content: `
+## Architect, Not Just a Coder
+The INTJ personality type, often called "The Architect," is characterized by a combination of introversion, intuition, thinking, and judging. In the context of software development, this manifests as a unique and powerful approach to building technology.
+### Core Strengths in Development
+1.  **Systems Thinking:** INTJs don't just see code; they see the entire system. They excel at understanding how different components interact and are naturally drawn to software architecture, database design, and long-term planning. They want to build a robust, scalable foundation, not just a quick feature.
+2.  **Drive for Efficiency:** Anything illogical, redundant, or inefficient is anathema to the INTJ. This translates into a passion for writing clean, optimized code, automating repetitive tasks (DevOps), and refactoring to improve structure. They are constantly asking, "Is there a better way to do this?"
+3.  **Independent Problem-Solving:** INTJs thrive on complex challenges they can solve autonomously. They enjoy deep work, diving into a problem for hours, researching, and emerging with a well-thought-out solution. They are less interested in micromanagement and more in being given a goal and the freedom to achieve it.
+4.  **Future-Oriented:** They are always thinking about the long-term implications of their decisions. This can make them seem slow to start, but it's because they are mentally modeling out future problems and building solutions that will stand the test of time, avoiding technical debt.
+### Potential Challenges
+*   **Perfectionism:** The drive for the "perfect" system can sometimes lead to analysis paralysis or over-engineering a simple solution.
+*   **Communication Style:** Their direct, logic-driven communication can sometimes be perceived as blunt or dismissive of emotional factors in a team setting.
+*   **Resistance to Established (but Inefficient) Norms:** An INTJ will quickly become frustrated with processes or technologies that are used "just because that's how we've always done it."
+## Harnessing the Mindset
+For an INTJ developer, fulfillment comes from building meaningful, well-architected systems that solve complex problems efficiently. By understanding their own strengths and weaknesses, they can position themselves in roles (like backend, architecture, or AI/ML engineering) where their strategic mindset can truly shine.
     `,
   },
 ];

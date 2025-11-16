@@ -8,6 +8,8 @@ import { Badge } from '@/components/ui/badge';
 import { HeroIllustration } from '@/components/Illustrations';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Seo } from '@/components/Seo';
+import { AspectRatio } from '@/components/ui/aspect-ratio';
+import { formatDate } from '@/lib/utils';
 const iconMap: { [key: string]: React.ReactNode } = {
   "Frontend Development": <Smartphone className="h-6 w-6" />,
   "Backend & Full-Stack": <Server className="h-6 w-6" />,
@@ -35,6 +37,8 @@ export function HomePage() {
     },
     "description": profile.bio,
   };
+  const featuredPost = blogPosts.find(p => p.featured);
+  const otherPosts = blogPosts.filter(p => !p.featured).slice(0, 2);
   return (
     <>
       <Seo
@@ -154,34 +158,75 @@ export function HomePage() {
               <h2 className="text-3xl md:text-4xl font-display font-bold">From the Blog</h2>
               <p className="mt-4 text-lg text-muted-foreground">My latest articles and tutorials.</p>
             </div>
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {blogPosts.slice(0, 3).map((post, index) => (
+            <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+              {featuredPost && (
                 <motion.div
-                  key={post.slug}
+                  className="lg:col-span-2"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.5 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  whileHover={{ y: -5, scale: 1.03 }}
+                  transition={{ duration: 0.5 }}
+                  whileHover={{ y: -5, scale: 1.01 }}
                 >
-                  <Card className="h-full flex flex-col">
-                    <CardHeader>
-                      <CardTitle className="text-2xl font-display">{post.title}</CardTitle>
-                      <CardDescription>{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</CardDescription>
-                    </CardHeader>
-                    <CardContent className="flex-grow">
-                      <p className="text-muted-foreground">{post.summary}</p>
-                    </CardContent>
-                    <CardFooter>
-                      <Button asChild variant="ghost" className="group">
-                        <Link to={`/blog/${post.slug}`}>
-                          Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                        </Link>
-                      </Button>
-                    </CardFooter>
+                  <Card className="h-full flex flex-col md:flex-row overflow-hidden">
+                    <div className="md:w-1/2">
+                      <Link to={`/blog/${featuredPost.slug}`}>
+                        <AspectRatio ratio={16 / 9} className="h-full">
+                          <img src={featuredPost.imageUrl} alt={featuredPost.title} className="object-cover w-full h-full" />
+                        </AspectRatio>
+                      </Link>
+                    </div>
+                    <div className="flex flex-col justify-between p-6 md:w-1/2">
+                      <div>
+                        <Badge className="mb-2 bg-brand-accent-secondary text-white">Featured</Badge>
+                        <CardHeader className="p-0">
+                          <CardTitle className="text-2xl font-display">{featuredPost.title}</CardTitle>
+                          <CardDescription>{formatDate(featuredPost.date)}</CardDescription>
+                        </CardHeader>
+                        <CardContent className="p-0 mt-4">
+                          <p className="text-muted-foreground line-clamp-3">{featuredPost.summary}</p>
+                        </CardContent>
+                      </div>
+                      <CardFooter className="p-0 mt-4">
+                        <Button asChild variant="ghost" className="group p-0 h-auto">
+                          <Link to={`/blog/${featuredPost.slug}`}>
+                            Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                          </Link>
+                        </Button>
+                      </CardFooter>
+                    </div>
                   </Card>
                 </motion.div>
-              ))}
+              )}
+              <div className="space-y-8">
+                {otherPosts.map((post, index) => (
+                  <motion.div
+                    key={post.slug}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
+                    whileHover={{ y: -5, scale: 1.03 }}
+                  >
+                    <Card className="h-full flex flex-col">
+                      <CardHeader>
+                        <CardTitle className="text-xl font-display">{post.title}</CardTitle>
+                        <CardDescription>{formatDate(post.date)}</CardDescription>
+                      </CardHeader>
+                      <CardContent className="flex-grow">
+                        <p className="text-muted-foreground text-sm line-clamp-2">{post.summary}</p>
+                      </CardContent>
+                      <CardFooter>
+                        <Button asChild variant="ghost" className="group">
+                          <Link to={`/blog/${post.slug}`}>
+                            Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                          </Link>
+                        </Button>
+                      </CardFooter>
+                    </Card>
+                  </motion.div>
+                ))}
+              </div>
             </div>
             <div className="mt-12 text-center">
               <Button asChild variant="outline" size="lg">

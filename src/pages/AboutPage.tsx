@@ -2,8 +2,14 @@ import { profile, skills } from '@/data/content';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
-import { User, BrainCircuit, Code, Heart, Shield, GitBranch, CheckCircle, Lightbulb, Rocket, BookOpen } from 'lucide-react';
+import { User, BrainCircuit, Code, Heart, Shield, GitBranch, CheckCircle, Lightbulb, Rocket, BookOpen, HelpCircle } from 'lucide-react';
 import { Seo } from '@/components/Seo';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 const InfoCard = ({ title, icon, content }: { title: string; icon: React.ReactNode; content: string | string[] }) => (
   <Card className="h-full">
     <CardHeader>
@@ -155,6 +161,29 @@ export function AboutPage() {
               <InfoCard title="Future Vision" icon={<Rocket className="h-6 w-6 text-brand-accent-secondary" />} content={profile.futureVision} />
             </motion.div>
           </div>
+          <motion.section
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="mt-16"
+          >
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-center mb-12">
+              Frequently Asked Questions
+            </h2>
+            <div className="max-w-3xl mx-auto">
+              <Accordion type="single" collapsible className="w-full">
+                {profile.faqs.map((faq, index) => (
+                  <AccordionItem value={`item-${index}`} key={index}>
+                    <AccordionTrigger className="text-lg text-left">{faq.question}</AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground text-base">
+                      {faq.answer}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
+          </motion.section>
         </div>
       </div>
     </>
