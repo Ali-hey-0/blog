@@ -3,6 +3,7 @@ import { getAgentByName } from 'agents';
 import { ChatAgent } from './agent';
 import { API_RESPONSES } from './config';
 import { Env, getAppController, registerSession, unregisterSession } from "./core-utils";
+import type { Comment } from '../../shared/types';
 /**
  * DO NOT MODIFY THIS FUNCTION. Only for your reference.
  */
@@ -199,6 +200,49 @@ export function userRoutes(app: Hono<{ Bindings: Env }>) {
         } catch (error) {
             console.error('Failed to process contact form:', error);
             return c.json({ success: false, error: 'Failed to process your message.' }, { status: 500 });
+        }
+    });
+    /**
+     * Get comments for a blog post
+     * GET /api/comments/:slug
+     */
+    app.get('/api/comments/:slug', async (c) => {
+        try {
+            const slug = c.req.param('slug');
+            const controller = getAppController(c.env);
+            const comments = await controller.getComments(slug);
+            return c.json({ success: true, data: comments });
+        } catch (error) {
+            console.error(`Failed to get comments for ${c.req.param('slug')}:`, error);
+            return c.json({ success: false, error: 'Failed to retrieve comments.' }, { status: 500 });
+        }
+    });
+    /**
+     * Add a comment to a blog post
+     * POST /api/comments/:slug
+     */
+    app.post('/api/comments/:slug', async (c) => {
+        try {
+            const slug = c.req.param('slug');
+            const body = await c.req.json<{ author: string; content: string }>();
+            if (!body.author || body.author.trim().length < 2) {
+                return c.json({ success: false, error: 'Author name must be at least 2 characters.' }, { status: 400 });
+            }
+            if (!body.content || body.content.trim().length < 5) {
+                return c.json({ success: false, error: 'Comment must be at least 5 characters.' }, { status: 400 });
+            }
+            const newComment: Comment = {
+                id: crypto.randomUUID(),
+                author: body.author.trim(),
+                content: body.content.trim(),
+                timestamp: Date.now(),
+            };
+            const controller = getAppController(c.env);
+            await controller.addComment(slug, newComment);
+            return c.json({ success: true, data: newComment });
+        } catch (error) {
+            console.error(`Failed to add comment for ${c.req.param('slug')}:`, error);
+            return c.json({ success: false, error: 'Failed to post comment.' }, { status: 500 });
         }
     });
     // Example route - you can remove this

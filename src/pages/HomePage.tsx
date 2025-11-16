@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { HeroIllustration } from '@/components/Illustrations';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from '@/lib/utils';
+import { Seo } from '@/components/Seo';
 const iconMap: { [key: string]: React.ReactNode } = {
   "Frontend Development": <Smartphone className="h-6 w-6" />,
   "Backend & Full-Stack": <Server className="h-6 w-6" />,
@@ -18,155 +19,175 @@ const iconMap: { [key: string]: React.ReactNode } = {
   "Cybersecurity": <Shield className="h-6 w-6" />,
 };
 export function HomePage() {
+  const homePageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "url": "https://artisan-ai-blog.pages.dev/",
+    "name": "Artisan AI: Ali Heydari's Personal Blog & Portfolio",
+    "author": {
+      "@type": "Person",
+      "name": profile.name,
+      "url": "https://artisan-ai-blog.pages.dev/about",
+      "jobTitle": profile.profession,
+      "sameAs": [
+        profile.social.github,
+        profile.social.telegram
+      ]
+    },
+    "description": profile.bio,
+  };
   return (
-    <div className="animate-fade-in">
-      {/* Hero Section */}
-      <section className="py-24 md:py-32 lg:py-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="text-center lg:text-left">
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="text-4xl sm:text-5xl md:text-7xl font-display font-extrabold tracking-tight text-foreground"
-              >
-                {profile.name}
-              </motion.h1>
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="mt-4 text-lg md:text-2xl font-display text-brand-accent"
-              >
-                {profile.profession}
-              </motion.p>
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="mt-6 max-w-2xl mx-auto lg:mx-0 text-lg text-muted-foreground"
-              >
-                {profile.bio}
-              </motion.p>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                className="mt-8 flex justify-center lg:justify-start gap-4"
-              >
-                <Button asChild size="lg" className="bg-brand-accent hover:bg-brand-accent-hover text-white">
-                  <Link to="/contact">Get in Touch</Link>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                  <Link to="/projects">View My Work</Link>
-                </Button>
-              </motion.div>
+    <>
+      <Seo schema={homePageSchema} />
+      <div className="animate-fade-in">
+        {/* Hero Section */}
+        <section className="py-24 md:py-32 lg:py-40">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div className="text-center lg:text-left">
+                <motion.h1
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5 }}
+                  className="text-4xl sm:text-5xl md:text-7xl font-display font-extrabold tracking-tight text-foreground"
+                >
+                  {profile.name}
+                </motion.h1>
+                <motion.p
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.1 }}
+                  className="mt-4 text-lg md:text-2xl font-display text-brand-accent"
+                >
+                  {profile.profession}
+                </motion.p>
+                <motion.p
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                  className="mt-6 max-w-2xl mx-auto lg:mx-0 text-lg text-muted-foreground"
+                >
+                  {profile.bio}
+                </motion.p>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3 }}
+                  className="mt-8 flex justify-center lg:justify-start gap-4"
+                >
+                  <Button asChild size="lg" className="bg-brand-accent hover:bg-brand-accent-hover text-white">
+                    <Link to="/contact">Get in Touch</Link>
+                  </Button>
+                  <Button asChild size="lg" variant="outline">
+                    <Link to="/projects">View My Work</Link>
+                  </Button>
+                </motion.div>
+              </div>
+              <HeroIllustration className="hidden lg:block" />
             </div>
-            <HeroIllustration className="hidden lg:block" />
           </div>
-        </div>
-      </section>
-      {/* Skills Section */}
-      <motion.section
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.5 }}
-        className="py-16 md:py-24 bg-muted/50"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h2 className="text-3xl md:text-4xl font-display font-bold">Core Skills</h2>
-            <p className="mt-4 text-lg text-muted-foreground">A comprehensive look at my technical toolkit.</p>
-          </div>
-          <div className="mt-12">
-            <Tabs defaultValue={skills[0].category} className="w-full">
-              <TabsList className="grid w-full grid-cols-2 md:grid-cols-3 lg:grid-cols-7">
+        </section>
+        {/* Skills Section */}
+        <motion.section
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="py-16 md:py-24 bg-muted/50"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center">
+              <h2 className="text-3xl md:text-4xl font-display font-bold">Core Skills</h2>
+              <p className="mt-4 text-lg text-muted-foreground">A comprehensive look at my technical toolkit.</p>
+            </div>
+            <div className="mt-12">
+              <Tabs defaultValue={skills[0].category} className="w-full">
+                <TabsList className="grid w-full grid-cols-2 md:grid-cols-3 lg:grid-cols-7">
+                  {skills.map((skill) => (
+                    <TabsTrigger key={skill.category} value={skill.category}>{skill.category}</TabsTrigger>
+                  ))}
+                </TabsList>
                 {skills.map((skill) => (
-                  <TabsTrigger key={skill.category} value={skill.category}>{skill.category}</TabsTrigger>
+                  <TabsContent key={skill.category} value={skill.category}>
+                    <motion.div
+                      key={skill.category} // Add key here to re-trigger animation on tab change
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      <Card className="mt-6">
+                        <CardHeader>
+                          <CardTitle className="flex items-center gap-3 text-xl font-display">
+                            <span className="text-brand-accent-secondary">{iconMap[skill.category] || <Code className="h-6 w-6" />}</span>
+                            {skill.category}
+                          </CardTitle>
+                          <CardDescription>{skill.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                          <div className="flex flex-wrap gap-2">
+                            {skill.technologies.map((tech) => (
+                              <Badge key={tech} variant="secondary" className="text-sm font-medium">{tech}</Badge>
+                            ))}
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </motion.div>
+                  </TabsContent>
                 ))}
-              </TabsList>
-              {skills.map((skill) => (
-                <TabsContent key={skill.category} value={skill.category}>
-                  <motion.div
-                    key={skill.category} // Add key here to re-trigger animation on tab change
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <Card className="mt-6">
-                      <CardHeader>
-                        <CardTitle className="flex items-center gap-3 text-xl font-display">
-                          <span className="text-brand-accent-secondary">{iconMap[skill.category] || <Code className="h-6 w-6" />}</span>
-                          {skill.category}
-                        </CardTitle>
-                        <CardDescription>{skill.description}</CardDescription>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="flex flex-wrap gap-2">
-                          {skill.technologies.map((tech) => (
-                            <Badge key={tech} variant="secondary" className="text-sm font-medium">{tech}</Badge>
-                          ))}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </motion.div>
-                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </motion.section>
+        {/* Latest Blog Posts Section */}
+        <motion.section
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="py-16 md:py-24"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center">
+              <h2 className="text-3xl md:text-4xl font-display font-bold">From the Blog</h2>
+              <p className="mt-4 text-lg text-muted-foreground">My latest articles and tutorials.</p>
+            </div>
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {blogPosts.slice(0, 3).map((post, index) => (
+                <motion.div
+                  key={post.slug}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  whileHover={{ y: -5, scale: 1.03 }}
+                >
+                  <Card className="h-full flex flex-col">
+                    <CardHeader>
+                      <CardTitle className="text-2xl font-display">{post.title}</CardTitle>
+                      <CardDescription>{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</CardDescription>
+                    </CardHeader>
+                    <CardContent className="flex-grow">
+                      <p className="text-muted-foreground">{post.summary}</p>
+                    </CardContent>
+                    <CardFooter>
+                      <Button asChild variant="ghost" className="group">
+                        <Link to={`/blog/${post.slug}`}>
+                          Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </Link>
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                </motion.div>
               ))}
-            </Tabs>
+            </div>
+            <div className="mt-12 text-center">
+              <Button asChild variant="outline" size="lg">
+                <Link to="/blog">View All Posts</Link>
+              </Button>
+            </div>
           </div>
-        </div>
-      </motion.section>
-      {/* Latest Blog Posts Section */}
-      <motion.section
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.5 }}
-        className="py-16 md:py-24"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h2 className="text-3xl md:text-4xl font-display font-bold">From the Blog</h2>
-            <p className="mt-4 text-lg text-muted-foreground">My latest articles and tutorials.</p>
-          </div>
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {blogPosts.slice(0, 3).map((post, index) => (
-              <motion.div
-                key={post.slug}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.5 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ y: -5, scale: 1.03 }}
-              >
-                <Card className="h-full flex flex-col">
-                  <CardHeader>
-                    <CardTitle className="text-2xl font-display">{post.title}</CardTitle>
-                    <CardDescription>{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</CardDescription>
-                  </CardHeader>
-                  <CardContent className="flex-grow">
-                    <p className="text-muted-foreground">{post.summary}</p>
-                  </CardContent>
-                  <CardFooter>
-                    <Button asChild variant="ghost" className="group">
-                      <Link to={`/blog/${post.slug}`}>
-                        Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                      </Link>
-                    </Button>
-                  </CardFooter>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-          <div className="mt-12 text-center">
-            <Button asChild variant="outline" size="lg">
-              <Link to="/blog">View All Posts</Link>
-            </Button>
-          </div>
-        </div>
-      </motion.section>
-    </div>
+        </motion.section>
+      </div>
+    </>
   );
 }
