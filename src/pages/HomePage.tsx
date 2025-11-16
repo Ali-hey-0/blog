@@ -226,7 +226,7 @@ export function HomePage() {
               </Button>
             </div>
           </div>
-        </section>
+        </motion.section>
       </div>
     </>
   );
