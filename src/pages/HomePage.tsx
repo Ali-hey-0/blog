@@ -6,18 +6,17 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { HeroIllustration } from '@/components/Illustrations';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Seo } from '@/components/Seo';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { formatDate } from '@/lib/utils';
 const iconMap: { [key: string]: React.ReactNode } = {
-  "Frontend Development": <Smartphone className="h-6 w-6" />,
-  "Backend & Full-Stack": <Server className="h-6 w-6" />,
-  "Next.js": <Layers className="h-6 w-6" />,
-  "Version Control": <GitBranch className="h-6 w-6" />,
-  "Machine Learning & Deep Learning": <BrainCircuit className="h-6 w-6" />,
-  "ML/DL Experience Highlights": <Database className="h-6 w-6" />,
-  "Cybersecurity": <Shield className="h-6 w-6" />,
+  "Frontend Development": <Smartphone className="h-6 w-6 text-brand-accent-secondary" />,
+  "Backend Development": <Server className="h-6 w-6 text-brand-accent-secondary" />,
+  "Next.js Expertise": <Layers className="h-6 w-6 text-brand-accent-secondary" />,
+  "Version Control & DevOps": <GitBranch className="h-6 w-6 text-brand-accent-secondary" />,
+  "Machine Learning & Deep Learning": <BrainCircuit className="h-6 w-6 text-brand-accent-secondary" />,
+  "ML/DL Experience": <Database className="h-6 w-6 text-brand-accent-secondary" />,
+  "Cybersecurity": <Shield className="h-6 w-6 text-brand-accent-secondary" />,
 };
 export function HomePage() {
   const homePageSchema = {
@@ -107,41 +106,34 @@ export function HomePage() {
               <h2 className="text-3xl md:text-4xl font-display font-bold">Core Skills & Expertise</h2>
               <p className="mt-4 text-lg text-muted-foreground">A snapshot of my technical capabilities and what I love to work with.</p>
             </div>
-            <div className="mt-12">
-              <Tabs defaultValue={skills[0].category} className="w-full">
-                <TabsList className="grid w-full grid-cols-2 md:grid-cols-3 lg:grid-cols-7">
-                  {skills.map((skill) => (
-                    <TabsTrigger key={skill.category} value={skill.category}>{skill.category}</TabsTrigger>
-                  ))}
-                </TabsList>
-                {skills.map((skill) => (
-                  <TabsContent key={skill.category} value={skill.category}>
-                    <motion.div
-                      key={skill.category} // Add key here to re-trigger animation on tab change
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <Card className="mt-6">
-                        <CardHeader>
-                          <CardTitle className="flex items-center gap-3 text-xl font-display">
-                            <span className="text-brand-accent-secondary">{iconMap[skill.category] || <Code className="h-6 w-6" />}</span>
-                            {skill.category}
-                          </CardTitle>
-                          <CardDescription>{skill.description}</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                          <div className="flex flex-wrap gap-2">
-                            {skill.technologies.map((tech) => (
-                              <Badge key={tech} variant="secondary" className="text-sm font-medium">{tech}</Badge>
-                            ))}
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </motion.div>
-                  </TabsContent>
-                ))}
-              </Tabs>
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {skills.map((skill, index) => (
+                <motion.div
+                  key={skill.category}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  whileHover={{ y: -5, scale: 1.02 }}
+                >
+                  <Card className="h-full flex flex-col">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-3 text-xl font-display">
+                        {iconMap[skill.category] || <Code className="h-6 w-6 text-brand-accent-secondary" />}
+                        {skill.category}
+                      </CardTitle>
+                      <CardDescription>{skill.description}</CardDescription>
+                    </CardHeader>
+                    <CardContent className="flex-grow">
+                      <div className="flex flex-wrap gap-2">
+                        {skill.technologies.map((tech) => (
+                          <Badge key={tech} variant="secondary" className="text-sm font-medium">{tech}</Badge>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              ))}
             </div>
           </div>
         </motion.section>
