@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { blogPosts } from '@/data/content';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,9 +9,20 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Search } from 'lucide-react';
 import { formatDate } from '@/lib/utils';
 import { cn } from '@/lib/utils';
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+  PaginationEllipsis,
+} from '@/components/ui/pagination';
+const POSTS_PER_PAGE = 6;
 export function BlogListPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
+  const [currentPage, setCurrentPage] = useState(Number(searchParams.get('page')) || 1);
   const activeTag = searchParams.get('tag');
   const allTags = useMemo(() => {
     const tags = new Set<string>();
@@ -27,6 +38,23 @@ export function BlogListPage() {
       return matchesSearch && matchesTag;
     });
   }, [searchQuery, activeTag]);
+  const totalPages = Math.ceil(filteredPosts.length / POSTS_PER_PAGE);
+  const paginatedPosts = useMemo(() => {
+    const startIndex = (currentPage - 1) * POSTS_PER_PAGE;
+    return filteredPosts.slice(startIndex, startIndex + POSTS_PER_PAGE);
+  }, [filteredPosts, currentPage]);
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, activeTag]);
+  useEffect(() => {
+    const newSearchParams = new URLSearchParams(searchParams);
+    if (currentPage > 1) {
+      newSearchParams.set('page', String(currentPage));
+    } else {
+      newSearchParams.delete('page');
+    }
+    setSearchParams(newSearchParams, { replace: true });
+  }, [currentPage, setSearchParams]);
   const handleTagClick = (tag: string | null) => {
     const newSearchParams = new URLSearchParams(searchParams);
     if (tag) {
@@ -38,6 +66,7 @@ export function BlogListPage() {
     } else {
       newSearchParams.delete('tag');
     }
+    newSearchParams.delete('page');
     setSearchParams(newSearchParams);
   };
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -48,7 +77,69 @@ export function BlogListPage() {
     } else {
       newSearchParams.delete('q');
     }
+    newSearchParams.delete('page');
     setSearchParams(newSearchParams, { replace: true });
+  };
+  const handlePageChange = (page: number) => {
+    if (page >= 1 && page <= totalPages) {
+      setCurrentPage(page);
+      window.scrollTo(0, 0);
+    }
+  };
+  const renderPaginationItems = () => {
+    const items = [];
+    if (totalPages <= 5) {
+      for (let i = 1; i <= totalPages; i++) {
+        items.push(
+          <PaginationItem key={i}>
+            <PaginationLink href="#" onClick={(e) => { e.preventDefault(); handlePageChange(i); }} isActive={currentPage === i}>
+              {i}
+            </PaginationLink>
+          </PaginationItem>
+        );
+      }
+    } else {
+      items.push(
+        <PaginationItem key={1}>
+          <PaginationLink href="#" onClick={(e) => { e.preventDefault(); handlePageChange(1); }} isActive={currentPage === 1}>
+            1
+          </PaginationLink>
+        </PaginationItem>
+      );
+      if (currentPage > 3) {
+        items.push(<PaginationItem key="start-ellipsis"><PaginationEllipsis /></PaginationItem>);
+      }
+      let startPage = Math.max(2, currentPage - 1);
+      let endPage = Math.min(totalPages - 1, currentPage + 1);
+      if (currentPage <= 2) {
+        startPage = 2;
+        endPage = 4;
+      }
+      if (currentPage >= totalPages - 1) {
+        startPage = totalPages - 3;
+        endPage = totalPages - 1;
+      }
+      for (let i = startPage; i <= endPage; i++) {
+        items.push(
+          <PaginationItem key={i}>
+            <PaginationLink href="#" onClick={(e) => { e.preventDefault(); handlePageChange(i); }} isActive={currentPage === i}>
+              {i}
+            </PaginationLink>
+          </PaginationItem>
+        );
+      }
+      if (currentPage < totalPages - 2) {
+        items.push(<PaginationItem key="end-ellipsis"><PaginationEllipsis /></PaginationItem>);
+      }
+      items.push(
+        <PaginationItem key={totalPages}>
+          <PaginationLink href="#" onClick={(e) => { e.preventDefault(); handlePageChange(totalPages); }} isActive={currentPage === totalPages}>
+            {totalPages}
+          </PaginationLink>
+        </PaginationItem>
+      );
+    }
+    return items;
   };
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -94,8 +185,8 @@ export function BlogListPage() {
             ))}
           </div>
         </div>
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredPosts.map((post, index) => (
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 min-h-[500px]">
+          {paginatedPosts.map((post, index) => (
             <motion.div
               key={post.slug}
               initial={{ opacity: 0, y: 20 }}
@@ -131,6 +222,21 @@ export function BlogListPage() {
           <div className="text-center mt-16">
             <p className="text-xl font-semibold text-foreground">No posts found</p>
             <p className="text-muted-foreground mt-2">Try adjusting your search or filters.</p>
+          </div>
+        )}
+        {totalPages > 1 && (
+          <div className="mt-16">
+            <Pagination>
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious href="#" onClick={(e) => { e.preventDefault(); handlePageChange(currentPage - 1); }} className={currentPage === 1 ? 'pointer-events-none opacity-50' : ''} />
+                </PaginationItem>
+                {renderPaginationItems()}
+                <PaginationItem>
+                  <PaginationNext href="#" onClick={(e) => { e.preventDefault(); handlePageChange(currentPage + 1); }} className={currentPage === totalPages ? 'pointer-events-none opacity-50' : ''} />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
           </div>
         )}
       </div>
