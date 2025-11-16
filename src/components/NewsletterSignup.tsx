@@ -29,7 +29,7 @@ export function NewsletterSignup() {
     <div className="max-w-md">
       <h3 className="font-display text-lg font-semibold">Stay Updated</h3>
       <p className="mt-2 text-sm text-muted-foreground">
-        Get the latest articles and project updates delivered to your inbox.
+        Join my newsletter to get the latest articles, projects, and insights delivered to your inbox.
       </p>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="mt-4 flex gap-2">

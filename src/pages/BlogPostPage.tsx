@@ -21,6 +21,7 @@ import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ReadingProgressBar } from '@/components/ReadingProgressBar';
 import { SocialShare } from '@/components/SocialShare';
+import { RelatedPosts } from '@/components/RelatedPosts';
 const commentSchema = z.object({
   author: z.string().min(2, { message: "Name must be at least 2 characters." }),
   content: z.string().min(5, { message: "Comment must be at least 5 characters." })
@@ -173,7 +174,7 @@ export function BlogPostPage() {
               <SocialShare title={post.title} url={window.location.href} />
             </div>
           </motion.div>
-          <article className="prose dark:prose-invert prose-lg max-w-none mt-12 prose-headings:font-display prose-a:text-brand-accent hover:prose-a:text-brand-accent-hover prose-code:before:content-none prose-code:after:content-none prose-p:leading-relaxed">
+          <article className="prose dark:prose-invert prose-lg max-w-none mt-12 prose-headings:font-display prose-headings:scroll-mt-24 prose-a:text-brand-accent hover:prose-a:text-brand-accent-hover prose-code:before:content-none prose-code:after:content-none prose-p:leading-relaxed">
             <style>{`
               .prose pre {
                 background-color: #1E1E1E;
@@ -200,6 +201,8 @@ export function BlogPostPage() {
             `}</style>
             <div dangerouslySetInnerHTML={{ __html: post.content.replace(/<h2>/g, '<h2 class="font-display">').replace(/<h3>/g, '<h3 class="font-display">') }} />
           </article>
+          <Separator className="my-16" />
+          <RelatedPosts currentPostSlug={post.slug} tags={post.tags} />
           <Separator className="my-16" />
           <section id="comments" className="space-y-8">
             <h2 className="text-3xl font-display font-bold flex items-center gap-3">

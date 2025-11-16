@@ -48,7 +48,7 @@ export function RelatedPosts({ currentPostSlug, tags }: RelatedPostsProps) {
               <CardContent>
                 <Button asChild variant="ghost" className="group p-0 h-auto">
                   <Link to={`/blog/${post.slug}`}>
-                    Read More <ArrowRight className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </Button>
               </CardContent>
