@@ -86,6 +86,13 @@ export const skills = [
 ];
 export const projects = [
   {
+    title: "Artisan AI Portfolio",
+    description: "The very blog and portfolio you are currently viewing. Built with React, Vite, Tailwind CSS, and Cloudflare Workers.",
+    techStack: ["React", "Vite", "Tailwind CSS", "Framer Motion", "Cloudflare"],
+    githubUrl: "https://github.com/ali-hey-0",
+    liveUrl: "/",
+  },
+  {
     title: "DeepLearning-YouTube",
     description: "A project related to deep learning concepts and implementations, possibly from YouTube tutorials or courses.",
     techStack: ["Deep Learning", "Python", "Machine Learning"],

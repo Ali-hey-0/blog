@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Search } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
 import { Logo } from './Logo';
-const navLinks = [
+import { useCommandMenu } from '@/hooks/use-command-menu';
+export const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/projects', label: 'Projects' },
@@ -15,6 +16,7 @@ const navLinks = [
 ];
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const { open } = useCommandMenu();
   const toggleMenu = () => setIsOpen(!isOpen);
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -43,9 +45,12 @@ export function Header() {
             ))}
           </nav>
           <div className="flex items-center gap-2">
+            <Button variant="ghost" size="icon" onClick={open} className="hidden md:inline-flex" aria-label="Open command menu">
+              <Search className="h-5 w-5" />
+            </Button>
             <ThemeToggle className="relative top-0 right-0" />
             <div className="md:hidden">
-              <Button onClick={toggleMenu} variant="ghost" size="icon">
+              <Button onClick={toggleMenu} variant="ghost" size="icon" aria-label="Toggle mobile menu">
                 {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
               </Button>
             </div>
@@ -78,6 +83,10 @@ export function Header() {
                   {link.label}
                 </NavLink>
               ))}
+               <Button variant="outline" onClick={() => { open(); setIsOpen(false); }} className="w-full mt-4">
+                <Search className="mr-2 h-4 w-4" />
+                Search...
+              </Button>
             </nav>
           </motion.div>
         )}

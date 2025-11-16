@@ -137,7 +137,7 @@ export function BlogPostPage() {
     <>
       <ReadingProgressBar />
       <Seo schema={blogPostSchema} />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="py-16 md:py-24 lg:py-32">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -174,7 +174,7 @@ export function BlogPostPage() {
               <SocialShare title={post.title} url={window.location.href} />
             </div>
           </motion.div>
-          <article className="prose dark:prose-invert prose-lg max-w-none mt-12 prose-headings:font-display prose-headings:scroll-mt-24 prose-a:text-brand-accent hover:prose-a:text-brand-accent-hover prose-code:before:content-none prose-code:after:content-none prose-p:leading-relaxed">
+          <article className="prose dark:prose-invert prose-xl max-w-none mt-12 prose-headings:font-display prose-headings:scroll-mt-24 prose-a:text-brand-accent hover:prose-a:text-brand-accent-hover prose-code:before:content-none prose-code:after:content-none prose-p:leading-relaxed">
             <style>{`
               .prose pre {
                 background-color: #1E1E1E;
