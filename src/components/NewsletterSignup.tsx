@@ -7,10 +7,12 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { Send } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 const newsletterSchema = z.object({
   email: z.string().email({ message: "Please enter a valid email." }),
 });
 export function NewsletterSignup() {
+  const { t } = useTranslation();
   const form = useForm<z.infer<typeof newsletterSchema>>({
     resolver: zodResolver(newsletterSchema),
     defaultValues: {
@@ -27,9 +29,9 @@ export function NewsletterSignup() {
   }
   return (
     <div className="max-w-md">
-      <h3 className="font-display text-lg font-semibold">Stay Updated</h3>
+      <h3 className="font-display text-lg font-semibold">{t('newsletter.title')}</h3>
       <p className="mt-2 text-sm text-muted-foreground">
-        Join my newsletter to get the latest articles, projects, and insights delivered to your inbox.
+        {t('newsletter.prompt')}
       </p>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="mt-4 flex gap-2">
@@ -39,7 +41,7 @@ export function NewsletterSignup() {
             render={({ field }) => (
               <FormItem className="flex-grow">
                 <FormControl>
-                  <Input type="email" placeholder="your.email@example.com" {...field} />
+                  <Input type="email" placeholder={t('newsletter.placeholder')} {...field} />
                 </FormControl>
                 <FormMessage className="text-xs" />
               </FormItem>

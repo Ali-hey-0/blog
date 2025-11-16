@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { blogPosts, profile } from '@/data/content';
+import { blogPosts, getProfile } from '@/data/content';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -22,8 +22,11 @@ import { Seo } from '@/components/Seo';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { BlogPostQuickView } from '@/components/BlogPostQuickView';
+import { useTranslation } from 'react-i18next';
 const POSTS_PER_PAGE = 6;
 export function BlogListPage() {
+  const { t } = useTranslation();
+  const profile = getProfile(t);
   const [searchParams, setSearchParams] = useSearchParams();
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
   const [currentPage, setCurrentPage] = useState(Number(searchParams.get('page')) || 1);
@@ -153,15 +156,15 @@ export function BlogListPage() {
   const blogPageSchema = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    "name": "The Artisan AI Blog",
-    "description": "Thoughts and explorations in AI, serverless, and modern web development.",
+    "name": t('blogList.title'),
+    "description": t('blogList.description'),
     "url": "https://artisan-ai-blog.pages.dev/blog"
   };
   return (
     <>
       <Seo
-        title={`Blog | ${profile.name}`}
-        description="Explore articles and tutorials on AI, serverless, and modern web development by Ali Heydari."
+        title={`${t('nav.blog')} | ${profile.name}`}
+        description={t('blogList.description')}
         schema={blogPageSchema}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -173,10 +176,10 @@ export function BlogListPage() {
             className="text-center"
           >
             <h1 className="text-4xl md:text-6xl font-display font-bold text-foreground">
-              The Artisan AI Blog
+              {t('blogList.title')}
             </h1>
             <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-              Thoughts and explorations in AI, serverless, and modern web development.
+              {t('blogList.description')}
             </p>
           </motion.div>
           <div className="mt-12 max-w-4xl mx-auto space-y-6">
@@ -184,7 +187,7 @@ export function BlogListPage() {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               <Input
                 type="search"
-                placeholder="Search articles..."
+                placeholder={t('blogList.searchPlaceholder')}
                 className="w-full pl-10"
                 value={searchQuery}
                 onChange={handleSearchChange}
@@ -241,11 +244,11 @@ export function BlogListPage() {
                         />
                       </AspectRatio>
                       {isRecent && (
-                        <Badge className="absolute top-2 right-2 bg-brand-accent-secondary text-white">Recent</Badge>
+                        <Badge className="absolute top-2 right-2 bg-brand-accent-secondary text-white">{t('blogList.recent')}</Badge>
                       )}
                     </Link>
                     <CardHeader>
-                      <CardDescription>{post.category} • {formatDate(post.date)} • {readingTime} min read</CardDescription>
+                      <CardDescription>{post.category} • {formatDate(post.date)} • {t('blogPost.readingTime', { minutes: readingTime })}</CardDescription>
                       <CardTitle className="text-xl font-display leading-tight">{post.title}</CardTitle>
                     </CardHeader>
                     <CardContent className="flex-grow">
@@ -254,11 +257,11 @@ export function BlogListPage() {
                     <CardFooter className="flex justify-between items-center">
                       <Button asChild variant="ghost" className="group">
                         <Link to={`/blog/${post.slug}`}>
-                          Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                          {t('blogList.readMore')} <ArrowRight className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                         </Link>
                       </Button>
                       <Button variant="outline" size="sm" onClick={() => setQuickViewPost(post)}>
-                        <Eye className="mr-2 h-4 w-4" /> Quick View
+                        <Eye className="mr-2 h-4 w-4" /> {t('blogList.quickView')}
                       </Button>
                     </CardFooter>
                   </Card>
@@ -268,8 +271,8 @@ export function BlogListPage() {
           </div>
           {filteredPosts.length === 0 && (
             <div className="text-center mt-16">
-              <p className="text-xl font-semibold text-foreground">No posts found</p>
-              <p className="text-muted-foreground mt-2">Try adjusting your search or filters.</p>
+              <p className="text-xl font-semibold text-foreground">{t('blogList.noPostsFound')}</p>
+              <p className="text-muted-foreground mt-2">{t('blogList.noPostsDescription')}</p>
             </div>
           )}
           {totalPages > 1 && (

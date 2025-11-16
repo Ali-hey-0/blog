@@ -1,228 +1,199 @@
-export const profile = {
+import { TFunction } from 'i18next';
+export const getProfile = (t: TFunction) => ({
   name: "Ali Heydari",
   profession: "Full-Stack Developer & AI Enthusiast",
   location: "Tehran, Iran",
-  bio: "I build AI-powered web apps that scale on the edge. Passionate about open-source, serverless, and making AI accessible.",
+  bio: t('profile.bio'),
   email: "aliheydari1381doc@gmail.com",
   social: {
     github: "https://github.com/ali-hey-0",
     telegram: "https://t.me/ALI_HEYda",
   },
-  professionalIdentity: "I'm a Computer Engineering student with a sharp focus on AI, software development, cybersecurity, and data-driven thinking. My mindset is analytical, strategic, and solution-oriented. I enjoy working independently or in small teams and prefer environments where deep thinking and innovation matter more than routine.",
-  analyticalStrengths: [
-    "Deep logical reasoning",
-    "Strong memory for technical and factual data",
-    "Ability to simplify complex concepts",
-    "Pattern recognition and structured thinking",
-    "Persistent problem-solving mindset",
-  ],
-  technicalInterests: [
-    "Artificial Intelligence (Core passion)",
-    "Neural networks and future intelligent systems",
-    "Time-series forecasting",
-    "Software architecture & backend engineering",
-    "Security research and human-factor vulnerabilities (social engineering)",
-    "MLOps and deployment workflows (planned focus)",
-  ],
-  academicInterests: [
-    "Mathematics & Physics – theory, logic, problem solving",
-    "Biology, Medicine & Human Brain Function",
-    "Geography & Country Systems (economy, population, structure, history)",
-    "Philosophy of purpose, intelligence, and evolution of systems",
-  ],
-  personalQualities: [
-    "Strategic and independent thinker (INTJ-A personality type)",
-    "Driven by long-term purpose rather than short-term comfort",
-    "Quiet, observant, and selective with energy and people",
-    "Loyal and supportive once trust is established",
-    "Strong resilience built from real pressure and life experience",
-  ],
-  valuesMindset: [
-    "Continuous learning",
-    "Discipline over motivation",
-    "Building real solutions",
-    "Respecting wisdom",
-    "Helping the next generation evolve",
-    "Money is a tool — not the goal. The goal is impact.",
-  ],
-  futureVision: "Advanced AI development, Global remote collaboration, Building meaningful systems, Contributing to the next wave of thinkers and creators. My first milestone: create financial stability through freelancing and apply my skills to real-world products.",
-  faqs: [
-    {
-      question: "What are your primary areas of expertise?",
-      answer: "My core focus is on Full-Stack Development and Artificial Intelligence. On the frontend, I specialize in React and Next.js. For the backend, I'm proficient with Node.js and Python (FastAPI). In AI, I have hands-on experience with Hugging Face, PyTorch, and building RAG systems."
-    },
-    {
-      question: "What kind of projects are you most passionate about?",
-      answer: "I'm most passionate about building AI-powered web applications that solve real-world problems. I particularly enjoy projects involving natural language processing, time-series forecasting, and deploying models efficiently on serverless or edge infrastructure."
-    },
-    {
-      question: "Are you available for freelance work or collaborations?",
-      answer: "Yes, I am currently open to freelance opportunities and collaborations. My goal is to apply my skills to impactful projects while gaining more real-world experience. Feel free to reach out via the contact page or email."
-    },
-    {
-      question: "What is your approach to problem-solving?",
-      answer: "I have a very structured and analytical approach. I start by deeply understanding the problem, breaking it down into smaller components, and identifying patterns. I value logical reasoning and persistence, and I'm not afraid to dive deep into complex topics to find the optimal solution."
-    }
-  ]
-};
-export const skills = [
+  professionalIdentity: t('profile.professionalIdentity'),
+  analyticalStrengths: t('profile.analyticalStrengths', { returnObjects: true }) as string[],
+  technicalInterests: t('profile.technicalInterests', { returnObjects: true }) as string[],
+  academicInterests: t('profile.academicInterests', { returnObjects: true }) as string[],
+  personalQualities: t('profile.personalQualities', { returnObjects: true }) as string[],
+  valuesMindset: t('profile.valuesMindset', { returnObjects: true }) as string[],
+  futureVision: t('profile.futureVision'),
+});
+export const getFaqs = (t: TFunction) => [
   {
-    category: "Frontend Development",
-    description: "Building responsive and intuitive user interfaces with modern web technologies.",
+    question: t('faqs.q1.question'),
+    answer: t('faqs.q1.answer')
+  },
+  {
+    question: t('faqs.q2.question'),
+    answer: t('faqs.q2.answer')
+  },
+  {
+    question: t('faqs.q3.question'),
+    answer: t('faqs.q3.answer')
+  },
+  {
+    question: t('faqs.q4.question'),
+    answer: t('faqs.q4.answer')
+  }
+];
+export const getSkills = (t: TFunction) => [
+  {
+    category: t('skills.frontend.category'),
+    description: t('skills.frontend.description'),
     technologies: ["HTML", "CSS", "Bootstrap", "JavaScript", "React", "Material UI", "Tailwind CSS"],
   },
   {
-    category: "Backend & Full-Stack",
-    description: "Developing robust server-side logic and APIs to power applications.",
+    category: t('skills.backend.category'),
+    description: t('skills.backend.description'),
     technologies: ["Node.js", "PHP", "Express", "MySQL", "MongoDB", "FastAPI"],
   },
   {
-    category: "Next.js",
-    description: "Leveraging the full power of React for production-grade applications.",
+    category: t('skills.nextjs.category'),
+    description: t('skills.nextjs.description'),
     technologies: ["App Router", "Page Router", "Server Components", "API Routes", "Vercel"],
   },
   {
-    category: "Version Control",
-    description: "Managing codebases efficiently with Git and collaborative platforms.",
+    category: t('skills.versionControl.category'),
+    description: t('skills.versionControl.description'),
     technologies: ["Git", "GitHub", "Workflows", "Pull Requests", "Repo Structuring"],
   },
   {
-    category: "Machine Learning & Deep Learning",
-    description: "Utilizing Python's ecosystem to build and train intelligent models.",
+    category: t('skills.ml_dl.category'),
+    description: t('skills.ml_dl.description'),
     technologies: ["NumPy", "Pandas", "Scikit-learn", "Matplotlib", "HuggingFace Transformers", "PyTorch"],
   },
   {
-    category: "ML/DL Experience Highlights",
-    description: "Practical application of deep learning models for various tasks.",
+    category: t('skills.ml_dl_exp.category'),
+    description: t('skills.ml_dl_exp.description'),
     technologies: ["LSTM for NLP", "Bidirectional LSTM/GRU for Forecasting", "Fine-tuned BERT"],
   },
   {
-    category: "Cybersecurity",
-    description: "Understanding and applying fundamental concepts of information security.",
+    category: t('skills.cybersecurity.category'),
+    description: t('skills.cybersecurity.description'),
     technologies: ["Linux (Kali, Ubuntu)", "Penetration Testing", "SQL Injection", "InfoSec Methodologies"],
   },
 ];
-export const projects = [
+export const getProjects = (t: TFunction) => [
   {
-    title: "Artisan AI Portfolio",
-    description: "The very blog and portfolio you are currently viewing. Built with React, Vite, Tailwind CSS, and Cloudflare Workers.",
+    title: t('projectsData.p1.title'),
+    description: t('projectsData.p1.description'),
     techStack: ["React", "Vite", "Tailwind CSS", "Framer Motion", "Cloudflare"],
     githubUrl: "https://github.com/ali-hey-0",
     liveUrl: "/",
   },
   {
-    title: "DeepLearning-YouTube",
-    description: "A project related to deep learning concepts and implementations, possibly from YouTube tutorials or courses.",
+    title: t('projectsData.p2.title'),
+    description: t('projectsData.p2.description'),
     techStack: ["Deep Learning", "Python", "Machine Learning"],
     githubUrl: "https://github.com/Ali-hey-0/DeepLearning-YouTube",
     liveUrl: "#",
   },
   {
-    title: "Hacking-Tools",
-    description: "A collection or development of tools for cybersecurity and ethical hacking.",
+    title: t('projectsData.p3.title'),
+    description: t('projectsData.p3.description'),
     techStack: ["Cybersecurity", "Hacking", "Tools"],
     githubUrl: "https://github.com/Ali-hey-0/Hacking-Tools",
     liveUrl: "#",
   },
   {
-    title: "DataScienceWithExamples",
-    description: "Data science concepts and examples demonstrated through practical applications.",
+    title: t('projectsData.p4.title'),
+    description: t('projectsData.p4.description'),
     techStack: ["Data Science", "Python", "Examples"],
     githubUrl: "https://github.com/Ali-hey-0/DataScienceWithExamples-",
     liveUrl: "#",
   },
   {
-    title: "Linus",
-    description: "A project potentially related to Linux systems, development, or utilities.",
+    title: t('projectsData.p5.title'),
+    description: t('projectsData.p5.description'),
     techStack: ["Linux", "System Development"],
     githubUrl: "https://github.com/Ali-hey-0/Linus",
     liveUrl: "#",
   },
   {
-    title: "Aion",
-    description: "A project with an intriguing name, likely involving AI or advanced computational concepts.",
+    title: t('projectsData.p6.title'),
+    description: t('projectsData.p6.description'),
     techStack: ["AI", "Computational Science"],
     githubUrl: "https://github.com/Ali-hey-0/Aion",
     liveUrl: "#",
   },
   {
-    title: "forecast-fusion",
-    description: "A project focused on forecasting, possibly combining multiple models or data sources.",
+    title: t('projectsData.p7.title'),
+    description: t('projectsData.p7.description'),
     techStack: ["Forecasting", "Machine Learning", "Data Analysis"],
     githubUrl: "https://github.com/Ali-hey-0/forecast-fusion",
     liveUrl: "#",
   },
   {
-    title: "diabetes_prediction",
-    description: "A machine learning project for predicting diabetes based on health data.",
+    title: t('projectsData.p8.title'),
+    description: t('projectsData.p8.description'),
     techStack: ["Machine Learning", "Healthcare AI", "Python"],
     githubUrl: "https://github.com/Ali-hey-0/diabetes_prediction",
     liveUrl: "#",
   },
   {
-    title: "TimeSeries-Weather",
-    description: "A time series analysis project, likely focusing on weather data forecasting.",
+    title: t('projectsData.p9.title'),
+    description: t('projectsData.p9.description'),
     techStack: ["Time Series", "Data Analysis", "Weather Forecasting"],
     githubUrl: "https://github.com/Ali-hey-0/TimeSeries-Weathe",
     liveUrl: "#",
   },
   {
-    title: "time_series_transformer",
-    description: "Implementation or application of transformer models for time series data.",
+    title: t('projectsData.p10.title'),
+    description: t('projectsData.p10.description'),
     techStack: ["Time Series", "Transformers", "Deep Learning"],
     githubUrl: "https://github.com/Ali-hey-0/time_series_transformer",
     liveUrl: "#",
   },
   {
-    title: "radiography-xray-classifier",
-    description: "A deep learning classifier for radiography or X-ray images.",
+    title: t('projectsData.p11.title'),
+    description: t('projectsData.p11.description'),
     techStack: ["Deep Learning", "Medical Imaging", "Computer Vision"],
     githubUrl: "https://github.com/Ali-hey-0/radiography-xray-classifier",
     liveUrl: "#",
   },
   {
-    title: "chest-xray-disease-classifier-resnet18",
-    description: "A chest X-ray disease classifier using the ResNet18 deep learning architecture.",
+    title: t('projectsData.p12.title'),
+    description: t('projectsData.p12.description'),
     techStack: ["Deep Learning", "Medical Imaging", "ResNet18"],
     githubUrl: "https://github.com/Ali-hey-0/chest-xray-disease-classifier-resnet18",
     liveUrl: "#",
   },
   {
-    title: "Bitcoin Price Prediction API (GRU)",
-    description: "An API for predicting Bitcoin prices using a Gated Recurrent Unit (GRU) model.",
+    title: t('projectsData.p13.title'),
+    description: t('projectsData.p13.description'),
     techStack: ["Deep Learning", "Time Series", "GRU", "API"],
     githubUrl: "https://github.com/Ali-hey-0/Ali-hey-0-Bitcoin-Price-Prediction-API-GRU",
     liveUrl: "#",
   },
   {
-    title: "Transformer Weather Predictor",
-    description: "A weather forecasting model utilizing the Transformer architecture for time-series prediction.",
+    title: t('projectsData.p14.title'),
+    description: t('projectsData.p14.description'),
     techStack: ["Transformer", "Deep Learning", "Time Series", "Weather Forecasting"],
     githubUrl: "https://github.com/Ali-hey-0/Transformer-Weather-Predictor",
     liveUrl: "#",
   },
   {
-    title: "JavaScript Security",
-    description: "A repository exploring common JavaScript security vulnerabilities and best practices.",
+    title: t('projectsData.p15.title'),
+    description: t('projectsData.p15.description'),
     techStack: ["JavaScript", "Cybersecurity", "Web Security"],
     githubUrl: "https://github.com/Ali-hey-0/javaScript_Security",
     liveUrl: "#",
   },
   {
-    title: "Browser Fingerprint Collector",
-    description: "A tool to collect browser fingerprinting data for security and user identification research.",
+    title: t('projectsData.p16.title'),
+    description: t('projectsData.p16.description'),
     techStack: ["JavaScript", "Cybersecurity", "Privacy"],
     githubUrl: "https://github.com/Ali-hey-0/browser-fingerprint-collector",
     liveUrl: "#",
   },
   {
-    title: "WebPulse",
-    description: "A web application monitoring or analytics tool, designed to provide real-time insights into web performance.",
+    title: t('projectsData.p17.title'),
+    description: t('projectsData.p17.description'),
     techStack: ["Web Development", "JavaScript", "Analytics"],
     githubUrl: "https://github.com/Ali-hey-0/WebPulse",
     liveUrl: "#",
   },
 ];
+// Blog posts remain static and in English
 export const blogPosts = [
   {
     slug: "how-i-built-a-rag-system-with-cloudflare-workers",

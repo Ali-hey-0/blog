@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
-import { blogPosts, profile } from '@/data/content';
+import { blogPosts, getProfile } from '@/data/content';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -23,6 +23,7 @@ import { ReadingProgressBar } from '@/components/ReadingProgressBar';
 import { SocialShare } from '@/components/SocialShare';
 import { RelatedPosts } from '@/components/RelatedPosts';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
+import { useTranslation } from 'react-i18next';
 const commentSchema = z.object({
   author: z.string().min(2, { message: "Name must be at least 2 characters." }),
   content: z.string().min(5, { message: "Comment must be at least 5 characters." })
@@ -43,6 +44,8 @@ const CommentSkeleton = () => (
   </Card>
 );
 export function BlogPostPage() {
+  const { t } = useTranslation();
+  const profile = getProfile(t);
   const { slug } = useParams<{slug: string;}>();
   const post = blogPosts.find((p) => p.slug === slug);
   const [comments, setComments] = useState<Comment[]>([]);
@@ -98,14 +101,14 @@ export function BlogPostPage() {
   if (!post) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
-        <h1 className="text-4xl font-display font-bold">Post not found</h1>
+        <h1 className="text-4xl font-display font-bold">{t('blogPost.postNotFound')}</h1>
         <p className="mt-4 text-muted-foreground">
-          Sorry, we couldn't find the post you're looking for.
+          {t('blogPost.postNotFoundDescription')}
         </p>
         <Button asChild variant="link" className="mt-6">
           <Link to="/blog">
             <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to Blog
+            {t('blogPost.backToBlog')}
           </Link>
         </Button>
       </div>);
@@ -153,7 +156,7 @@ export function BlogPostPage() {
             <Button asChild variant="ghost" className="mb-8">
               <Link to="/blog">
                 <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to all posts
+                {t('blogPost.backToAllPosts')}
               </Link>
             </Button>
             <div className="mb-8 overflow-hidden rounded-lg">
@@ -178,7 +181,7 @@ export function BlogPostPage() {
               <span>•</span>
               <span>{formatDate(post.date)}</span>
               <span>•</span>
-              <span>{readingTime} min read</span>
+              <span>{t('blogPost.readingTime', { minutes: readingTime })}</span>
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap gap-2">
@@ -235,11 +238,11 @@ export function BlogPostPage() {
           <section id="comments" className="space-y-8">
             <h2 className="text-3xl font-display font-bold flex items-center gap-3">
               <MessageSquare className="h-7 w-7 text-brand-accent-secondary" />
-              Comments ({!isLoadingComments ? comments.length : 0})
+              {t('blogPost.commentsTitle', { count: !isLoadingComments ? comments.length : 0 })}
             </h2>
             <Card>
               <CardHeader>
-                <CardTitle className="text-xl font-display">Leave a Comment</CardTitle>
+                <CardTitle className="text-xl font-display">{t('blogPost.leaveCommentTitle')}</CardTitle>
               </CardHeader>
               <CardContent>
                 <Form {...form}>
@@ -249,9 +252,9 @@ export function BlogPostPage() {
                       name="author"
                       render={({ field }) =>
                       <FormItem>
-                          <FormLabel>Name</FormLabel>
+                          <FormLabel>{t('blogPost.form.nameLabel')}</FormLabel>
                           <FormControl>
-                            <Input placeholder="Your Name" {...field} disabled={isSubmitting} />
+                            <Input placeholder={t('blogPost.form.namePlaceholder')} {...field} disabled={isSubmitting} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -261,17 +264,17 @@ export function BlogPostPage() {
                       name="content"
                       render={({ field }) =>
                       <FormItem>
-                          <FormLabel>Comment</FormLabel>
+                          <FormLabel>{t('blogPost.form.commentLabel')}</FormLabel>
                           <FormControl>
-                            <Textarea placeholder="Share your thoughts..." {...field} disabled={isSubmitting} rows={4} />
+                            <Textarea placeholder={t('blogPost.form.commentPlaceholder')} {...field} disabled={isSubmitting} rows={4} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
                       } />
                     <Button type="submit" className="group bg-brand-accent hover:bg-brand-accent-hover text-white" disabled={isSubmitting}>
                       {isSubmitting ?
-                      <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Posting...</> :
-                      <>Post Comment <Send className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></>
+                      <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> {t('blogPost.form.submittingButton')}</> :
+                      <>{t('blogPost.form.submitButton')} <Send className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></>
                       }
                     </Button>
                   </form>
@@ -305,7 +308,7 @@ export function BlogPostPage() {
                   </motion.div>
                 )
               ) : (
-                <div className="text-center text-muted-foreground py-8">Be the first to comment!</div>
+                <div className="text-center text-muted-foreground py-8">{t('blogPost.form.firstComment')}</div>
               )}
             </div>
           </section>

@@ -1,4 +1,4 @@
-import { projects, profile } from '@/data/content';
+import { getProjects, getProfile } from '@/data/content';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -7,19 +7,23 @@ import { motion } from 'framer-motion';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Link } from 'react-router-dom';
 import { Seo } from '@/components/Seo';
+import { useTranslation } from 'react-i18next';
 export function ProjectsPage() {
+  const { t } = useTranslation();
+  const projects = getProjects(t);
+  const profile = getProfile(t);
   const projectsPageSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": `Projects by ${profile.name}`,
-    "description": "A selection of projects that showcase my passion for building with modern tech.",
+    "name": `${t('projects.title')} | ${profile.name}`,
+    "description": t('projects.description'),
     "url": "https://artisan-ai-blog.pages.dev/projects"
   };
   return (
     <>
       <Seo
-        title={`Projects | ${profile.name}`}
-        description="Explore a collection of projects by Ali Heydari, showcasing skills in AI, full-stack development, and more."
+        title={`${t('projects.title')} | ${profile.name}`}
+        description={t('projects.description')}
         schema={projectsPageSchema}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -31,10 +35,10 @@ export function ProjectsPage() {
             className="text-center"
           >
             <h1 className="text-4xl md:text-6xl font-display font-bold text-foreground">
-              My Projects
+              {t('projects.title')}
             </h1>
             <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-              A selection of projects that showcase my passion for building with modern tech.
+              {t('projects.description')}
             </p>
           </motion.div>
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -66,7 +70,7 @@ export function ProjectsPage() {
                     <Button asChild variant="outline" size="sm">
                       <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
                         <Github className="mr-2 h-4 w-4" />
-                        GitHub
+                        {t('projects.github')}
                       </a>
                     </Button>
                     <TooltipProvider>
@@ -77,14 +81,14 @@ export function ProjectsPage() {
                               <Button asChild variant="outline" size="sm">
                                 <Link to="/">
                                   <ExternalLink className="mr-2 h-4 w-4" />
-                                  Live Demo
+                                  {t('projects.liveDemo')}
                                 </Link>
                               </Button>
                             ) : (
                               <Button asChild variant="outline" size="sm" disabled={project.liveUrl === '#'}>
                                 <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
                                   <ExternalLink className="mr-2 h-4 w-4" />
-                                  Live Demo
+                                  {t('projects.liveDemo')}
                                 </a>
                               </Button>
                             )}
@@ -92,7 +96,7 @@ export function ProjectsPage() {
                         </TooltipTrigger>
                         {project.liveUrl === '#' && (
                           <TooltipContent>
-                            <p>Live demo not available</p>
+                            <p>{t('projects.demoNotAvailable')}</p>
                           </TooltipContent>
                         )}
                       </Tooltip>

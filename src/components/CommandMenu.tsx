@@ -11,8 +11,8 @@ import {
 } from '@/components/ui/command';
 import { useCommandMenu } from '@/hooks/use-command-menu';
 import { useTheme } from '@/hooks/use-theme';
-import { navLinks } from '@/data/navigation';
-import { blogPosts, profile } from '@/data/content';
+import { getNavLinks } from '@/data/navigation';
+import { blogPosts, getProfile } from '@/data/content';
 import {
   Home,
   User,
@@ -25,10 +25,14 @@ import {
   Send,
   LayoutGrid,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 export function CommandMenu() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { isOpen, close } = useCommandMenu();
   const { isDark, toggleTheme } = useTheme();
+  const profile = getProfile(t);
+  const navLinks = getNavLinks(t);
   const categories = useMemo(() => {
     const uniqueCategories = new Set(blogPosts.map(p => p.category));
     return Array.from(uniqueCategories);
@@ -49,26 +53,26 @@ export function CommandMenu() {
   };
   return (
     <CommandDialog open={isOpen} onOpenChange={close}>
-      <CommandInput placeholder="Type a command or search..." />
+      <CommandInput placeholder={t('commandMenu.placeholder')} />
       <CommandList>
-        <CommandEmpty>No results found.</CommandEmpty>
-        <CommandGroup heading="Navigation">
+        <CommandEmpty>{t('commandMenu.noResults')}</CommandEmpty>
+        <CommandGroup heading={t('commandMenu.navigation')}>
           {navLinks.map(({ href, label }) => (
             <CommandItem
               key={href}
               onSelect={() => runCommand(() => navigate(href))}
             >
-              {label === 'Home' && <Home className="mr-2 h-4 w-4" />}
-              {label === 'About' && <User className="mr-2 h-4 w-4" />}
-              {label === 'Projects' && <FolderKanban className="mr-2 h-4 w-4" />}
-              {label === 'Blog' && <BookText className="mr-2 h-4 w-4" />}
-              {label === 'Contact' && <Mail className="mr-2 h-4 w-4" />}
+              {label === t('nav.home') && <Home className="mr-2 h-4 w-4" />}
+              {label === t('nav.about') && <User className="mr-2 h-4 w-4" />}
+              {label === t('nav.projects') && <FolderKanban className="mr-2 h-4 w-4" />}
+              {label === t('nav.blog') && <BookText className="mr-2 h-4 w-4" />}
+              {label === t('nav.contact') && <Mail className="mr-2 h-4 w-4" />}
               <span>{label}</span>
             </CommandItem>
           ))}
         </CommandGroup>
         <CommandSeparator />
-        <CommandGroup heading="Categories">
+        <CommandGroup heading={t('commandMenu.categories')}>
           {categories.map((category) => (
             <CommandItem
               key={category}
@@ -80,7 +84,7 @@ export function CommandMenu() {
           ))}
         </CommandGroup>
         <CommandSeparator />
-        <CommandGroup heading="Blog Posts">
+        <CommandGroup heading={t('commandMenu.blogPosts')}>
           {blogPosts.map((post) => (
             <CommandItem
               key={post.slug}
@@ -92,14 +96,14 @@ export function CommandMenu() {
           ))}
         </CommandGroup>
         <CommandSeparator />
-        <CommandGroup heading="Actions">
+        <CommandGroup heading={t('commandMenu.actions')}>
           <CommandItem onSelect={() => runCommand(toggleTheme)}>
             {isDark ? <Sun className="mr-2 h-4 w-4" /> : <Moon className="mr-2 h-4 w-4" />}
-            <span>Toggle Theme</span>
+            <span>{t('commandMenu.toggleTheme')}</span>
           </CommandItem>
         </CommandGroup>
         <CommandSeparator />
-        <CommandGroup heading="Social">
+        <CommandGroup heading={t('commandMenu.social')}>
           <CommandItem onSelect={() => runCommand(() => window.open(profile.social.github, '_blank'))}>
             <Github className="mr-2 h-4 w-4" />
             <span>GitHub</span>

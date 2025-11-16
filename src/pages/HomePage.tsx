@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Code, BrainCircuit, GitBranch, Shield, Server, Smartphone, Database, Layers } from 'lucide-react';
-import { profile, skills, blogPosts } from '@/data/content';
+import { getProfile, getSkills, blogPosts } from '@/data/content';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -19,14 +19,22 @@ const iconMap: { [key: string]: React.ReactNode } = {
   "Machine Learning & Deep Learning": <BrainCircuit className="h-6 w-6" />,
   "ML/DL Experience Highlights": <Database className="h-6 w-6" />,
   "Cybersecurity": <Shield className="h-6 w-6" />,
+  "توسعه ف��انت‌اند": <Smartphone className="h-6 w-6" />,
+  "بک‌اند و فول-استک": <Server className="h-6 w-6" />,
+  "کنترل نسخه": <GitBranch className="h-6 w-6" />,
+  "یادگیری ماشین و یادگیری عمیق": <BrainCircuit className="h-6 w-6" />,
+  "نکات برجسته تجربه ML/DL": <Database className="h-6 w-6" />,
+  "امنیت سایبری": <Shield className="h-6 w-6" />,
 };
 export function HomePage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const profile = getProfile(t);
+  const skills = getSkills(t);
   const homePageSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "url": "https://artisan-ai-blog.pages.dev/",
-    "name": "Artisan AI: Ali Heydari's Personal Blog & Portfolio",
+    "name": `Artisan AI: ${profile.name}'s Personal Blog & Portfolio`,
     "author": {
       "@type": "Person",
       "name": profile.name,
@@ -110,7 +118,7 @@ export function HomePage() {
               <p className="mt-4 text-lg text-muted-foreground">{t('home.skillsDescription')}</p>
             </div>
             <div className="mt-12">
-              <Tabs defaultValue={skills[0].category} className="w-full">
+              <Tabs defaultValue={skills[0].category} className="w-full" dir={i18n.dir()}>
                 <TabsList className="grid w-full grid-cols-2 md:grid-cols-3 lg:grid-cols-7">
                   {skills.map((skill) => (
                     <TabsTrigger key={skill.category} value={skill.category}>{skill.category}</TabsTrigger>
@@ -180,7 +188,7 @@ export function HomePage() {
                     </div>
                     <div className="flex flex-col justify-between p-6 md:w-1/2">
                       <div>
-                        <Badge className="mb-2 bg-brand-accent-secondary text-white">Featured</Badge>
+                        <Badge className="mb-2 bg-brand-accent-secondary text-white">{t('home.featuredPost')}</Badge>
                         <CardHeader className="p-0">
                           <CardTitle className="text-2xl font-display">{featuredPost.title}</CardTitle>
                           <CardDescription>{formatDate(featuredPost.date)}</CardDescription>
@@ -192,7 +200,7 @@ export function HomePage() {
                       <CardFooter className="p-0 mt-4">
                         <Button asChild variant="ghost" className="group p-0 h-auto">
                           <Link to={`/blog/${featuredPost.slug}`}>
-                            Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                            {t('blogList.readMore')} <ArrowRight className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                           </Link>
                         </Button>
                       </CardFooter>
@@ -221,7 +229,7 @@ export function HomePage() {
                       <CardFooter>
                         <Button asChild variant="ghost" className="group">
                           <Link to={`/blog/${post.slug}`}>
-                            Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                            {t('blogList.readMore')} <ArrowRight className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                           </Link>
                         </Button>
                       </CardFooter>
