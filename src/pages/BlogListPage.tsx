@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { blogPosts, getProfile } from '@/data/content';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -8,7 +8,6 @@ import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
 import { ArrowRight, Search, Eye } from 'lucide-react';
 import { formatDate, calculateReadingTime } from '@/lib/utils';
-import { cn } from '@/lib/utils';
 import {
   Pagination,
   PaginationContent,
@@ -23,44 +22,88 @@ import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { BlogPostQuickView } from '@/components/BlogPostQuickView';
 import { useTranslation } from 'react-i18next';
+import { BlogFilters, BlogFiltersState } from '@/components/BlogFilters';
 const POSTS_PER_PAGE = 6;
+const getFiltersFromParams = (params: URLSearchParams): BlogFiltersState => {
+  return {
+    sort: (params.get('sort') as BlogFiltersState['sort']) || 'newest',
+    categories: params.getAll('category'),
+    tags: params.getAll('tag'),
+  };
+};
 export function BlogListPage() {
   const { t } = useTranslation();
   const profile = getProfile(t);
   const [searchParams, setSearchParams] = useSearchParams();
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
+  const [filters, setFilters] = useState<BlogFiltersState>(getFiltersFromParams(searchParams));
   const [currentPage, setCurrentPage] = useState(Number(searchParams.get('page')) || 1);
   const [quickViewPost, setQuickViewPost] = useState<(typeof blogPosts[0]) | null>(null);
-  const activeTag = searchParams.get('tag');
-  const activeCategory = searchParams.get('category');
-  const allTags = useMemo(() => {
-    const tags = new Set<string>();
-    blogPosts.forEach(post => post.tags.forEach(tag => tags.add(tag)));
-    return Array.from(tags).sort();
-  }, []);
-  const allCategories = useMemo(() => {
-    const categories = new Set<string>();
-    blogPosts.forEach(post => categories.add(post.category));
-    return Array.from(categories).sort();
-  }, []);
+  const allCategories = useMemo(() => Array.from(new Set(blogPosts.map(p => p.category))).sort(), []);
+  const allTags = useMemo(() => Array.from(new Set(blogPosts.flatMap(p => p.tags))).sort(), []);
   const filteredPosts = useMemo(() => {
-    return blogPosts.filter(post => {
-      const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                            post.summary.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                            post.content.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesTag = activeTag ? post.tags.includes(activeTag) : true;
-      const matchesCategory = activeCategory ? post.category === activeCategory : true;
-      return matchesSearch && matchesTag && matchesCategory;
-    });
-  }, [searchQuery, activeTag, activeCategory]);
+    let posts = blogPosts.filter(post =>
+      post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      post.summary.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      post.content.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+    if (filters.categories.length > 0) {
+      posts = posts.filter(post => filters.categories.includes(post.category));
+    }
+    if (filters.tags.length > 0) {
+      posts = posts.filter(post => post.tags.some(tag => filters.tags.includes(tag)));
+    }
+    switch (filters.sort) {
+      case 'oldest':
+        posts.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+        break;
+      case 'az':
+        posts.sort((a, b) => a.title.localeCompare(b.title));
+        break;
+      case 'za':
+        posts.sort((a, b) => b.title.localeCompare(a.title));
+        break;
+      case 'newest':
+      default:
+        posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+        break;
+    }
+    return posts;
+  }, [searchQuery, filters]);
+  const handleFilterChange = useCallback((newFilters: BlogFiltersState) => {
+    setFilters(newFilters);
+    setCurrentPage(1);
+    const newSearchParams = new URLSearchParams(searchParams);
+    newSearchParams.delete('category');
+    newSearchParams.delete('tag');
+    newSearchParams.delete('page');
+    newFilters.categories.forEach(c => newSearchParams.append('category', c));
+    newFilters.tags.forEach(t => newSearchParams.append('tag', t));
+    if (newFilters.sort !== 'newest') {
+      newSearchParams.set('sort', newFilters.sort);
+    } else {
+      newSearchParams.delete('sort');
+    }
+    setSearchParams(newSearchParams, { replace: true });
+  }, [searchParams, setSearchParams]);
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const query = e.target.value;
+    setSearchQuery(query);
+    setCurrentPage(1);
+    const newSearchParams = new URLSearchParams(searchParams);
+    if (query) {
+      newSearchParams.set('q', query);
+    } else {
+      newSearchParams.delete('q');
+    }
+    newSearchParams.delete('page');
+    setSearchParams(newSearchParams, { replace: true });
+  };
   const totalPages = Math.ceil(filteredPosts.length / POSTS_PER_PAGE);
   const paginatedPosts = useMemo(() => {
     const startIndex = (currentPage - 1) * POSTS_PER_PAGE;
     return filteredPosts.slice(startIndex, startIndex + POSTS_PER_PAGE);
   }, [filteredPosts, currentPage]);
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [searchQuery, activeTag, activeCategory]);
   useEffect(() => {
     const newSearchParams = new URLSearchParams(searchParams);
     if (currentPage > 1) {
@@ -70,28 +113,6 @@ export function BlogListPage() {
     }
     setSearchParams(newSearchParams, { replace: true });
   }, [currentPage, setSearchParams, searchParams]);
-  const handleFilterClick = (param: 'tag' | 'category', value: string) => {
-    const newSearchParams = new URLSearchParams(searchParams);
-    const currentVal = newSearchParams.get(param);
-    if (currentVal === value) {
-      newSearchParams.delete(param);
-    } else {
-      newSearchParams.set(param, value);
-    }
-    newSearchParams.delete('page');
-    setSearchParams(newSearchParams);
-  };
-  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchQuery(e.target.value);
-    const newSearchParams = new URLSearchParams(searchParams);
-    if (e.target.value) {
-      newSearchParams.set('q', e.target.value);
-    } else {
-      newSearchParams.delete('q');
-    }
-    newSearchParams.delete('page');
-    setSearchParams(newSearchParams, { replace: true });
-  };
   const handlePageChange = (page: number) => {
     if (page >= 1 && page <= totalPages) {
       setCurrentPage(page);
@@ -193,34 +214,12 @@ export function BlogListPage() {
                 onChange={handleSearchChange}
               />
             </div>
-            <div className="flex flex-wrap justify-center gap-2">
-              {allCategories.map(category => (
-                <Button
-                  key={category}
-                  variant={activeCategory === category ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => handleFilterClick('category', category)}
-                  className={cn(
-                    "transition-all",
-                    activeCategory === category && "bg-brand-accent hover:bg-brand-accent-hover text-white"
-                  )}
-                >
-                  {category}
-                </Button>
-              ))}
-            </div>
-            <div className="flex flex-wrap justify-center gap-2">
-              {allTags.map(tag => (
-                <Badge
-                  key={tag}
-                  variant={activeTag === tag ? 'default' : 'secondary'}
-                  onClick={() => handleFilterClick('tag', tag)}
-                  className="cursor-pointer transition-all hover:scale-105"
-                >
-                  {tag}
-                </Badge>
-              ))}
-            </div>
+            <BlogFilters
+              filters={filters}
+              onFilterChange={handleFilterChange}
+              allCategories={allCategories}
+              allTags={allTags}
+            />
           </div>
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 min-h-[500px]">
             {paginatedPosts.map((post, index) => {

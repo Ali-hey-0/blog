@@ -110,6 +110,21 @@
   "relatedPosts": {
     "title": "Related Posts"
   },
+  "blogFilters": {
+    "title": "Filters",
+    "sort": "Sort by",
+    "sortOptions": {
+      "newest": "Newest",
+      "oldest": "Oldest",
+      "az": "Title (A-Z)",
+      "za": "Title (Z-A)"
+    },
+    "categories": "Categories",
+    "tags": "Tags",
+    "clear": "Clear",
+    "clearAll": "Clear All Filters",
+    "results": "{{count}} selected"
+  },
   "profile": {
     "bio": "I build AI-powered web apps that scale on the edge. Passionate about open-source, serverless, and making AI accessible.",
     "professionalIdentity": "I'm a Computer Engineering student with a sharp focus on AI, software development, cybersecurity, and data-driven thinking. My mindset is analytical, strategic, and solution-oriented. I enjoy working independently or in small teams and prefer environments where deep thinking and innovation matter more than routine.",
