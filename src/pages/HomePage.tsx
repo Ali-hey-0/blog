@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Code, BrainCircuit, GitBranch, Shield, Server, Smartphone, Database, Layers } from 'lucide-react';
-import { getProfile, getSkills, getBlogPosts } from '@/data/content';
+import { getProfile, getSkills, blogPosts } from '@/data/content';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -19,7 +19,7 @@ const iconMap: { [key: string]: React.ReactNode } = {
   "Machine Learning & Deep Learning": <BrainCircuit className="h-6 w-6" />,
   "ML/DL Experience Highlights": <Database className="h-6 w-6" />,
   "Cybersecurity": <Shield className="h-6 w-6" />,
-  "توسعه ف��انت‌اند": <Smartphone className="h-6 w-6" />,
+  "توسعه فران��‌اند": <Smartphone className="h-6 w-6" />,
   "بک‌اند و فول-استک": <Server className="h-6 w-6" />,
   "کنترل نسخه": <GitBranch className="h-6 w-6" />,
   "یادگیری ماشین و یادگیری عمیق": <BrainCircuit className="h-6 w-6" />,
@@ -30,7 +30,6 @@ export function HomePage() {
   const { t, i18n } = useTranslation();
   const profile = getProfile(t);
   const skills = getSkills(t);
-  const blogPosts = getBlogPosts(t);
   const homePageSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
