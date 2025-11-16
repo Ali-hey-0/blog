@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Code, BrainCircuit, GitBranch, Shield, Server, Smartphone, Database, Layers } from 'lucide-react';
-import { getProfile, getSkills, blogPosts } from '@/data/content';
+import { profile, skills, blogPosts } from '@/data/content';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -10,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Seo } from '@/components/Seo';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { formatDate } from '@/lib/utils';
-import { useTranslation } from 'react-i18next';
+
 const iconMap: { [key: string]: React.ReactNode } = {
   "Frontend Development": <Smartphone className="h-6 w-6" />,
   "Backend & Full-Stack": <Server className="h-6 w-6" />,
@@ -19,17 +19,8 @@ const iconMap: { [key: string]: React.ReactNode } = {
   "Machine Learning & Deep Learning": <BrainCircuit className="h-6 w-6" />,
   "ML/DL Experience Highlights": <Database className="h-6 w-6" />,
   "Cybersecurity": <Shield className="h-6 w-6" />,
-  "توسعه فران��‌اند": <Smartphone className="h-6 w-6" />,
-  "بک‌اند و فول-استک": <Server className="h-6 w-6" />,
-  "کنترل نسخه": <GitBranch className="h-6 w-6" />,
-  "یادگیری ماشین و یادگیری عمیق": <BrainCircuit className="h-6 w-6" />,
-  "نکات برجسته تجربه ML/DL": <Database className="h-6 w-6" />,
-  "امنیت سایبری": <Shield className="h-6 w-6" />,
 };
 export function HomePage() {
-  const { t, i18n } = useTranslation();
-  const profile = getProfile(t);
-  const skills = getSkills(t);
   const homePageSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -93,10 +84,10 @@ export function HomePage() {
                   className="mt-8 flex justify-center lg:justify-start gap-4"
                 >
                   <Button asChild size="lg" className="bg-brand-accent hover:bg-brand-accent-hover text-white">
-                    <Link to="/contact">{t('home.getInTouch')}</Link>
+                    <Link to="/contact">Get in Touch</Link>
                   </Button>
                   <Button asChild size="lg" variant="outline">
-                    <Link to="/projects">{t('home.viewMyWork')}</Link>
+                    <Link to="/projects">View My Work</Link>
                   </Button>
                 </motion.div>
               </div>
@@ -114,11 +105,11 @@ export function HomePage() {
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
-              <h2 className="text-3xl md:text-4xl font-display font-bold">{t('home.skillsTitle')}</h2>
-              <p className="mt-4 text-lg text-muted-foreground">{t('home.skillsDescription')}</p>
+              <h2 className="text-3xl md:text-4xl font-display font-bold">Core Skills & Expertise</h2>
+              <p className="mt-4 text-lg text-muted-foreground">A snapshot of my technical capabilities and what I love to work with.</p>
             </div>
             <div className="mt-12">
-              <Tabs defaultValue={skills[0].category} className="w-full" dir={i18n.dir()}>
+              <Tabs defaultValue={skills[0].category} className="w-full">
                 <TabsList className="grid w-full grid-cols-2 md:grid-cols-3 lg:grid-cols-7">
                   {skills.map((skill) => (
                     <TabsTrigger key={skill.category} value={skill.category}>{skill.category}</TabsTrigger>
@@ -165,8 +156,8 @@ export function HomePage() {
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
-              <h2 className="text-3xl md:text-4xl font-display font-bold">{t('home.blogTitle')}</h2>
-              <p className="mt-4 text-lg text-muted-foreground">{t('home.blogDescription')}</p>
+              <h2 className="text-3xl md:text-4xl font-display font-bold">From My Blog</h2>
+              <p className="mt-4 text-lg text-muted-foreground">Sharing my journey and insights on AI, web development, and more.</p>
             </div>
             <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
               {featuredPost && (
@@ -188,7 +179,7 @@ export function HomePage() {
                     </div>
                     <div className="flex flex-col justify-between p-6 md:w-1/2">
                       <div>
-                        <Badge className="mb-2 bg-brand-accent-secondary text-white">{t('home.featuredPost')}</Badge>
+                        <Badge className="mb-2 bg-brand-accent-secondary text-white">Featured Post</Badge>
                         <CardHeader className="p-0">
                           <CardTitle className="text-2xl font-display">{featuredPost.title}</CardTitle>
                           <CardDescription>{formatDate(featuredPost.date)}</CardDescription>
@@ -200,7 +191,7 @@ export function HomePage() {
                       <CardFooter className="p-0 mt-4">
                         <Button asChild variant="ghost" className="group p-0 h-auto">
                           <Link to={`/blog/${featuredPost.slug}`}>
-                            {t('blogList.readMore')} <ArrowRight className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                            Read More <ArrowRight className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                           </Link>
                         </Button>
                       </CardFooter>
@@ -229,7 +220,7 @@ export function HomePage() {
                       <CardFooter>
                         <Button asChild variant="ghost" className="group">
                           <Link to={`/blog/${post.slug}`}>
-                            {t('blogList.readMore')} <ArrowRight className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                            Read More <ArrowRight className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                           </Link>
                         </Button>
                       </CardFooter>
@@ -240,7 +231,7 @@ export function HomePage() {
             </div>
             <div className="mt-12 text-center">
               <Button asChild variant="outline" size="lg">
-                <Link to="/blog">{t('home.viewAllPosts')}</Link>
+                <Link to="/blog">View All Posts</Link>
               </Button>
             </div>
           </div>
