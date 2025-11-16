@@ -79,7 +79,8 @@ function updateWranglerJsonc() {
 function runSetupCommands() {
     const commands = [
     "bun add react-i18next i18next i18next-browser-languagedetector",
-    "bun install i18next react-i18next i18next-browser-languagedetector"
+    "bun install i18next react-i18next i18next-browser-languagedetector",
+    "bun add -D @tailwindcss/typography"
 ];
     
     if (commands.length === 0) {
