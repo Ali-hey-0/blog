@@ -1,17 +1,21 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Code, Cpu, Server } from 'lucide-react';
+import { ArrowRight, Code, BrainCircuit, GitBranch, Shield } from 'lucide-react';
 import { profile, skills, blogPosts } from '@/data/content';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { HeroIllustration } from '@/components/Illustrations';
 const iconMap: { [key: string]: React.ReactNode } = {
-  Frontend: <Code className="h-8 w-8 text-brand-accent" />,
-  Backend: <Server className="h-8 w-8 text-brand-accent" />,
-  'AI/ML': <Cpu className="h-8 w-8 text-brand-accent" />,
-  'DevOps & Cloud': <Server className="h-8 w-8 text-brand-accent" />,
+  "Frontend Development": <Code className="h-8 w-8 text-brand-accent" />,
+  "Backend & Full-Stack": <Code className="h-8 w-8 text-brand-accent" />,
+  "Machine Learning & Deep Learning": <BrainCircuit className="h-8 w-8 text-brand-accent" />,
+  "Version Control": <GitBranch className="h-8 w-8 text-brand-accent" />,
+  "Cybersecurity": <Shield className="h-8 w-8 text-brand-accent" />,
 };
+const featuredSkills = skills.filter(s =>
+  ["Frontend Development", "Backend & Full-Stack", "Machine Learning & Deep Learning", "Cybersecurity"].includes(s.category)
+);
 export function HomePage() {
   return (
     <div className="animate-fade-in">
@@ -70,7 +74,7 @@ export function HomePage() {
             <p className="mt-4 text-lg text-muted-foreground">My technical toolkit for building modern applications.</p>
           </div>
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {skills.map((skill, index) => (
+            {featuredSkills.map((skill, index) => (
               <motion.div
                 key={skill.category}
                 initial={{ opacity: 0, y: 20 }}
@@ -87,7 +91,7 @@ export function HomePage() {
                   </CardHeader>
                   <CardContent>
                     <div className="flex flex-wrap justify-center gap-2">
-                      {skill.technologies.map((tech) => (
+                      {skill.technologies.slice(0, 5).map((tech) => (
                         <Badge key={tech} variant="secondary">{tech}</Badge>
                       ))}
                     </div>

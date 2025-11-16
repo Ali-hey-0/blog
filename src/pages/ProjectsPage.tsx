@@ -4,6 +4,8 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Github, ExternalLink } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { Link } from 'react-router-dom';
 export function ProjectsPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -48,12 +50,34 @@ export function ProjectsPage() {
                       GitHub
                     </a>
                   </Button>
-                  <Button asChild variant="outline" size="sm">
-                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink className="mr-2 h-4 w-4" />
-                      Live Demo
-                    </a>
-                  </Button>
+                  <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <span tabIndex={project.liveUrl === '#' ? 0 : undefined}>
+                          {project.liveUrl === '/' ? (
+                            <Button asChild variant="outline" size="sm">
+                              <Link to="/">
+                                <ExternalLink className="mr-2 h-4 w-4" />
+                                Live Demo
+                              </Link>
+                            </Button>
+                          ) : (
+                            <Button asChild variant="outline" size="sm" disabled={project.liveUrl === '#'}>
+                              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                                <ExternalLink className="mr-2 h-4 w-4" />
+                                Live Demo
+                              </a>
+                            </Button>
+                          )}
+                        </span>
+                      </TooltipTrigger>
+                      {project.liveUrl === '#' && (
+                        <TooltipContent>
+                          <p>Live demo not available</p>
+                        </TooltipContent>
+                      )}
+                    </Tooltip>
+                  </TooltipProvider>
                 </CardFooter>
               </Card>
             </motion.div>

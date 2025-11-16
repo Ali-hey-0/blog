@@ -111,7 +111,7 @@ export const projects = [
     description: "This very website! A statically generated blog with dynamic features powered by serverless functions, showcasing my skills and projects.",
     techStack: ["React", "Vite", "Tailwind CSS", "Serverless Functions"],
     githubUrl: "https://github.com/ali-hey-0",
-    liveUrl: "#",
+    liveUrl: "/",
   },
 ];
 export const blogPosts = [

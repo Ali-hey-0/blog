@@ -15,14 +15,19 @@ export const HeroIllustration = ({ className }: { className?: string }) => (
         animate={{ pathLength: 1 }}
         transition={{ duration: 1, ease: "easeInOut" }}
       />
-      <motion.circle
-        cx="300" cy="100" r="40"
-        className="fill-brand-accent/20 stroke-brand-accent"
-        strokeWidth="2"
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.8, ease: 'easeOut' }}
-      />
+      <motion.g
+        animate={{ y: [-5, 5, -5] }}
+        transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+      >
+        <motion.circle
+          cx="300" cy="100" r="40"
+          className="fill-brand-accent/20 stroke-brand-accent"
+          strokeWidth="2"
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.8, ease: 'easeOut' }}
+        />
+      </motion.g>
       <motion.path
         d="M70 180 Q 150 120, 230 180"
         className="stroke-foreground/50"
@@ -87,6 +92,14 @@ export const ContactIllustration = ({ className }: { className?: string }) => (
       initial={{ scale: 0 }}
       animate={{ scale: 1 }}
       transition={{ duration: 0.5, delay: 1.5, ease: 'backOut' }}
-    />
+      whileHover={{ scale: 1.2 }}
+    >
+      <animate
+        attributeName="r"
+        values="10;12;10"
+        dur="1.5s"
+        repeatCount="indefinite"
+      />
+    </motion.circle>
   </svg>
 );
