@@ -8,7 +8,7 @@ export const profile = {
     github: "https://github.com/ali-hey-0",
     telegram: "https://t.me/ALI_HEYda",
   },
-  professionalIdentity: "I���m a Computer Engineering student with a sharp focus on AI, software development, cybersecurity, and data-driven thinking. My mindset is analytical, strategic, and solution-oriented. I enjoy working independently or in small teams and prefer environments where deep thinking and innovation matter more than routine.",
+  professionalIdentity: "I'm a Computer Engineering student with a sharp focus on AI, software development, cybersecurity, and data-driven thinking. My mindset is analytical, strategic, and solution-oriented. I enjoy working independently or in small teams and prefer environments where deep thinking and innovation matter more than routine.",
   analyticalStrengths: [
     "Deep logical reasoning",
     "Strong memory for technical and factual data",
@@ -203,7 +203,8 @@ export const blogPosts = [
     slug: "how-i-built-a-rag-system-with-cloudflare-workers",
     title: "How I Built a RAG System with Cloudflare Workers",
     summary: "A deep dive into creating a scalable, cost-effective Retrieval-Augmented Generation (RAG) system entirely on Cloudflare's serverless platform.",
-    date: "2024-07-15",
+    date: "2024-10-15",
+    tags: ['AI', 'RAG', 'Cloudflare Workers', 'Serverless'],
     content: `
 ## The Challenge: Scalable AI on a Budget
 Building powerful AI applications often comes with a hefty price tag and complex infrastructure. My goal was to create a RAG system that was not only performant but also incredibly cheap to run and scale. This is where the serverless paradigm, and specifically Cloudflare's ecosystem, shines.
@@ -231,7 +232,8 @@ The final application is a testament to the power of edge computing. It's fast, 
     slug: "fine-tuning-llms-on-hugging-face-in-2025",
     title: "Fine-Tuning LLMs on Hugging Face in 2025",
     summary: "A practical guide to fine-tuning modern Large Language Models using the latest tools and techniques from the Hugging Face ecosystem.",
-    date: "2024-06-28",
+    date: "2024-09-28",
+    tags: ['AI', 'LLM', 'Fine-Tuning', 'Hugging Face'],
     content: `
 ## Why Fine-Tune?
 While pre-trained models are incredibly powerful, fine-tuning allows you to specialize them for your specific domain or task, leading to significantly better performance and more accurate outputs.
@@ -262,7 +264,8 @@ Fine-tuning is more accessible than ever. With tools from Hugging Face, any deve
     slug: "from-zero-to-edge-ai-my-serverless-journey",
     title: "From Zero to Edge AI: My Serverless Journey",
     summary: "Reflections on my journey from traditional backend development to building and deploying AI applications on the serverless edge.",
-    date: "2024-05-10",
+    date: "2024-09-10",
+    tags: ['Serverless', 'Edge AI', 'Career'],
     content: `
 ## A Paradigm Shift
 Moving from monolithic backends to serverless functions was a huge mental shift. The idea of stateless, ephemeral compute that scales automatically was both exciting and daunting.
@@ -277,7 +280,8 @@ My journey has been one of continuous learning, and I'm more excited than ever a
     slug: "the-rise-of-serverless-gpus-for-ai-inference",
     title: "The Rise of Serverless GPUs for AI Inference",
     summary: "Exploring how serverless platforms are democratizing access to GPU acceleration for AI/ML inference tasks, reducing costs and complexity.",
-    date: "2024-08-01",
+    date: "2024-11-01",
+    tags: ['AI', 'GPU', 'Serverless', 'Inference'],
     content: `
 ## The Old Way: Managing Fleets of GPUs
 Traditionally, deploying a machine learning model for real-time inference required provisioning and managing a fleet of servers with expensive GPUs. This involved dealing with auto-scaling, load balancing, and significant idle costs. The complexity was a major barrier for individual developers and small teams.
@@ -312,7 +316,8 @@ Serverless GPUs make it feasible to build and deploy sophisticated AI features w
     slug: "securing-your-full-stack-application-a-developers-checklist",
     title: "Securing Your Full-Stack Application: A Developer's Checklist",
     summary: "A practical checklist of essential security practices every full-stack developer should implement, from frontend hardening to backend defense.",
-    date: "2024-07-22",
+    date: "2024-10-22",
+    tags: ['Cybersecurity', 'Full-Stack', 'Web Development'],
     content: `
 ## Security is Not an Afterthought
 In modern web development, security must be integrated throughout the entire development lifecycle. A single vulnerability can compromise user data and destroy trust. This checklist covers key areas to focus on.
@@ -343,7 +348,8 @@ This checklist is a starting point. Building secure applications requires a cont
     slug: "beyond-rest-exploring-grpc-and-graphql",
     title: "Beyond REST: Exploring gRPC and GraphQL for Modern APIs",
     summary: "A look at two powerful alternatives to REST for API development, discussing their strengths, weaknesses, and ideal use cases.",
-    date: "2024-07-05",
+    date: "2024-10-05",
+    tags: ['API', 'GraphQL', 'gRPC', 'Backend'],
     content: `
 ## The Limitations of REST
 For many years, REST has been the de-facto standard for building APIs. However, it has limitations, especially in complex applications. Common issues include over-fetching (getting more data than you need) and under-fetching (requiring multiple requests to get all the data you need).

@@ -2,8 +2,10 @@ import { useParams, Link } from 'react-router-dom';
 import { blogPosts, profile } from '@/data/content';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { ArrowLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { formatDate } from '@/lib/utils';
 export function BlogPostPage() {
   const { slug } = useParams();
   const post = blogPosts.find((p) => p.slug === slug);
@@ -49,7 +51,14 @@ export function BlogPostPage() {
               <span>{profile.name}</span>
             </div>
             <span>•</span>
-            <span>{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+            <span>{formatDate(post.date)}</span>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {post.tags.map(tag => (
+              <Link to={`/blog?tag=${encodeURIComponent(tag)}`} key={tag}>
+                <Badge variant="secondary" className="hover:bg-primary/10 transition-colors">{tag}</Badge>
+              </Link>
+            ))}
           </div>
         </motion.div>
         <article className="prose dark:prose-invert prose-lg max-w-none mt-12 prose-headings:font-display prose-a:text-brand-accent hover:prose-a:text-brand-accent-hover prose-code:before:content-none prose-code:after:content-none">
