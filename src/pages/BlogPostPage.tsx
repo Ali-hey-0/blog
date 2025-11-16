@@ -7,7 +7,7 @@ import { ArrowLeft, Send, Loader2, MessageSquare } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { formatDate } from '@/lib/utils';
 import { Seo } from '@/components/Seo';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import type { Comment } from "../../shared/types";
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -18,10 +18,26 @@ import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import { Skeleton } from '@/components/ui/skeleton';
 const commentSchema = z.object({
   author: z.string().min(2, { message: "Name must be at least 2 characters." }),
   content: z.string().min(5, { message: "Comment must be at least 5 characters." })
 });
+const CommentSkeleton = () => (
+  <Card>
+    <CardHeader className="flex flex-row items-center justify-between pb-2">
+      <div className="flex items-center gap-3">
+        <Skeleton className="h-8 w-8 rounded-full" />
+        <Skeleton className="h-4 w-24" />
+      </div>
+      <Skeleton className="h-4 w-20" />
+    </CardHeader>
+    <CardContent className="space-y-2">
+      <Skeleton className="h-4 w-full" />
+      <Skeleton className="h-4 w-5/6" />
+    </CardContent>
+  </Card>
+);
 export function BlogPostPage() {
   const { slug } = useParams<{slug: string;}>();
   const post = blogPosts.find((p) => p.slug === slug);
@@ -32,7 +48,7 @@ export function BlogPostPage() {
     resolver: zodResolver(commentSchema),
     defaultValues: { author: "", content: "" }
   });
-  const fetchComments = async () => {
+  const fetchComments = useCallback(async () => {
     if (!slug) return;
     setIsLoadingComments(true);
     try {
@@ -48,10 +64,10 @@ export function BlogPostPage() {
     } finally {
       setIsLoadingComments(false);
     }
-  };
+  }, [slug]);
   useEffect(() => {
     fetchComments();
-  }, [slug]);
+  }, [fetchComments]);
   async function onCommentSubmit(values: z.infer<typeof commentSchema>) {
     if (!slug) return;
     setIsSubmitting(true);
@@ -89,7 +105,6 @@ export function BlogPostPage() {
           </Link>
         </Button>
       </div>);
-
   }
   const blogPostSchema = {
     "@context": "https://schema.org",
@@ -124,7 +139,6 @@ export function BlogPostPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}>
-
             <Button asChild variant="ghost" className="mb-8">
               <Link to="/blog">
                 <ArrowLeft className="mr-2 h-4 w-4" />
@@ -181,11 +195,10 @@ export function BlogPostPage() {
             <div dangerouslySetInnerHTML={{ __html: post.content.replace(/<h2>/g, '<h2 class="font-display">').replace(/<h3>/g, '<h3 class="font-display">') }} />
           </article>
           <Separator className="my-16" />
-          {}
           <section id="comments" className="space-y-8">
             <h2 className="text-3xl font-display font-bold flex items-center gap-3">
               <MessageSquare className="h-7 w-7 text-brand-accent-secondary" />
-              Comments ({comments.length})
+              Comments ({!isLoadingComments ? comments.length : 0})
             </h2>
             <Card>
               <CardHeader>
@@ -206,7 +219,6 @@ export function BlogPostPage() {
                           <FormMessage />
                         </FormItem>
                       } />
-
                     <FormField
                       control={form.control}
                       name="content"
@@ -219,11 +231,9 @@ export function BlogPostPage() {
                           <FormMessage />
                         </FormItem>
                       } />
-
                     <Button type="submit" className="group bg-brand-accent hover:bg-brand-accent-hover text-white" disabled={isSubmitting}>
                       {isSubmitting ?
                       <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Posting...</> :
-
                       <>Post Comment <Send className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></>
                       }
                     </Button>
@@ -232,11 +242,15 @@ export function BlogPostPage() {
               </CardContent>
             </Card>
             <div className="space-y-6">
-              {isLoadingComments ?
-              <div className="text-center text-muted-foreground">Loading comments...</div> :
-              comments.length > 0 ?
-              comments.map((comment) =>
-              <motion.div key={comment.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+              {isLoadingComments ? (
+                <>
+                  <CommentSkeleton />
+                  <CommentSkeleton />
+                  <CommentSkeleton />
+                </>
+              ) : comments.length > 0 ? (
+                comments.map((comment) =>
+                  <motion.div key={comment.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
                     <Card>
                       <CardHeader className="flex flex-row items-center justify-between pb-2">
                         <div className="flex items-center gap-3">
@@ -252,14 +266,14 @@ export function BlogPostPage() {
                       </CardContent>
                     </Card>
                   </motion.div>
-              ) :
-
-              <div className="text-center text-muted-foreground py-8">Be the first to comment!</div>
-              }
+                )
+              ) : (
+                <div className="text-center text-muted-foreground py-8">Be the first to comment!</div>
+              )}
             </div>
           </section>
         </div>
       </div>
-    </>);
-
+    </>
+  );
 }
