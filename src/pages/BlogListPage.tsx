@@ -6,8 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
-import { ArrowRight, Search } from 'lucide-react';
-import { formatDate } from '@/lib/utils';
+import { ArrowRight, Search, Eye } from 'lucide-react';
+import { formatDate, calculateReadingTime } from '@/lib/utils';
 import { cn } from '@/lib/utils';
 import {
   Pagination,
@@ -20,11 +20,14 @@ import {
 } from '@/components/ui/pagination';
 import { Seo } from '@/components/Seo';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { BlogPostQuickView } from '@/components/BlogPostQuickView';
 const POSTS_PER_PAGE = 6;
 export function BlogListPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
   const [currentPage, setCurrentPage] = useState(Number(searchParams.get('page')) || 1);
+  const [quickViewPost, setQuickViewPost] = useState<(typeof blogPosts[0]) | null>(null);
   const activeTag = searchParams.get('tag');
   const activeCategory = searchParams.get('category');
   const allTags = useMemo(() => {
@@ -217,41 +220,51 @@ export function BlogListPage() {
             </div>
           </div>
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 min-h-[500px]">
-            {paginatedPosts.map((post, index) => (
-              <motion.div
-                key={post.slug}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ y: -5, scale: 1.02, boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)' }}
-              >
-                <Card className="h-full flex flex-col overflow-hidden">
-                  <Link to={`/blog/${post.slug}`} className="block">
-                    <AspectRatio ratio={16 / 9}>
-                      <img
-                        src={post.imageUrl}
-                        alt={post.title}
-                        className="object-cover w-full h-full"
-                      />
-                    </AspectRatio>
-                  </Link>
-                  <CardHeader>
-                    <CardDescription>{post.category} • {formatDate(post.date)}</CardDescription>
-                    <CardTitle className="text-xl font-display leading-tight">{post.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex-grow">
-                    <p className="text-muted-foreground text-sm line-clamp-3">{post.summary}</p>
-                  </CardContent>
-                  <CardFooter>
-                    <Button asChild variant="ghost" className="group">
-                      <Link to={`/blog/${post.slug}`}>
-                        Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                      </Link>
-                    </Button>
-                  </CardFooter>
-                </Card>
-              </motion.div>
-            ))}
+            {paginatedPosts.map((post, index) => {
+              const readingTime = calculateReadingTime(post.content);
+              const isRecent = new Date(post.date) > new Date(Date.now() - 30 * 24 * 60 * 60 * 1000); // Last 30 days
+              return (
+                <motion.div
+                  key={post.slug}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  whileHover={{ y: -5, scale: 1.02, boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)' }}
+                >
+                  <Card className="h-full flex flex-col overflow-hidden">
+                    <Link to={`/blog/${post.slug}`} className="block relative group">
+                      <AspectRatio ratio={16 / 9}>
+                        <img
+                          src={post.imageUrl}
+                          alt={post.title}
+                          className="object-cover w-full h-full"
+                        />
+                      </AspectRatio>
+                      {isRecent && (
+                        <Badge className="absolute top-2 right-2 bg-brand-accent-secondary text-white">Recent</Badge>
+                      )}
+                    </Link>
+                    <CardHeader>
+                      <CardDescription>{post.category} • {formatDate(post.date)} • {readingTime} min read</CardDescription>
+                      <CardTitle className="text-xl font-display leading-tight">{post.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex-grow">
+                      <p className="text-muted-foreground text-sm line-clamp-3">{post.summary}</p>
+                    </CardContent>
+                    <CardFooter className="flex justify-between items-center">
+                      <Button asChild variant="ghost" className="group">
+                        <Link to={`/blog/${post.slug}`}>
+                          Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </Link>
+                      </Button>
+                      <Button variant="outline" size="sm" onClick={() => setQuickViewPost(post)}>
+                        <Eye className="mr-2 h-4 w-4" /> Quick View
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                </motion.div>
+              );
+            })}
           </div>
           {filteredPosts.length === 0 && (
             <div className="text-center mt-16">
@@ -276,6 +289,18 @@ export function BlogListPage() {
           )}
         </div>
       </div>
+      <Dialog open={!!quickViewPost} onOpenChange={(isOpen) => !isOpen && setQuickViewPost(null)}>
+        <DialogContent className="max-w-4xl w-full">
+          {quickViewPost && (
+            <>
+              <DialogHeader>
+                <DialogTitle className="sr-only">{quickViewPost.title}</DialogTitle>
+              </DialogHeader>
+              <BlogPostQuickView post={quickViewPost} />
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

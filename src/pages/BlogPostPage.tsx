@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, Send, Loader2, MessageSquare } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { formatDate } from '@/lib/utils';
+import { formatDate, calculateReadingTime } from '@/lib/utils';
 import { Seo } from '@/components/Seo';
 import { useEffect, useState, useCallback } from 'react';
 import type { Comment } from "../../shared/types";
@@ -110,6 +110,7 @@ export function BlogPostPage() {
         </Button>
       </div>);
   }
+  const readingTime = calculateReadingTime(post.content);
   const blogPostSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -166,7 +167,7 @@ export function BlogPostPage() {
             <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground leading-tight">
               {post.title}
             </h1>
-            <div className="mt-4 flex items-center gap-4 text-muted-foreground">
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-muted-foreground">
               <div className="flex items-center gap-2">
                 <Avatar className="h-8 w-8">
                   <AvatarImage src={`https://github.com/${profile.social.github.split('/').pop()}.png`} alt={`${profile.name}'s GitHub avatar`} />
@@ -176,6 +177,8 @@ export function BlogPostPage() {
               </div>
               <span>•</span>
               <span>{formatDate(post.date)}</span>
+              <span>•</span>
+              <span>{readingTime} min read</span>
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap gap-2">
