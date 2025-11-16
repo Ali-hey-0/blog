@@ -19,6 +19,8 @@ import { toast } from 'sonner';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ReadingProgressBar } from '@/components/ReadingProgressBar';
+import { SocialShare } from '@/components/SocialShare';
 const commentSchema = z.object({
   author: z.string().min(2, { message: "Name must be at least 2 characters." }),
   content: z.string().min(5, { message: "Comment must be at least 5 characters." })
@@ -132,6 +134,7 @@ export function BlogPostPage() {
   };
   return (
     <>
+      <ReadingProgressBar />
       <Seo schema={blogPostSchema} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="py-16 md:py-24 lg:py-32">
@@ -151,7 +154,7 @@ export function BlogPostPage() {
             <div className="mt-4 flex items-center gap-4 text-muted-foreground">
               <div className="flex items-center gap-2">
                 <Avatar className="h-8 w-8">
-                  <AvatarImage src={`https://github.com/${profile.social.github.split('/').pop()}.png`} alt={profile.name} />
+                  <AvatarImage src={`https://github.com/${profile.social.github.split('/').pop()}.png`} alt={`${profile.name}'s GitHub avatar`} />
                   <AvatarFallback>{profile.name.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <span>{profile.name}</span>
@@ -159,15 +162,18 @@ export function BlogPostPage() {
               <span>•</span>
               <span>{formatDate(post.date)}</span>
             </div>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {post.tags.map((tag) =>
-              <Link to={`/blog?tag=${encodeURIComponent(tag)}`} key={tag}>
-                  <Badge variant="secondary" className="hover:bg-primary/10 transition-colors">{tag}</Badge>
-                </Link>
-              )}
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap gap-2">
+                {post.tags.map((tag) =>
+                <Link to={`/blog?tag=${encodeURIComponent(tag)}`} key={tag}>
+                    <Badge variant="secondary" className="hover:bg-primary/10 transition-colors">{tag}</Badge>
+                  </Link>
+                )}
+              </div>
+              <SocialShare title={post.title} url={window.location.href} />
             </div>
           </motion.div>
-          <article className="prose dark:prose-invert prose-lg max-w-none mt-12 prose-headings:font-display prose-a:text-brand-accent hover:prose-a:text-brand-accent-hover prose-code:before:content-none prose-code:after:content-none">
+          <article className="prose dark:prose-invert prose-lg max-w-none mt-12 prose-headings:font-display prose-a:text-brand-accent hover:prose-a:text-brand-accent-hover prose-code:before:content-none prose-code:after:content-none prose-p:leading-relaxed">
             <style>{`
               .prose pre {
                 background-color: #1E1E1E;

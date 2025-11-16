@@ -2,6 +2,7 @@ import React from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Toaster } from "@/components/ui/sonner";
+import { ScrollToTop } from "@/components/ScrollToTop";
 type AppLayoutProps = {
   children: React.ReactNode;
 };
@@ -14,6 +15,7 @@ export function AppLayout({ children }: AppLayoutProps): JSX.Element {
       </main>
       <Footer />
       <Toaster richColors />
+      <ScrollToTop />
     </div>
   );
 }
