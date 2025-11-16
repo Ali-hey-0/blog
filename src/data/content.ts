@@ -226,8 +226,8 @@ export const projects = [
 export const blogPosts = [
   {
     slug: "how-i-built-a-rag-system-with-cloudflare-workers",
-    title: "How I Built a RAG System with Cloudflare Workers",
-    summary: "A deep dive into creating a scalable, cost-effective Retrieval-Augmented Generation (RAG) system entirely on Cloudflare's serverless platform.",
+    title: "How I Built a Scalable RAG System",
+    summary: "A deep dive into creating a scalable, cost-effective Retrieval-Augmented Generation (RAG) system entirely on a serverless platform.",
     date: "2024-10-15",
     category: "AI & Machine Learning",
     imageUrl: "https://images.unsplash.com/photo-1677756119517-756a188d2d94?q=80&w=2070&auto=format&fit=crop",
