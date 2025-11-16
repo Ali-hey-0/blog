@@ -22,6 +22,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { ReadingProgressBar } from '@/components/ReadingProgressBar';
 import { SocialShare } from '@/components/SocialShare';
 import { RelatedPosts } from '@/components/RelatedPosts';
+import { AspectRatio } from '@/components/ui/aspect-ratio';
 const commentSchema = z.object({
   author: z.string().min(2, { message: "Name must be at least 2 characters." }),
   content: z.string().min(5, { message: "Comment must be at least 5 characters." })
@@ -71,7 +72,7 @@ export function BlogPostPage() {
   useEffect(() => {
     fetchComments();
   }, [fetchComments]);
-  async function onCommentSubmit(values: z.infer<typeof commentSchema>) {
+  const onCommentSubmit = useCallback(async (values: z.infer<typeof commentSchema>) => {
     if (!slug) return;
     setIsSubmitting(true);
     try {
@@ -93,7 +94,7 @@ export function BlogPostPage() {
     } finally {
       setIsSubmitting(false);
     }
-  }
+  }, [slug, form, fetchComments]);
   if (!post) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
@@ -115,6 +116,7 @@ export function BlogPostPage() {
     "headline": post.title,
     "description": post.summary,
     "datePublished": new Date(post.date).toISOString(),
+    "image": post.imageUrl,
     "author": {
       "@type": "Person",
       "name": profile.name,
@@ -153,6 +155,14 @@ export function BlogPostPage() {
                 Back to all posts
               </Link>
             </Button>
+            <div className="mb-8 overflow-hidden rounded-lg">
+              <AspectRatio ratio={16 / 9}>
+                <img src={post.imageUrl} alt={post.title} className="object-cover w-full h-full" />
+              </AspectRatio>
+            </div>
+            <Link to={`/blog?category=${encodeURIComponent(post.category)}`}>
+              <Badge className="mb-4">{post.category}</Badge>
+            </Link>
             <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground leading-tight">
               {post.title}
             </h1>

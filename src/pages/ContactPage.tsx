@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -28,7 +28,7 @@ export function ContactPage() {
       message: "",
     },
   });
-  async function onSubmit(values: z.infer<typeof formSchema>) {
+  const onSubmit = useCallback(async (values: z.infer<typeof formSchema>) => {
     setIsSubmitting(true);
     try {
       const response = await fetch('/api/contact', {
@@ -54,7 +54,7 @@ export function ContactPage() {
     } finally {
       setIsSubmitting(false);
     }
-  }
+  }, [form]);
   const contactPageSchema = {
     "@context": "https://schema.org",
     "@type": "ContactPage",

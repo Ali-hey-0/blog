@@ -211,6 +211,8 @@ export const blogPosts = [
     title: "How I Built a RAG System with Cloudflare Workers",
     summary: "A deep dive into creating a scalable, cost-effective Retrieval-Augmented Generation (RAG) system entirely on Cloudflare's serverless platform.",
     date: "2024-10-15",
+    category: "AI & Machine Learning",
+    imageUrl: "https://images.unsplash.com/photo-1677756119517-756a188d2d94?q=80&w=2070&auto=format&fit=crop",
     tags: ['AI', 'RAG', 'Cloudflare Workers', 'Serverless'],
     content: `
 ## The Challenge: Scalable AI on a Budget
@@ -240,6 +242,8 @@ The final application is a testament to the power of edge computing. It's fast, 
     title: "Fine-Tuning LLMs on Hugging Face in 2025",
     summary: "A practical guide to fine-tuning modern Large Language Models using the latest tools and techniques from the Hugging Face ecosystem.",
     date: "2024-09-28",
+    category: "AI & Machine Learning",
+    imageUrl: "https://images.unsplash.com/photo-1696203435397-9024c5d15338?q=80&w=2070&auto=format&fit=crop",
     tags: ['AI', 'LLM', 'Fine-Tuning', 'Hugging Face'],
     content: `
 ## Why Fine-Tune?
@@ -272,6 +276,8 @@ Fine-tuning is more accessible than ever. With tools from Hugging Face, any deve
     title: "From Zero to Edge AI: My Serverless Journey",
     summary: "Reflections on my journey from traditional backend development to building and deploying AI applications on the serverless edge.",
     date: "2024-09-10",
+    category: "DevOps & Edge",
+    imageUrl: "https://images.unsplash.com/photo-1550041822-593409452035?q=80&w=2070&auto=format&fit=crop",
     tags: ['Serverless', 'Edge AI', 'Career'],
     content: `
 ## A Paradigm Shift
@@ -288,6 +294,8 @@ My journey has been one of continuous learning, and I'm more excited than ever a
     title: "The Rise of Serverless GPUs for AI Inference",
     summary: "Exploring how serverless platforms are democratizing access to GPU acceleration for AI/ML inference tasks, reducing costs and complexity.",
     date: "2024-11-01",
+    category: "DevOps & Edge",
+    imageUrl: "https://images.unsplash.com/photo-1634123638283-31a1b15a1a2a?q=80&w=1932&auto=format&fit=crop",
     tags: ['AI', 'GPU', 'Serverless', 'Inference'],
     content: `
 ## The Old Way: Managing Fleets of GPUs
@@ -324,6 +332,8 @@ Serverless GPUs make it feasible to build and deploy sophisticated AI features w
     title: "Securing Your Full-Stack Application: A Developer's Checklist",
     summary: "A practical checklist of essential security practices every full-stack developer should implement, from frontend hardening to backend defense.",
     date: "2024-10-22",
+    category: "Cybersecurity",
+    imageUrl: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=2070&auto=format&fit=crop",
     tags: ['Cybersecurity', 'Full-Stack', 'Web Development'],
     content: `
 ## Security is Not an Afterthought
@@ -356,6 +366,8 @@ This checklist is a starting point. Building secure applications requires a cont
     title: "Beyond REST: Exploring gRPC and GraphQL for Modern APIs",
     summary: "A look at two powerful alternatives to REST for API development, discussing their strengths, weaknesses, and ideal use cases.",
     date: "2024-10-05",
+    category: "Web Development",
+    imageUrl: "https://images.unsplash.com/photo-1607799279861-4dd421887fb3?q=80&w=2070&auto=format&fit=crop",
     tags: ['API', 'GraphQL', 'gRPC', 'Backend'],
     content: `
 ## The Limitations of REST
@@ -394,6 +406,8 @@ Many modern systems even use a hybrid approach, leveraging the strengths of each
     title: "Advanced RAG: Beyond Naive Vector Search",
     summary: "Level up your RAG systems by exploring techniques like re-ranking, query transformation, and hybrid search to improve relevance and accuracy.",
     date: "2024-11-10",
+    category: "AI & Machine Learning",
+    imageUrl: "https://images.unsplash.com/photo-1684369175838-32a2245c4149?q=80&w=2070&auto=format&fit=crop",
     tags: ['AI', 'RAG', 'LLM', 'Vector Search'],
     content: `
 ## The Problem with Simple RAG
@@ -425,6 +439,8 @@ Building a robust RAG system is an iterative process. By moving beyond naive vec
     title: "Deploying PyTorch Models to the Edge with ONNX and Cloudflare Workers",
     summary: "A step-by-step guide on converting a PyTorch model to the ONNX format and deploying it for serverless inference on Cloudflare Workers AI.",
     date: "2024-11-05",
+    category: "DevOps & Edge",
+    imageUrl: "https://images.unsplash.com/photo-1695423139899-38ac96aa50b2?q=80&w=2070&auto=format&fit=crop",
     tags: ['PyTorch', 'ONNX', 'Cloudflare Workers', 'Edge AI'],
     content: `
 ## Why Deploy to the Edge?
@@ -474,6 +490,8 @@ The combination of PyTorch, ONNX, and Cloudflare Workers provides a powerful and
     title: "The Art of Prompt Engineering: A Practical Guide",
     summary: "An introduction to the core principles of prompt engineering, including techniques like zero-shot, few-shot, and chain-of-thought prompting.",
     date: "2024-10-30",
+    category: "AI & Machine Learning",
+    imageUrl: "https://images.unsplash.com/photo-1678098824940-7de3f181167b?q=80&w=2070&auto=format&fit=crop",
     tags: ['AI', 'LLM', 'Prompt Engineering'],
     content: `
 ## More Than Just Asking Questions
@@ -512,6 +530,8 @@ Mastering these techniques is a crucial skill for anyone looking to leverage the
     title: "Full-Stack Observability for Modern Web Applications",
     summary: "A guide to implementing a holistic observability strategy, covering frontend monitoring, backend tracing, and log aggregation to quickly diagnose and resolve issues.",
     date: "2024-10-25",
+    category: "DevOps & Edge",
+    imageUrl: "https://images.unsplash.com/photo-1581092919534-992df2ea2a14?q=80&w=2070&auto=format&fit=crop",
     tags: ['DevOps', 'Observability', 'Full-Stack', 'Monitoring'],
     content: `
 ## Beyond Monitoring: Understanding the 'Why'
@@ -550,6 +570,8 @@ By combining frontend monitoring, backend tracing, and centralized logging, you 
     title: "Building Blazing-Fast Serverless APIs with Hono",
     summary: "An introduction to Hono, the lightweight and ultra-fast web framework for building serverless APIs on edge platforms like Cloudflare Workers.",
     date: "2024-11-15",
+    category: "Web Development",
+    imageUrl: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=2070&auto=format&fit=crop",
     tags: ['Hono', 'Serverless', 'API', 'Cloudflare Workers'],
     content: `
 ## What is Hono?
@@ -582,6 +604,8 @@ Hono strikes the perfect balance between performance, simplicity, and features. 
     title: "An Introduction to Vector Databases for AI Developers",
     summary: "Learn what vector databases are, why they are essential for modern AI applications like RAG and semantic search, and how they work.",
     date: "2024-11-12",
+    category: "AI & Machine Learning",
+    imageUrl: "https://images.unsplash.com/photo-1698843938363-5d615307d1a8?q=80&w=2070&auto=format&fit=crop",
     tags: ['Vector Database', 'AI', 'Embeddings', 'RAG'],
     content: `
 ## Beyond Traditional Databases
@@ -621,6 +645,8 @@ Understanding vector databases is crucial for any developer looking to build sop
     title: "Practical Web Security: Understanding the OWASP Top 10",
     summary: "A developer-focused breakdown of the OWASP Top 10, with practical examples and mitigation strategies for common web application vulnerabilities.",
     date: "2024-11-08",
+    category: "Cybersecurity",
+    imageUrl: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2070&auto=format&fit=crop",
     tags: ['Cybersecurity', 'Web Security', 'OWASP'],
     content: `
 ## What is the OWASP Top 10?
@@ -649,6 +675,158 @@ $stmt->execute(['name' => $user_input]);
     *   **Fix:** Harden your infrastructure. Change default passwords, disable unnecessary features, and configure generic error pages.
 ## Conclusion
 Security is a continuous process, not a one-time fix. Regularly reviewing the OWASP Top 10 and incorporating its principles into your development workflow is one of the most effective ways to build safer, more resilient applications.
+    `,
+  },
+  {
+    slug: "time-series-forecasting-with-lstm",
+    title: "Time-Series Forecasting with LSTMs: A Python Guide",
+    summary: "A comprehensive tutorial on using Long Short-Term Memory (LSTM) networks with PyTorch for time-series forecasting, including data preparation and model evaluation.",
+    date: "2024-11-20",
+    category: "AI & Machine Learning",
+    imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop",
+    tags: ['Time-Series', 'LSTM', 'PyTorch', 'Python'],
+    content: `
+## Why LSTMs for Time-Series?
+LSTMs are a type of Recurrent Neural Network (RNN) that are exceptionally good at learning from sequential data. Their internal memory cells allow them to remember long-term dependencies, making them ideal for tasks like stock price prediction, weather forecasting, and demand planning.
+### Step 1: Data Preparation
+This is the most critical step. Time-series data needs to be transformed into a format suitable for an LSTM.
+1.  **Scaling:** Scale your data (e.g., using MinMaxScaler) to a range like 0-1. This helps the network converge faster.
+2.  **Creating Sequences:** Convert the flat time-series array into input-output sequences. For example, use the last 60 days of data (input) to predict the next day (output).
+\`\`\`python
+import numpy as np
+def create_sequences(data, seq_length):
+    xs, ys = [], []
+    for i in range(len(data) - seq_length):
+        x = data[i:i+seq_length]
+        y = data[i+seq_length]
+        xs.append(x)
+        ys.append(y)
+    return np.array(xs), np.array(ys)
+X, y = create_sequences(scaled_data, 60)
+\`\`\`
+### Step 2: Building the LSTM Model in PyTorch
+Our model will consist of one or more LSTM layers followed by a Dense layer to produce the final prediction.
+\`\`\`python
+import torch.nn as nn
+class LSTMForecaster(nn.Module):
+    def __init__(self, input_size=1, hidden_layer_size=50, output_size=1):
+        super().__init__()
+        self.hidden_layer_size = hidden_layer_size
+        self.lstm = nn.LSTM(input_size, hidden_layer_size)
+        self.linear = nn.Linear(hidden_layer_size, output_size)
+        self.hidden_cell = (torch.zeros(1,1,self.hidden_layer_size),
+                            torch.zeros(1,1,self.hidden_layer_size))
+    def forward(self, input_seq):
+        lstm_out, self.hidden_cell = self.lstm(input_seq.view(len(input_seq), 1, -1), self.hidden_cell)
+        predictions = self.linear(lstm_out.view(len(input_seq), -1))
+        return predictions[-1]
+\`\`\`
+### Step 3: Training and Evaluation
+Train the model using a standard training loop with a loss function like Mean Squared Error (MSE) and an optimizer like Adam. After training, use the model to make predictions on your test set and remember to inverse-transform the scaled predictions to get the actual values.
+## Conclusion
+LSTMs provide a powerful tool for time-series forecasting. While the data preparation can be complex, frameworks like PyTorch make building and training these sophisticated models more accessible than ever.
+    `,
+  },
+  {
+    slug: "docker-and-ci-cd-for-full-stack-devs",
+    title: "Docker and CI/CD for the Modern Full-Stack Developer",
+    summary: "An essential guide to containerizing your applications with Docker and setting up an automated CI/CD pipeline with GitHub Actions for seamless deployments.",
+    date: "2024-11-18",
+    category: "DevOps & Edge",
+    imageUrl: "https://images.unsplash.com/photo-1618477388954-7852f32655ec?q=80&w=1964&auto=format&fit=crop",
+    tags: ['Docker', 'CI/CD', 'GitHub Actions', 'DevOps'],
+    content: `
+## Why Docker? "It Works on My Machine" is Not Enough
+Docker solves the problem of environment inconsistency. By packaging your application, its dependencies, and its configuration into a container, you ensure that it runs the same way everywhere—from your local machine to staging and production.
+### Creating a Simple Dockerfile for a Node.js App
+\`\`\`dockerfile
+# Use an official Node.js runtime as a parent image
+FROM node:18-alpine
+# Set the working directory in the container
+WORKDIR /usr/src/app
+# Copy package.json and package-lock.json
+COPY package*.json ./
+# Install app dependencies
+RUN npm install
+# Bundle app source
+COPY . .
+# Your app binds to port 3000, so expose it
+EXPOSE 3000
+# Define the command to run your app
+CMD [ "node", "server.js" ]
+\`\`\`
+## Automating Deployments with CI/CD
+Continuous Integration (CI) and Continuous Deployment (CD) automate the process of building, testing, and deploying your code. This leads to faster release cycles and more reliable deployments.
+### A Basic CI/CD Pipeline with GitHub Actions
+GitHub Actions makes it easy to create powerful workflows directly in your repository. A typical workflow for a web app might look like this:
+1.  **Trigger:** On every push to the \`main\` branch.
+2.  **Jobs:**
+    *   **Build & Test:** Check out the code, install dependencies, run linters, and execute unit/integration tests.
+    *   **Build Docker Image:** Build the Docker image using your Dockerfile.
+    *   **Push to Registry:** Push the built image to a container registry like Docker Hub or GitHub Container Registry.
+    *   **Deploy:** Trigger a deployment on your hosting platform (e.g., using a webhook or CLI command) to pull the new image and update the running service.
+\`\`\`yaml
+# .github/workflows/deploy.yml
+name: Deploy to Production
+on:
+  push:
+    branches: [ main ]
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Build and push Docker image
+      uses: docker/build-push-action@v4
+      with:
+        context: .
+        push: true
+        tags: your-username/your-app:latest
+    - name: Deploy to server
+      run: |
+        # Add your deployment script here
+        echo "Deploying new version..."
+\`\`\`
+## Conclusion
+Mastering Docker and CI/CD is a fundamental skill for modern developers. It streamlines the development process, eliminates environment-related bugs, and enables you to ship features to users faster and more reliably.
+    `,
+  },
+  {
+    slug: "fastapi-for-high-performance-apis",
+    title: "Building High-Performance APIs with Python and FastAPI",
+    summary: "Discover FastAPI, the modern Python web framework that offers incredible performance, automatic documentation, and type-hinting-based validation.",
+    date: "2024-11-22",
+    category: "Web Development",
+    imageUrl: "https://images.unsplash.com/photo-1629904853716-f0bc54eea481?q=80&w=2070&auto=format&fit=crop",
+    tags: ['FastAPI', 'Python', 'API', 'Backend'],
+    content: `
+## The Need for Speed in Python
+Traditionally, Python web frameworks like Django and Flask were not known for raw performance, often relying on WSGI servers. FastAPI changes this by being built on top of Starlette (for web parts) and Pydantic (for data parts), and it's designed for ASGI (Asynchronous Server Gateway Interface). This makes it one of the fastest Python frameworks available, on par with Node.js and Go.
+### Key Features of FastAPI
+*   **High Performance:** Asynchronous code support from the ground up using Python's \`async\`/\`await\` syntax.
+*   **Automatic Docs:** Interactive API documentation (Swagger UI and ReDoc) is generated automatically from your code.
+*   **Type-Hinting & Validation:** Uses Pydantic for data validation. You define your data shapes with standard Python type hints, and FastAPI handles all the validation, serialization, and documentation.
+*   **Dependency Injection:** A powerful and easy-to-use dependency injection system.
+### A Simple "Hello World" API
+\`\`\`python
+from fastapi import FastAPI
+from pydantic import BaseModel
+app = FastAPI()
+class Item(BaseModel):
+    name: str
+    price: float
+    is_offer: bool | None = None
+@app.get("/")
+async def read_root():
+    return {"Hello": "World"}
+@app.put("/items/{item_id}")
+async def update_item(item_id: int, item: Item):
+    return {"item_name": item.name, "item_id": item_id}
+\`\`\`
+To run this, you would use an ASGI server like Uvicorn: \`uvicorn main:app --reload\`.
+Navigating to \`/docs\` in your browser would then show you the fully interactive API documentation.
+## Conclusion
+FastAPI is a game-changer for building APIs in Python. It combines the ease of use and rich ecosystem of Python with performance that rivals compiled languages. Its focus on modern Python features, developer experience, and automatic documentation makes it an excellent choice for any new API project.
     `,
   },
 ];

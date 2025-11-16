@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   CommandDialog,
@@ -23,11 +23,16 @@ import {
   Sun,
   Github,
   Send,
+  LayoutGrid,
 } from 'lucide-react';
 export function CommandMenu() {
   const navigate = useNavigate();
   const { isOpen, close } = useCommandMenu();
   const { isDark, toggleTheme } = useTheme();
+  const categories = useMemo(() => {
+    const uniqueCategories = new Set(blogPosts.map(p => p.category));
+    return Array.from(uniqueCategories);
+  }, []);
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
@@ -59,6 +64,18 @@ export function CommandMenu() {
               {label === 'Blog' && <BookText className="mr-2 h-4 w-4" />}
               {label === 'Contact' && <Mail className="mr-2 h-4 w-4" />}
               <span>{label}</span>
+            </CommandItem>
+          ))}
+        </CommandGroup>
+        <CommandSeparator />
+        <CommandGroup heading="Categories">
+          {categories.map((category) => (
+            <CommandItem
+              key={category}
+              onSelect={() => runCommand(() => navigate(`/blog?category=${encodeURIComponent(category)}`))}
+            >
+              <LayoutGrid className="mr-2 h-4 w-4" />
+              <span>{category}</span>
             </CommandItem>
           ))}
         </CommandGroup>

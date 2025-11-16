@@ -19,16 +19,23 @@ import {
   PaginationEllipsis,
 } from '@/components/ui/pagination';
 import { Seo } from '@/components/Seo';
+import { AspectRatio } from '@/components/ui/aspect-ratio';
 const POSTS_PER_PAGE = 6;
 export function BlogListPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
   const [currentPage, setCurrentPage] = useState(Number(searchParams.get('page')) || 1);
   const activeTag = searchParams.get('tag');
+  const activeCategory = searchParams.get('category');
   const allTags = useMemo(() => {
     const tags = new Set<string>();
     blogPosts.forEach(post => post.tags.forEach(tag => tags.add(tag)));
     return Array.from(tags).sort();
+  }, []);
+  const allCategories = useMemo(() => {
+    const categories = new Set<string>();
+    blogPosts.forEach(post => categories.add(post.category));
+    return Array.from(categories).sort();
   }, []);
   const filteredPosts = useMemo(() => {
     return blogPosts.filter(post => {
@@ -36,9 +43,10 @@ export function BlogListPage() {
                             post.summary.toLowerCase().includes(searchQuery.toLowerCase()) ||
                             post.content.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesTag = activeTag ? post.tags.includes(activeTag) : true;
-      return matchesSearch && matchesTag;
+      const matchesCategory = activeCategory ? post.category === activeCategory : true;
+      return matchesSearch && matchesTag && matchesCategory;
     });
-  }, [searchQuery, activeTag]);
+  }, [searchQuery, activeTag, activeCategory]);
   const totalPages = Math.ceil(filteredPosts.length / POSTS_PER_PAGE);
   const paginatedPosts = useMemo(() => {
     const startIndex = (currentPage - 1) * POSTS_PER_PAGE;
@@ -46,7 +54,7 @@ export function BlogListPage() {
   }, [filteredPosts, currentPage]);
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchQuery, activeTag]);
+  }, [searchQuery, activeTag, activeCategory]);
   useEffect(() => {
     const newSearchParams = new URLSearchParams(searchParams);
     if (currentPage > 1) {
@@ -56,16 +64,13 @@ export function BlogListPage() {
     }
     setSearchParams(newSearchParams, { replace: true });
   }, [currentPage, setSearchParams, searchParams]);
-  const handleTagClick = (tag: string | null) => {
+  const handleFilterClick = (param: 'tag' | 'category', value: string) => {
     const newSearchParams = new URLSearchParams(searchParams);
-    if (tag) {
-      if (activeTag === tag) {
-        newSearchParams.delete('tag');
-      } else {
-        newSearchParams.set('tag', tag);
-      }
+    const currentVal = newSearchParams.get(param);
+    if (currentVal === value) {
+      newSearchParams.delete(param);
     } else {
-      newSearchParams.delete('tag');
+      newSearchParams.set(param, value);
     }
     newSearchParams.delete('page');
     setSearchParams(newSearchParams);
@@ -171,7 +176,7 @@ export function BlogListPage() {
               Thoughts and explorations in AI, serverless, and modern web development.
             </p>
           </motion.div>
-          <div className="mt-12 max-w-4xl mx-auto">
+          <div className="mt-12 max-w-4xl mx-auto space-y-6">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               <Input
@@ -182,20 +187,32 @@ export function BlogListPage() {
                 onChange={handleSearchChange}
               />
             </div>
-            <div className="mt-6 flex flex-wrap justify-center gap-2">
-              {allTags.map(tag => (
+            <div className="flex flex-wrap justify-center gap-2">
+              {allCategories.map(category => (
                 <Button
-                  key={tag}
-                  variant={activeTag === tag ? 'default' : 'outline'}
+                  key={category}
+                  variant={activeCategory === category ? 'default' : 'outline'}
                   size="sm"
-                  onClick={() => handleTagClick(tag)}
+                  onClick={() => handleFilterClick('category', category)}
                   className={cn(
                     "transition-all",
-                    activeTag === tag && "bg-brand-accent hover:bg-brand-accent-hover text-white"
+                    activeCategory === category && "bg-brand-accent hover:bg-brand-accent-hover text-white"
                   )}
                 >
-                  {tag}
+                  {category}
                 </Button>
+              ))}
+            </div>
+            <div className="flex flex-wrap justify-center gap-2">
+              {allTags.map(tag => (
+                <Badge
+                  key={tag}
+                  variant={activeTag === tag ? 'default' : 'secondary'}
+                  onClick={() => handleFilterClick('tag', tag)}
+                  className="cursor-pointer transition-all hover:scale-105"
+                >
+                  {tag}
+                </Badge>
               ))}
             </div>
           </div>
@@ -208,18 +225,22 @@ export function BlogListPage() {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 whileHover={{ y: -5, scale: 1.02, boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)' }}
               >
-                <Card className="h-full flex flex-col">
+                <Card className="h-full flex flex-col overflow-hidden">
+                  <Link to={`/blog/${post.slug}`} className="block">
+                    <AspectRatio ratio={16 / 9}>
+                      <img
+                        src={post.imageUrl}
+                        alt={post.title}
+                        className="object-cover w-full h-full"
+                      />
+                    </AspectRatio>
+                  </Link>
                   <CardHeader>
-                    <CardTitle className="text-2xl font-display">{post.title}</CardTitle>
-                    <CardDescription>{formatDate(post.date)}</CardDescription>
+                    <CardDescription>{post.category} • {formatDate(post.date)}</CardDescription>
+                    <CardTitle className="text-xl font-display leading-tight">{post.title}</CardTitle>
                   </CardHeader>
                   <CardContent className="flex-grow">
-                    <p className="text-muted-foreground mb-4">{post.summary}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {post.tags.map(tag => (
-                        <Badge key={tag} variant="secondary">{tag}</Badge>
-                      ))}
-                    </div>
+                    <p className="text-muted-foreground text-sm line-clamp-3">{post.summary}</p>
                   </CardContent>
                   <CardFooter>
                     <Button asChild variant="ghost" className="group">
