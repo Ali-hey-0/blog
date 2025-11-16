@@ -48,7 +48,6 @@ export function Footer() {
         <Separator className="my-8" />
         <div className="flex flex-col sm:flex-row justify-between items-center text-center sm:text-left text-sm text-muted-foreground space-y-2 sm:space-y-0">
           <p>&copy; {new Date().getFullYear()} {profile.name}. All Rights Reserved.</p>
-          <p>Built with ❤️ at Cloudflare</p>
         </div>
       </div>
     </footer>

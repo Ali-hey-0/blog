@@ -23,7 +23,7 @@ export function HomePage() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "url": "https://artisan-ai-blog.pages.dev/",
-    "name": `Artisan AI: ${profile.name}'s Personal Blog & Portfolio`,
+    "name": `${profile.name}'s Personal Blog & Portfolio`,
     "author": {
       "@type": "Person",
       "name": profile.name,
@@ -226,7 +226,7 @@ export function HomePage() {
               </Button>
             </div>
           </div>
-        </motion.section>
+        </section>
       </div>
     </>
   );
