@@ -5,7 +5,7 @@ import { Logo } from './Logo';
 import { NewsletterSignup } from './NewsletterSignup';
 export function Footer() {
   return (
-    <footer className="bg-muted/50 border-t">
+    <footer className="bg-card border-t">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="flex flex-col items-center lg:items-start">
