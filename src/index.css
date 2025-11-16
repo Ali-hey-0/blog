@@ -113,3 +113,16 @@
     100% { background-position: 0% 50%; }
   }
 }
+@layer components {
+  .code-block-wrapper {
+    @apply relative;
+  }
+  .copy-code-button {
+    @apply absolute top-2 right-2 p-2 h-8 w-8;
+    @apply bg-muted/50 text-muted-foreground rounded-md;
+    @apply opacity-0 group-hover:opacity-100 transition-opacity;
+  }
+  .copy-code-button:hover {
+    @apply bg-muted text-foreground;
+  }
+}

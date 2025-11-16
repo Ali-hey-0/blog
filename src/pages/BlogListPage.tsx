@@ -237,6 +237,7 @@ export function BlogListPage() {
                           src={post.imageUrl}
                           alt={post.title}
                           className="object-cover w-full h-full"
+                          loading="lazy"
                         />
                       </AspectRatio>
                       {isRecent && (

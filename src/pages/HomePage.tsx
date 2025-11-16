@@ -10,7 +10,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Seo } from '@/components/Seo';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { formatDate } from '@/lib/utils';
-
 const iconMap: { [key: string]: React.ReactNode } = {
   "Frontend Development": <Smartphone className="h-6 w-6" />,
   "Backend & Full-Stack": <Server className="h-6 w-6" />,
@@ -173,7 +172,7 @@ export function HomePage() {
                     <div className="md:w-1/2">
                       <Link to={`/blog/${featuredPost.slug}`}>
                         <AspectRatio ratio={16 / 9} className="h-full">
-                          <img src={featuredPost.imageUrl} alt={featuredPost.title} className="object-cover w-full h-full" />
+                          <img src={featuredPost.imageUrl} alt={featuredPost.title} className="object-cover w-full h-full" loading="lazy" />
                         </AspectRatio>
                       </Link>
                     </div>

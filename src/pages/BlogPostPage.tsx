@@ -1,4 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
+import { createRoot } from 'react-dom/client';
 import { blogPosts, profile } from '@/data/content';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -7,7 +8,7 @@ import { ArrowLeft, Send, Loader2, MessageSquare } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { formatDate, calculateReadingTime } from '@/lib/utils';
 import { Seo } from '@/components/Seo';
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import type { Comment } from "../../shared/types";
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -23,6 +24,7 @@ import { ReadingProgressBar } from '@/components/ReadingProgressBar';
 import { SocialShare } from '@/components/SocialShare';
 import { RelatedPosts } from '@/components/RelatedPosts';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
+import { CopyCodeButton } from '@/components/CopyCodeButton';
 const commentSchema = z.object({
   author: z.string().min(2, { message: "Name must be at least 2 characters." }),
   content: z.string().min(5, { message: "Comment must be at least 5 characters." })
@@ -48,6 +50,7 @@ export function BlogPostPage() {
   const [comments, setComments] = useState<Comment[]>([]);
   const [isLoadingComments, setIsLoadingComments] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const articleRef = useRef<HTMLElement>(null);
   const form = useForm<z.infer<typeof commentSchema>>({
     resolver: zodResolver(commentSchema),
     defaultValues: { author: "", content: "" }
@@ -64,6 +67,7 @@ export function BlogPostPage() {
         toast.error("Failed to load comments.");
       }
     } catch (error) {
+      console.error('Error fetching comments:', error);
       toast.error("An error occurred while fetching comments.");
     } finally {
       setIsLoadingComments(false);
@@ -72,6 +76,23 @@ export function BlogPostPage() {
   useEffect(() => {
     fetchComments();
   }, [fetchComments]);
+  useEffect(() => {
+    if (!articleRef.current) return;
+    const codeBlocks = articleRef.current.querySelectorAll('pre');
+    codeBlocks.forEach(pre => {
+      if (pre.querySelector('.copy-code-button')) return; // Already added
+      const codeElement = pre.querySelector('code');
+      const code = codeElement ? codeElement.innerText : pre.innerText;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'code-block-wrapper group';
+      pre.parentNode?.insertBefore(wrapper, pre);
+      wrapper.appendChild(pre);
+      const buttonContainer = document.createElement('div');
+      wrapper.appendChild(buttonContainer);
+      const root = createRoot(buttonContainer);
+      root.render(<CopyCodeButton code={code} />);
+    });
+  }, [post]);
   const onCommentSubmit = useCallback(async (values: z.infer<typeof commentSchema>) => {
     if (!slug) return;
     setIsSubmitting(true);
@@ -158,7 +179,7 @@ export function BlogPostPage() {
             </Button>
             <div className="mb-8 overflow-hidden rounded-lg">
               <AspectRatio ratio={16 / 9}>
-                <img src={post.imageUrl} alt={post.title} className="object-cover w-full h-full" />
+                <img src={post.imageUrl} alt={post.title} className="object-cover w-full h-full" loading="lazy" />
               </AspectRatio>
             </div>
             <Link to={`/blog?category=${encodeURIComponent(post.category)}`}>
@@ -175,7 +196,7 @@ export function BlogPostPage() {
                 </Avatar>
                 <span>{profile.name}</span>
               </div>
-              <span>���</span>
+              <span>•</span>
               <span>{formatDate(post.date)}</span>
               <span>•</span>
               <span>{readingTime} min read</span>
@@ -191,44 +212,11 @@ export function BlogPostPage() {
               <SocialShare title={post.title} url={window.location.href} />
             </div>
           </motion.div>
-          <article className="prose dark:prose-invert prose-xl max-w-none mt-12 prose-headings:font-display prose-headings:scroll-mt-24 prose-a:text-brand-accent hover:prose-a:text-brand-accent-hover prose-code:before:content-none prose-code:after:content-none prose-p:leading-relaxed">
-            <style>{`
-              .prose pre {
-                background-color: #1E1E1E;
-                color: #D4D4D4;
-                padding: 1.5rem;
-                border-radius: 0.5rem;
-                overflow-x: auto;
-              }
-              .prose code {
-                font-family: 'JetBrains Mono', monospace;
-                background-color: hsl(var(--muted));
-                padding: 0.2em 0.4em;
-                margin: 0;
-                font-size: 85%;
-                border-radius: 0.3rem;
-              }
-              .prose pre code {
-                background-color: transparent;
-                padding: 0;
-                margin: 0;
-                font-size: inherit;
-                color: inherit;
-              }
-              .prose ul, .prose ol {
-                padding-left: 1.75rem;
-              }
-              .prose li {
-                margin-top: 0.5em;
-                margin-bottom: 0.5em;
-              }
-              .prose li > p {
-                margin-top: 0.25em;
-                margin-bottom: 0.25em;
-              }
-            `}</style>
-            <div dangerouslySetInnerHTML={{ __html: post.content.replace(/<h2>/g, '<h2 class="font-display">').replace(/<h3>/g, '<h3 class="font-display">') }} />
-          </article>
+          <article
+            ref={articleRef}
+            className="prose dark:prose-invert prose-xl max-w-none mt-12 prose-headings:font-display prose-headings:scroll-mt-24 prose-a:text-brand-accent hover:prose-a:text-brand-accent-hover prose-code:before:content-none prose-code:after:content-none prose-p:leading-relaxed"
+            dangerouslySetInnerHTML={{ __html: post.content }}
+          />
           <Separator className="my-16" />
           <RelatedPosts currentPostSlug={post.slug} tags={post.tags} />
           <Separator className="my-16" />
