@@ -1,4 +1,5 @@
-import { blogPosts, profile } from '@/data/content';
+import { blogPosts, getProfile } from '@/data/content';
+import { useTranslation } from 'react-i18next';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -8,6 +9,8 @@ interface BlogPostQuickViewProps {
   post: typeof blogPosts[0];
 }
 export function BlogPostQuickView({ post }: BlogPostQuickViewProps) {
+  const { t } = useTranslation();
+  const profile = getProfile(t);
   const readingTime = calculateReadingTime(post.content);
   return (
     <ScrollArea className="h-[80vh] pr-6">

@@ -1,11 +1,12 @@
 import { Github, Mail, Send } from 'lucide-react';
-import { profile } from '@/data/content';
+import { getProfile } from '@/data/content';
 import { motion } from 'framer-motion';
 import { Logo } from './Logo';
 import { NewsletterSignup } from './NewsletterSignup';
 import { useTranslation } from 'react-i18next';
 export function Footer() {
   const { t } = useTranslation();
+  const profile = getProfile(t);
   return (
     <footer className="bg-muted/50 border-t">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">

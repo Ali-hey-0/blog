@@ -12,7 +12,7 @@ import { Mail, Send, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { ContactIllustration } from '@/components/Illustrations';
 import { Seo } from '@/components/Seo';
-import { profile } from '@/data/content';
+import { getProfile } from '@/data/content';
 import { useTranslation } from 'react-i18next';
 const formSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
@@ -21,6 +21,7 @@ const formSchema = z.object({
 });
 export function ContactPage() {
   const { t } = useTranslation();
+  const profile = getProfile(t);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
