@@ -1,16 +1,16 @@
 import { DurableObject } from 'cloudflare:workers';
 import type { SessionInfo } from './types';
 import type { Env } from './core-utils';
-import type { Comment } from '../../shared/types';
+import type { Comment } from "../shared/types";
 interface StoredState {
   sessions: Record<string, SessionInfo>;
-  comments: Record<string, Comment[]>; // slug -> comments[]
+  comments: Record<string, Comment[]>;
 }
-// 🤖 AI Extension Point: Add session management features
+
 export class AppController extends DurableObject<Env> {
   private state: StoredState = {
     sessions: {},
-    comments: {},
+    comments: {}
   };
   private loaded = false;
   constructor(ctx: DurableObjectState, env: Env) {
@@ -18,8 +18,8 @@ export class AppController extends DurableObject<Env> {
   }
   private async ensureLoaded(): Promise<void> {
     if (!this.loaded) {
-      this.state = await this.ctx.storage.get<StoredState>('state') || { sessions: {}, comments: {} };
-      // Ensure both keys exist for backward compatibility
+      this.state = (await this.ctx.storage.get<StoredState>('state')) || { sessions: {}, comments: {} };
+
       if (!this.state.sessions) this.state.sessions = {};
       if (!this.state.comments) this.state.comments = {};
       this.loaded = true;
@@ -82,7 +82,7 @@ export class AppController extends DurableObject<Env> {
     await this.persist();
     return count;
   }
-  // New Comment Methods
+
   async addComment(slug: string, comment: Comment): Promise<void> {
     await this.ensureLoaded();
     if (!this.state.comments[slug]) {

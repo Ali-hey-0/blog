@@ -8,7 +8,7 @@ import { motion } from 'framer-motion';
 import { formatDate } from '@/lib/utils';
 import { Seo } from '@/components/Seo';
 import { useEffect, useState } from 'react';
-import type { Comment } from '../../../shared/types';
+import type { Comment } from "../../shared/types";
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -20,17 +20,17 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 const commentSchema = z.object({
   author: z.string().min(2, { message: "Name must be at least 2 characters." }),
-  content: z.string().min(5, { message: "Comment must be at least 5 characters." }),
+  content: z.string().min(5, { message: "Comment must be at least 5 characters." })
 });
 export function BlogPostPage() {
-  const { slug } = useParams<{ slug: string }>();
+  const { slug } = useParams<{slug: string;}>();
   const post = blogPosts.find((p) => p.slug === slug);
   const [comments, setComments] = useState<Comment[]>([]);
   const [isLoadingComments, setIsLoadingComments] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const form = useForm<z.infer<typeof commentSchema>>({
     resolver: zodResolver(commentSchema),
-    defaultValues: { author: "", content: "" },
+    defaultValues: { author: "", content: "" }
   });
   const fetchComments = async () => {
     if (!slug) return;
@@ -59,7 +59,7 @@ export function BlogPostPage() {
       const response = await fetch(`/api/comments/${slug}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values),
+        body: JSON.stringify(values)
       });
       const result = await response.json();
       if (!response.ok || !result.success) {
@@ -67,7 +67,7 @@ export function BlogPostPage() {
       }
       toast.success("Comment posted!");
       form.reset();
-      fetchComments(); // Refresh comments list
+      fetchComments();
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "An unexpected error occurred.";
       toast.error("Failed to post comment", { description: errorMessage });
@@ -88,8 +88,8 @@ export function BlogPostPage() {
             Back to Blog
           </Link>
         </Button>
-      </div>
-    );
+      </div>);
+
   }
   const blogPostSchema = {
     "@context": "https://schema.org",
@@ -107,7 +107,7 @@ export function BlogPostPage() {
       "name": "Artisan AI Blog",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://artisan-ai-blog.pages.dev/logo.png" // Placeholder URL
+        "url": "https://artisan-ai-blog.pages.dev/logo.png"
       }
     },
     "mainEntityOfPage": {
@@ -123,8 +123,8 @@ export function BlogPostPage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+            transition={{ duration: 0.5 }}>
+
             <Button asChild variant="ghost" className="mb-8">
               <Link to="/blog">
                 <ArrowLeft className="mr-2 h-4 w-4" />
@@ -146,11 +146,11 @@ export function BlogPostPage() {
               <span>{formatDate(post.date)}</span>
             </div>
             <div className="mt-6 flex flex-wrap gap-2">
-              {post.tags.map(tag => (
-                <Link to={`/blog?tag=${encodeURIComponent(tag)}`} key={tag}>
+              {post.tags.map((tag) =>
+              <Link to={`/blog?tag=${encodeURIComponent(tag)}`} key={tag}>
                   <Badge variant="secondary" className="hover:bg-primary/10 transition-colors">{tag}</Badge>
                 </Link>
-              ))}
+              )}
             </div>
           </motion.div>
           <article className="prose dark:prose-invert prose-lg max-w-none mt-12 prose-headings:font-display prose-a:text-brand-accent hover:prose-a:text-brand-accent-hover prose-code:before:content-none prose-code:after:content-none">
@@ -181,7 +181,7 @@ export function BlogPostPage() {
             <div dangerouslySetInnerHTML={{ __html: post.content.replace(/<h2>/g, '<h2 class="font-display">').replace(/<h3>/g, '<h3 class="font-display">') }} />
           </article>
           <Separator className="my-16" />
-          {/* Comments Section */}
+          {}
           <section id="comments" className="space-y-8">
             <h2 className="text-3xl font-display font-bold flex items-center gap-3">
               <MessageSquare className="h-7 w-7 text-brand-accent-secondary" />
@@ -197,46 +197,46 @@ export function BlogPostPage() {
                     <FormField
                       control={form.control}
                       name="author"
-                      render={({ field }) => (
-                        <FormItem>
+                      render={({ field }) =>
+                      <FormItem>
                           <FormLabel>Name</FormLabel>
                           <FormControl>
                             <Input placeholder="Your Name" {...field} disabled={isSubmitting} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
-                      )}
-                    />
+                      } />
+
                     <FormField
                       control={form.control}
                       name="content"
-                      render={({ field }) => (
-                        <FormItem>
+                      render={({ field }) =>
+                      <FormItem>
                           <FormLabel>Comment</FormLabel>
                           <FormControl>
                             <Textarea placeholder="Share your thoughts..." {...field} disabled={isSubmitting} rows={4} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
-                      )}
-                    />
+                      } />
+
                     <Button type="submit" className="group bg-brand-accent hover:bg-brand-accent-hover text-white" disabled={isSubmitting}>
-                      {isSubmitting ? (
-                        <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Posting...</>
-                      ) : (
-                        <>Post Comment <Send className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></>
-                      )}
+                      {isSubmitting ?
+                      <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Posting...</> :
+
+                      <>Post Comment <Send className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></>
+                      }
                     </Button>
                   </form>
                 </Form>
               </CardContent>
             </Card>
             <div className="space-y-6">
-              {isLoadingComments ? (
-                <div className="text-center text-muted-foreground">Loading comments...</div>
-              ) : comments.length > 0 ? (
-                comments.map(comment => (
-                  <motion.div key={comment.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+              {isLoadingComments ?
+              <div className="text-center text-muted-foreground">Loading comments...</div> :
+              comments.length > 0 ?
+              comments.map((comment) =>
+              <motion.div key={comment.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
                     <Card>
                       <CardHeader className="flex flex-row items-center justify-between pb-2">
                         <div className="flex items-center gap-3">
@@ -252,14 +252,14 @@ export function BlogPostPage() {
                       </CardContent>
                     </Card>
                   </motion.div>
-                ))
-              ) : (
-                <div className="text-center text-muted-foreground py-8">Be the first to comment!</div>
-              )}
+              ) :
+
+              <div className="text-center text-muted-foreground py-8">Be the first to comment!</div>
+              }
             </div>
           </section>
         </div>
       </div>
-    </>
-  );
+    </>);
+
 }
