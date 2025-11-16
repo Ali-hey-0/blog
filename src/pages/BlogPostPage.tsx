@@ -3,10 +3,10 @@ import { blogPosts, profile } from '@/data/content';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { ArrowLeft } from 'lucide-react';
-import { motion } from 'framer-motion';
-export function BlogPostPage() {
-  const { slug } = useParams();
-  const post = blogPosts.find((p) => p.slug === slug);
+import { motion } from 'framer-motion';interface Button {id?: string | number;
+
+  [key: string]: unknown;
+}interface ButtonProps {children?: React.ReactNode;className?: string;style?: React.CSSProperties;[key: string]: unknown;}interface Button {id?: string | number;[key: string]: unknown;}interface ButtonProps {children?: React.ReactNode;className?: string;style?: React.CSSProperties;[key: string]: unknown;}export function BlogPostPage() {const { slug } = useParams();const post = blogPosts.find((p) => p.slug === slug);
   if (!post) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
@@ -20,8 +20,8 @@ export function BlogPostPage() {
             Back to Blog
           </Link>
         </Button>
-      </div>
-    );
+      </div>);
+
   }
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -29,8 +29,8 @@ export function BlogPostPage() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
+          transition={{ duration: 0.5 }}>
+
           <Button asChild variant="ghost" className="mb-8">
             <Link to="/blog">
               <ArrowLeft className="mr-2 h-4 w-4" />
@@ -80,6 +80,6 @@ export function BlogPostPage() {
           <div dangerouslySetInnerHTML={{ __html: post.content.replace(/<h2>/g, '<h2 class="font-display">').replace(/<h3>/g, '<h3 class="font-display">') }} />
         </article>
       </div>
-    </div>
-  );
+    </div>);
+
 }
