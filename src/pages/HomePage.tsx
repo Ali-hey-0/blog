@@ -67,7 +67,13 @@ export function HomePage() {
         </div>
       </section>
       {/* Skills Section */}
-      <section className="py-16 md:py-24 bg-muted/50">
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.5 }}
+        className="py-16 md:py-24 bg-muted/50"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-3xl md:text-4xl font-display font-bold">Core Skills</h2>
@@ -81,6 +87,7 @@ export function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{ y: -5, scale: 1.03 }}
               >
                 <Card className="text-center h-full">
                   <CardHeader>
@@ -101,9 +108,15 @@ export function HomePage() {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
       {/* Latest Blog Posts Section */}
-      <section className="py-16 md:py-24">
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.5 }}
+        className="py-16 md:py-24"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-3xl md:text-4xl font-display font-bold">From the Blog</h2>
@@ -117,8 +130,9 @@ export function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{ y: -5, scale: 1.03 }}
               >
-                <Card className="h-full flex flex-col hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                <Card className="h-full flex flex-col">
                   <CardHeader>
                     <CardTitle className="text-2xl font-display">{post.title}</CardTitle>
                     <CardDescription>{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</CardDescription>
@@ -143,7 +157,7 @@ export function HomePage() {
             </Button>
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }

@@ -25,20 +25,21 @@ export function Header() {
           </Link>
           <nav className="hidden md:flex items-center space-x-1">
             {navLinks.map((link) => (
-              <NavLink
-                key={link.href}
-                to={link.href}
-                className={({ isActive }) =>
-                  cn(
-                    'px-3 py-2 rounded-md text-sm font-medium transition-colors',
-                    isActive
-                      ? 'bg-secondary text-secondary-foreground'
-                      : 'text-muted-foreground hover:bg-secondary/80 hover:text-secondary-foreground'
-                  )
-                }
-              >
-                {link.label}
-              </NavLink>
+              <motion.div key={link.href} whileHover={{ scale: 1.05 }} transition={{ type: 'spring', stiffness: 300 }}>
+                <NavLink
+                  to={link.href}
+                  className={({ isActive }) =>
+                    cn(
+                      'px-3 py-2 rounded-md text-sm font-medium transition-colors',
+                      isActive
+                        ? 'bg-secondary text-secondary-foreground'
+                        : 'text-muted-foreground hover:bg-secondary/80 hover:text-secondary-foreground'
+                    )
+                  }
+                >
+                  {link.label}
+                </NavLink>
+              </motion.div>
             ))}
           </nav>
           <div className="flex items-center gap-2">

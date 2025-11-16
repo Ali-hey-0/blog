@@ -28,8 +28,9 @@ export function BlogListPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
+              whileHover={{ y: -5, scale: 1.02, boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)' }}
             >
-              <Card className="h-full flex flex-col hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+              <Card className="h-full flex flex-col">
                 <CardHeader>
                   <CardTitle className="text-2xl font-display">{post.title}</CardTitle>
                   <CardDescription>{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</CardDescription>

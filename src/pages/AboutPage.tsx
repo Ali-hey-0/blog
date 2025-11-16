@@ -42,14 +42,16 @@ export function AboutPage() {
         <div className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-8">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             <InfoCard title="Professional Identity" icon={<User className="h-6 w-6 text-brand-accent-secondary" />} content={profile.professionalIdentity} />
           </motion.div>
           <motion.div
             initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, delay: 0.4 }}
           >
             <InfoCard title="Analytical Strengths" icon={<BrainCircuit className="h-6 w-6 text-brand-accent-secondary" />} content={profile.analyticalStrengths} />
@@ -62,8 +64,10 @@ export function AboutPage() {
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{ y: -5, scale: 1.02 }}
               >
                 <Card className="h-full">
                   <CardHeader>
@@ -90,28 +94,32 @@ export function AboutPage() {
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             <InfoCard title="Technical Interests" icon={<Lightbulb className="h-6 w-6 text-brand-accent-secondary" />} content={profile.technicalInterests} />
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
             <InfoCard title="Academic Interests" icon={<BookOpen className="h-6 w-6 text-brand-accent-secondary" />} content={profile.academicInterests} />
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, delay: 0.4 }}
           >
             <InfoCard title="Personal Qualities" icon={<Heart className="h-6 w-6 text-brand-accent-secondary" />} content={profile.personalQualities} />
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, delay: 0.5 }}
           >
             <InfoCard title="Values & Mindset" icon={<CheckCircle className="h-6 w-6 text-brand-accent-secondary" />} content={profile.valuesMindset} />
@@ -120,7 +128,8 @@ export function AboutPage() {
         <div className="mt-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, delay: 0.6 }}
           >
             <InfoCard title="Future Vision" icon={<Rocket className="h-6 w-6 text-brand-accent-secondary" />} content={profile.futureVision} />
