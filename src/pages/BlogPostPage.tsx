@@ -4,7 +4,7 @@ import { blogPosts, profile } from '@/data/content';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, Send, Loader2, MessageSquare } from 'lucide-react';
+import { ArrowLeft, Send, Loader2, MessageSquare, ImageOff } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { formatDate, calculateReadingTime } from '@/lib/utils';
 import { Seo } from '@/components/Seo';
@@ -50,6 +50,7 @@ export function BlogPostPage() {
   const [comments, setComments] = useState<Comment[]>([]);
   const [isLoadingComments, setIsLoadingComments] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [imageError, setImageError] = useState(false);
   const articleRef = useRef<HTMLElement>(null);
   const form = useForm<z.infer<typeof commentSchema>>({
     resolver: zodResolver(commentSchema),
@@ -179,7 +180,19 @@ export function BlogPostPage() {
             </Button>
             <div className="mb-8 overflow-hidden rounded-lg">
               <AspectRatio ratio={16 / 9} className="bg-muted">
-                <img src={post.imageUrl} alt={post.title} className="object-cover w-full h-full" loading="lazy" />
+                {imageError ? (
+                  <div className="flex h-full w-full items-center justify-center bg-muted">
+                    <ImageOff className="h-16 w-16 text-muted-foreground" />
+                  </div>
+                ) : (
+                  <img
+                    src={post.imageUrl}
+                    alt={post.title}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                    onError={() => setImageError(true)}
+                  />
+                )}
               </AspectRatio>
             </div>
             <Link to={`/blog?category=${encodeURIComponent(post.category)}`}>
