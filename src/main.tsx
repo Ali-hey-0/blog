@@ -5,6 +5,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   createBrowserRouter,
+  Outlet,
   RouterProvider,
   ScrollRestoration,
 } from "react-router-dom";
@@ -21,11 +22,10 @@ import { ContactPage } from '@/pages/ContactPage';
 const router = createBrowserRouter([
   {
     element: (
-      <>
-        <AppLayout>
-          <ScrollRestoration />
-        </AppLayout>
-      </>
+      <AppLayout>
+        <Outlet />
+        <ScrollRestoration />
+      </AppLayout>
     ),
     errorElement: <RouteErrorBoundary />,
     children: [
